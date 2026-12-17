@@ -1,8 +1,8 @@
 // Tirion hand-off. Argument building and exit-code reading are pure. The runner uses spawn with an
 // argument array and an allowlisted environment (never a shell string; the home path has a space).
 
-import { spawn } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
+import { NOT_FOUND, resolveInside, safeSpawn } from "./safe-exec.mjs";
 import { killTree } from "./testrun.mjs";
 
 export const DEFAULT_TIRION = "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe";
@@ -64,16 +64,23 @@ export function tirionEnv(source = process.env) {
 // outcome "incomplete / recovery_exhausted" after it had written a perfectly good test, so the exit code is
 // recorded but never used as the verdict. The gate judges the files.
 export function readTirionResult(file) {
-  if (!existsSync(file)) return null;
+  const safeFile = resolveInside(file, { label: "result file" });
+  if (!existsSync(safeFile)) return null;
   try {
-    const j = JSON.parse(readFileSync(file, "utf8"));
+    const j = JSON.parse(readFileSync(safeFile, "utf8"));
     return { raw: j, modelRequests: j.model_steps ?? j.model_requests ?? null, outcome: j.outcome ? `${j.outcome.status}${j.outcome.reason ? `/${j.outcome.reason}` : ""}` : null, vortex: j.vortex ?? null };
   } catch { return null; }
 }
 
 export function runTirion({ exe = DEFAULT_TIRION, args, cwd, timeoutMs }) {
   return new Promise((resolve) => {
-    const child = spawn(exe, args, { cwd, env: tirionEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    let child;
+    try {
+      child = safeSpawn(exe, args, { cwd, env: tirionEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    } catch (e) {
+      // 3 = Tirion not found, 2 = arguments or working directory refused by safe-exec
+      return resolve({ code: e?.code === NOT_FOUND ? 3 : 2, tail: String(e.message) });
+    }
     let tail = "";
     const keep = (d) => { tail = (tail + d).slice(-4000); };
     child.stdout.on("data", keep);

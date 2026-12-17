@@ -2,7 +2,7 @@
 // { status: "pass" | "fail" | "error" | "timeout", tests, pass, fail, failedTests }.
 // parseTap is pure. runTests spawns a process with an argument array (no shell, safe with spaces in paths).
 
-import { spawn, spawnSync } from "node:child_process";
+import { resolveSystemExecutable, safeSpawn, safeSpawnSync } from "./safe-exec.mjs";
 
 const FILE_NAME = /\.(?:[cm]?[jt]sx?)$/i;
 
@@ -38,7 +38,9 @@ export function parseTap(text, exitCode) {
 }
 
 export function killTree(pid) {
-  if (process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(pid)], { stdio: "ignore" });
+  if (process.platform === "win32") {
+    try { safeSpawnSync(resolveSystemExecutable("taskkill"), ["/F", "/T", "/PID", String(pid)], { stdio: "ignore" }); } catch { /* taskkill missing: nothing more to do */ }
+  }
   else { try { process.kill(-pid, "SIGKILL"); } catch { /* already gone */ } }
 }
 
@@ -54,7 +56,12 @@ export function runTests({ command, args = [], cwd, timeoutMs = 120_000, env }) 
   return new Promise((resolve) => {
     let out = "";
     let timedOut = false;
-    const child = spawn(command, args, { cwd, env: env ?? cleanEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    let child;
+    try {
+      child = safeSpawn(command, args, { cwd, env: env ?? cleanEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    } catch (err) {
+      return resolve({ status: "error", tests: 0, pass: 0, fail: 0, failedTests: [], why: String(err.message) });
+    }
     const timer = setTimeout(() => { timedOut = true; killTree(child.pid); }, timeoutMs);
     const take = (d) => { if (out.length < 2_000_000) out += d; };
     child.stdout.on("data", take);

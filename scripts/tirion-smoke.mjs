@@ -5,16 +5,23 @@
 //   node scripts/tirion-smoke.mjs <scratch-dir> [scenario, default f1]
 
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
+import { resolveInside } from "../src/safe-exec.mjs";
 import { git } from "../src/git.mjs";
 import { FIXTURES } from "../src/adapters/dry.mjs";
 import { DEFAULT_TIRION, buildTirionArgs, interpretTirionExit, readTirionResult, redPrompt, runTirion } from "../src/tirion.mjs";
 import { runTests } from "../src/testrun.mjs";
 import { evaluateRed } from "../src/gate.mjs";
 
-const dir = resolve(process.argv[2] ?? "");
+// The scratch dir is deleted and recreated, so it must be strictly inside the current directory, this project or the
+// OS temp directory (REDGREEN_ALLOWED_ROOTS adds more). The scenario is a plain folder name under fixtures/scenarios.
+const usage = () => { console.error("usage: node scripts/tirion-smoke.mjs <scratch-dir> [scenario]"); process.exit(2); };
+if (!process.argv[2]) usage();
 const scenario = process.argv[3] ?? "f1";
-if (!process.argv[2]) { console.error("usage: node scripts/tirion-smoke.mjs <scratch-dir> [scenario]"); process.exit(2); }
+if (!/^[\w.-]+$/.test(scenario) || scenario.startsWith(".")) { console.error(`bad scenario name: ${scenario}`); process.exit(2); }
+let dir;
+try { dir = resolveInside(process.argv[2], { strict: true, label: "scratch dir" }); } catch (e) { console.error(e.message); process.exit(2); }
+const scenarioFile = resolveInside(join("scenarios", scenario, "scenario.json"), { base: FIXTURES, roots: [join(FIXTURES, "scenarios")], label: "scenario" });
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 cpSync(join(FIXTURES, "demo-target"), dir, { recursive: true });
@@ -22,9 +29,9 @@ git(dir, ["init", "-q", "-b", "main"]);
 git(dir, ["add", "-A"]);
 git(dir, ["commit", "-q", "-m", "base"]);
 
-const finding = JSON.parse(readFileSync(join(FIXTURES, "scenarios", scenario, "scenario.json"), "utf8")).finding;
+const finding = JSON.parse(readFileSync(scenarioFile, "utf8")).finding;
 const testPath = "tests/redgreen/attack.test.mjs";
-const resultFile = join(dir, "..", `tirion-smoke-${scenario}.json`);
+const resultFile = resolveInside(join(dir, "..", `tirion-smoke-${scenario}.json`), { label: "result file" });
 const args = buildTirionArgs({ prompt: redPrompt(finding, testPath), cwd: dir, sessionId: `rg-smoke-${scenario}-${Date.now()}`, resultFile, timeoutSec: 240, maxModelRequests: 15 });
 console.log("running tirion (red-writer role)...");
 const t0 = Date.now();

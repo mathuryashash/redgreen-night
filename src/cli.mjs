@@ -7,6 +7,7 @@ import { buildConfig, loadConfigFile, parseArgs } from "./config.mjs";
 import { createLog } from "./log.mjs";
 import { createDryAdapter } from "./adapters/dry.mjs";
 import { join } from "node:path";
+import { allowRoot } from "./safe-exec.mjs";
 
 // Omega warns that a resumed workflow re-runs tool calls when no tool journal is set. We do not use that
 // journal: every step has its own ledger entry and every outside effect is keyed (see orchestrator.mjs).
@@ -20,6 +21,9 @@ process.emitWarning = (w, ...rest) => {
 async function main() {
   const flags = parseArgs(process.argv.slice(2));
   const config = buildConfig(flags, loadConfigFile(flags.config));
+  // The operator named these directories on the command line, so child processes may work inside them.
+  allowRoot(config.runDir);
+  if (config.targetRepoPath) allowRoot(config.targetRepoPath);
   const log = createLog(join(config.runDir, "run.jsonl"), { runId: config.runId });
 
   // Loading Omega takes a while on this PC, so say so in the log: it is part of what a restart costs.
