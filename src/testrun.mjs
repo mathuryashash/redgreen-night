@@ -2,7 +2,10 @@
 // { status: "pass" | "fail" | "error" | "timeout", tests, pass, fail, failedTests }.
 // parseTap is pure. runTests spawns a process with an argument array (no shell, safe with spaces in paths).
 
-import { resolveSystemExecutable, safeSpawn, safeSpawnSync } from "./safe-exec.mjs";
+import { safeSpawn, safeSpawnSync } from "./safe-exec.mjs";
+
+// runTests only launches a test runner: its command must be one of these tool ids.
+const TEST_TOOLS = Object.freeze(["node", "npm"]);
 
 // Lines a runner prints when it gave up (ava: no test finished for the --timeout, or the run timed out).
 const HARNESS_FAILURE = /^(?:Exited because no new tests completed|Timed out while running tests|Failed to exit)/i;
@@ -45,7 +48,7 @@ export function parseTap(text, exitCode) {
 
 export function killTree(pid) {
   if (process.platform === "win32") {
-    try { safeSpawnSync(resolveSystemExecutable("taskkill"), ["/F", "/T", "/PID", String(pid)], { stdio: "ignore" }); } catch { /* taskkill missing: nothing more to do */ }
+    try { safeSpawnSync("taskkill", ["/F", "/T", "/PID", String(pid)], { stdio: "ignore" }); } catch { /* taskkill missing: nothing more to do */ }
   }
   else { try { process.kill(-pid, "SIGKILL"); } catch { /* already gone */ } }
 }
@@ -64,6 +67,7 @@ export function runTests({ command, args = [], cwd, timeoutMs = 120_000, env }) 
     let timedOut = false;
     let child;
     try {
+      if (!TEST_TOOLS.includes(command)) throw new TypeError(`test command must be a tool id (${TEST_TOOLS.join(", ")})`);
       child = safeSpawn(command, args, { cwd, env: env ?? cleanEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
     } catch (err) {
       return resolve({ status: "error", tests: 0, pass: 0, fail: 0, failedTests: [], why: String(err.message) });

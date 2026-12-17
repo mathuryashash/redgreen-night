@@ -45,7 +45,7 @@ const started = Date.now();
 const mongod = await MongoMemoryServer.create({ instance: { dbName: "expresscart-test" } });
 const uri = mongod.getUri();
 console.error(`in-memory mongod up at ${uri} after ${Date.now() - started} ms`);
-const child = safeSpawn(process.execPath, [ava, "--concurrency=1", "--timeout=60s", "--tap", ...specs, ...extra], {
+const child = safeSpawn("node", [ava, "--concurrency=1", "--timeout=60s", "--tap", ...specs, ...extra], {
   cwd: target, stdio: "inherit", windowsHide: true,
   env: { ...process.env, NODE_ENV: "test", databaseConnectionString: uri, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --require ${JSON.stringify(preload)}`.trim() }
 });

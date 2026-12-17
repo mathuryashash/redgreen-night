@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createLiveAdapter } from "../src/adapters/live.mjs";
-import { readTirionResult } from "../src/tirion.mjs";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { RUNS_DIR, readTirionResult, resultFilePath } from "../src/tirion.mjs";
+import { rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 // The live adapter is only tested here with a fake command runner. Nothing real is pushed.
 const cfg = { targetRepoPath: "D:/nowhere", baseBranch: "main", branchPrefix: "redgreen/", projectKey: "o_r", runDir: "D:/nowhere/run", tirion: {}, commands: {}, limits: {} };
@@ -30,10 +30,26 @@ test("live merge: already merged is a no-op, moved head is refused, match-head-c
   assert.ok(m.includes("--match-head-commit") && m.includes("aaa"));
 });
 
-test("readTirionResult uses model_steps and keeps the outcome without trusting the exit code", () => {
-  const file = join(mkdtempSync(join(tmpdir(), "rg-t-")), "r.json");
-  writeFileSync(file, JSON.stringify({ model_steps: 5, exit_code: 1, outcome: { status: "incomplete", reason: "recovery_exhausted" } }));
-  const r = readTirionResult(file);
-  assert.equal(r.modelRequests, 5);
-  assert.equal(r.outcome, "incomplete/recovery_exhausted");
+test("readTirionResult reads RUNS_DIR/<run id>.json, uses model_steps and keeps the outcome without trusting the exit code", () => {
+  const runId = `test-${process.pid}-${Date.now()}`;
+  const file = resultFilePath(runId);
+  try {
+    assert.equal(dirname(file), RUNS_DIR);
+    assert.equal(file, join(RUNS_DIR, `${runId}.json`));
+    assert.ok(RUNS_DIR.startsWith(tmpdir()));
+    assert.equal(readTirionResult(runId), null, "no file yet");
+    writeFileSync(file, JSON.stringify({ model_steps: 5, exit_code: 1, outcome: { status: "incomplete", reason: "recovery_exhausted" } }));
+    const r = readTirionResult(runId);
+    assert.equal(r.modelRequests, 5);
+    assert.equal(r.outcome, "incomplete/recovery_exhausted");
+  } finally { rmSync(file, { force: true }); }
+});
+
+test("readTirionResult / resultFilePath: run ids that are not /^[A-Za-z0-9_-]{1,64}$/ are rejected", () => {
+  const bad = ["", "../x", "..\\x", "a/b", "a.b", "a b", "a\0b", "a\n", "x".repeat(65), join(RUNS_DIR, "r"), 5, null, undefined, ["ok"]];
+  for (const id of bad) {
+    assert.throws(() => readTirionResult(id), TypeError, JSON.stringify(id));
+    assert.throws(() => resultFilePath(id), TypeError, JSON.stringify(id));
+  }
+  assert.equal(resultFilePath("x".repeat(64)), join(RUNS_DIR, `${"x".repeat(64)}.json`));
 });

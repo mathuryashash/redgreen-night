@@ -1,11 +1,30 @@
 // Tirion hand-off. Argument building and exit-code reading are pure. The runner uses spawn with an
 // argument array and an allowlisted environment (never a shell string; the home path has a space).
 
-import { readFileSync, existsSync } from "node:fs";
-import { NOT_FOUND, resolveInside, safeSpawn } from "./safe-exec.mjs";
+import { readFileSync, existsSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { NOT_FOUND, TIRION_EXE, safeSpawn } from "./safe-exec.mjs";
 import { killTree } from "./testrun.mjs";
 
-export const DEFAULT_TIRION = "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe";
+export const DEFAULT_TIRION = TIRION_EXE;
+
+// Every Tirion --result-file lives here, named after a run id.
+export const RUNS_DIR = join(tmpdir(), "redgreen-tirion-runs");
+const RUN_ID = /^([A-Za-z0-9_-]{1,64})$/;
+
+function runIdFile(runId) {
+  const m = typeof runId === "string" ? RUN_ID.exec(runId) : null;
+  if (!m) throw new TypeError("run id must match /^[A-Za-z0-9_-]{1,64}$/");
+  return join(RUNS_DIR, `${m[1]}.json`);
+}
+
+// The result file path for a run id. Creates RUNS_DIR. Pass the same run id to readTirionResult.
+export function resultFilePath(runId) {
+  const file = runIdFile(runId);
+  mkdirSync(RUNS_DIR, { recursive: true });
+  return file;
+}
 
 export function buildTirionArgs({ prompt, cwd, sessionId, resume = false, resultFile, timeoutSec = 900, maxModelRequests = 40, model, permissionMode = "fail-on-ask" }) {
   if (!prompt || !cwd || !sessionId || !resultFile) throw new Error("buildTirionArgs needs prompt, cwd, sessionId and resultFile");
@@ -65,20 +84,20 @@ export function tirionEnv(source = process.env) {
 // exit_code, exit_classification, model_steps, usage, tools {calls, errors}, final_text. A run exited 1 with
 // outcome "incomplete / recovery_exhausted" after it had written a perfectly good test, so the exit code is
 // recorded but never used as the verdict. The gate judges the files.
-export function readTirionResult(file) {
-  const safeFile = resolveInside(file, { label: "result file" });
-  if (!existsSync(safeFile)) return null;
+export function readTirionResult(runId) {
+  const file = runIdFile(runId);
+  if (!existsSync(file)) return null;
   try {
-    const j = JSON.parse(readFileSync(safeFile, "utf8"));
+    const j = JSON.parse(readFileSync(file, "utf8"));
     return { raw: j, modelRequests: j.model_steps ?? j.model_requests ?? null, outcome: j.outcome ? `${j.outcome.status}${j.outcome.reason ? `/${j.outcome.reason}` : ""}` : null, vortex: j.vortex ?? null };
   } catch { return null; }
 }
 
-export function runTirion({ exe = DEFAULT_TIRION, args, cwd, timeoutMs }) {
+export function runTirion({ args, cwd, timeoutMs, toolId = "tirion" }) {
   return new Promise((resolve) => {
     let child;
     try {
-      child = safeSpawn(exe, args, { cwd, env: tirionEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+      child = safeSpawn(toolId, args, { cwd, env: tirionEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
     } catch (e) {
       // 3 = Tirion not found, 2 = arguments or working directory refused by safe-exec
       return resolve({ code: e?.code === NOT_FOUND ? 3 : 2, tail: String(e.message) });

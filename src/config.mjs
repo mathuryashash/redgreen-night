@@ -27,7 +27,7 @@ export const DEFAULTS = {
   sonarTimeoutMs: 20 * 60_000,
   heartbeatMs: 60_000,
   stepRetries: 2,
-  tirion: { exe: "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe", model: null, timeoutSec: 900, maxModelRequests: 40, permissionMode: "fail-on-ask" },
+  tirion: { model: null, timeoutSec: 900, maxModelRequests: 40, permissionMode: "fail-on-ask" },
   commands: {
     attack: { command: "node", args: ["--test", "{file}"] },
     oldSuite: { command: "node", args: ["--test", "tests/*.test.mjs"] }

@@ -1,7 +1,9 @@
 // Safe process launching. Three rules, applied in one place so every call site gets them:
-//   1. An executable is resolved ONCE to an absolute path (override env var, process.execPath for node, or a
-//      manual search of the absolute PATH entries, honouring PATHEXT on Windows). Relative or empty PATH
-//      entries are ignored, so the current directory is never searched.
+//   1. Callers name a tool id (TOOL_IDS), never a path. Each id maps to an absolute executable that was resolved
+//      ONCE at module load (override env var, process.execPath for node, a fixed Tirion install path, System32 for
+//      taskkill, or a manual search of the absolute PATH entries, honouring PATHEXT on Windows). Relative or empty
+//      PATH entries are ignored, so the current directory is never searched. A tool that is not installed has null
+//      in the table and spawning it throws an error with code NOT_FOUND.
 //   2. Arguments are validated: strings only, no NUL. Values that must be a value and not an option (refs,
 //      branch names, session ids) are checked with assertNotOption.
 //   3. Paths are resolved with path.resolve and must stay inside an allowed root (path.relative check).
@@ -128,27 +130,59 @@ export function resolveExecutable(name, { env = process.env, platform = process.
   return found;
 }
 
-// Windows system tools (taskkill): look in System32 first, then PATH.
-export function resolveSystemExecutable(name, env = process.env) {
-  const root = env.SystemRoot ?? env.SYSTEMROOT;
-  return resolveExecutable(name, { trustedDirs: process.platform === "win32" && root ? [join(root, "System32")] : [] });
+// ---------------------------------------------------------------- tool table
+export const TOOL_IDS = Object.freeze(["git", "node", "npm", "gh", "tirion", "taskkill"]);
+
+export const TIRION_EXE = "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe";
+
+function startupPath(name) {
+  try { return resolveExecutable(name); } catch { return null; }
+}
+
+function fixedFile(file) {
+  return file && isRunnableFile(file, process.platform) ? file : null;
+}
+
+function systemTool(name) {
+  const root = process.env.SystemRoot ?? process.env.SYSTEMROOT;
+  return process.platform === "win32" && root ? fixedFile(join(root, "System32", name)) : null;
+}
+
+export const TOOL_PATHS = Object.freeze({
+  git: startupPath("git"),
+  node: process.execPath,
+  npm: startupPath("npm"),
+  gh: startupPath("gh"),
+  tirion: fixedFile(TIRION_EXE),
+  taskkill: systemTool("taskkill.exe")
+});
+
+// Looks the id up by comparing it with each table key, so the spawned file always comes from the table.
+function toolFile(toolId) {
+  if (typeof toolId !== "string") throw new TypeError("tool id must be a string");
+  for (const [id, file] of Object.entries(TOOL_PATHS)) {
+    if (id !== toolId) continue;
+    if (!file) throw notFound(id);
+    return file;
+  }
+  throw new TypeError(`unknown tool id ${JSON.stringify(toolId.slice(0, 40))}; expected one of ${TOOL_IDS.join(", ")}`);
 }
 
 // ---------------------------------------------------------------- launching
-function prepare(command, args, options) {
-  const exe = resolveExecutable(command);
+function prepare(toolId, args, options) {
+  const exe = toolFile(toolId);
   const argv = assertArgs(args);
   const opts = { ...options, shell: false };
   if (options.cwd !== undefined && options.cwd !== null) opts.cwd = resolveInside(options.cwd, { label: "cwd" });
   return { exe, argv, opts };
 }
 
-export function safeSpawnSync(command, args = [], options = {}) {
-  const { exe, argv, opts } = prepare(command, args, options);
+export function safeSpawnSync(toolId, args = [], options = {}) {
+  const { exe, argv, opts } = prepare(toolId, args, options);
   return spawnSync(exe, argv, opts);
 }
 
-export function safeSpawn(command, args = [], options = {}) {
-  const { exe, argv, opts } = prepare(command, args, options);
+export function safeSpawn(toolId, args = [], options = {}) {
+  const { exe, argv, opts } = prepare(toolId, args, options);
   return spawn(exe, argv, opts);
 }

@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { delimiter, isAbsolute, join, resolve } from "node:path";
 import {
   NOT_FOUND, allowRoot, allowedRoots, assertArg, assertArgs, assertNotOption, isInside,
-  resolveExecutable, resolveInside, safeSpawn, safeSpawnSync
+  TOOL_IDS, TOOL_PATHS, resolveExecutable, resolveInside, safeSpawn, safeSpawnSync
 } from "../src/safe-exec.mjs";
 import { git, revParse, ensureWorktree, changedFilesSince } from "../src/git.mjs";
 import { runTests } from "../src/testrun.mjs";
-import { runTirion } from "../src/tirion.mjs";
+import { RUNS_DIR, readTirionResult, resultFilePath, runTirion } from "../src/tirion.mjs";
 
 const win = process.platform === "win32";
 const scratch = () => mkdtempSync(join(tmpdir(), "rg-safe-"));
@@ -107,6 +107,30 @@ test("resolveExecutable: node is process.execPath, overrides must be absolute fi
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+// ---- tool table
+test("tool ids and the executable table are frozen and absolute", () => {
+  assert.deepEqual([...TOOL_IDS], ["git", "node", "npm", "gh", "tirion", "taskkill"]);
+  assert.ok(Object.isFrozen(TOOL_IDS) && Object.isFrozen(TOOL_PATHS));
+  assert.deepEqual(Object.keys(TOOL_PATHS), [...TOOL_IDS]);
+  assert.equal(TOOL_PATHS.node, process.execPath);
+  for (const file of Object.values(TOOL_PATHS)) assert.ok(file === null || isAbsolute(file));
+  assert.throws(() => { "use strict"; TOOL_PATHS.git = "/evil"; }, TypeError);
+  assert.throws(() => { "use strict"; TOOL_IDS.push("evil"); }, TypeError);
+});
+
+test("safeSpawn / safeSpawnSync: unknown or non-string tool ids are rejected, a path is not a tool id", () => {
+  for (const bad of ["definitely-not-a-tool", "", "GIT", process.execPath, "node ", "/usr/bin/git", "constructor", "__proto__", 1, null, undefined, ["node"]]) {
+    assert.throws(() => safeSpawnSync(bad, ["-v"]), TypeError, String(bad));
+    assert.throws(() => safeSpawn(bad, ["-v"]), TypeError, String(bad));
+  }
+});
+
+test("safeSpawnSync: a tool that is not installed throws NOT_FOUND", () => {
+  const missing = TOOL_IDS.find((id) => TOOL_PATHS[id] === null);
+  if (!missing) return; // every tool is installed on this machine
+  assert.throws(() => safeSpawnSync(missing, []), (e) => e.code === NOT_FOUND);
+});
+
 // ---- launching
 test("safeSpawnSync / safeSpawn: argument array, never a shell", async () => {
   const marker = "a b; echo injected && $(x) `y` | z";
@@ -156,6 +180,10 @@ test("runTests: runs through the resolved node; a missing command or bad cwd is 
     assert.equal(ok.status, "pass");
     const missing = await runTests({ command: "definitely-not-installed-xyz", args: [], cwd: dir });
     assert.equal(missing.status, "error");
+    for (const notTestTool of ["git", process.execPath]) {
+      const rejected = await runTests({ command: notTestTool, args: ["--version"], cwd: dir });
+      assert.equal(rejected.status, "error", `${notTestTool} is not a test tool id`);
+    }
     const bad = await runTests({ command: "node", args: ["a\0b"], cwd: dir });
     assert.equal(bad.status, "error");
     const outside = await runTests({ command: "node", args: ["-v"], cwd: resolve(tmpdir(), "..", "..", "..", "..") });
@@ -163,16 +191,17 @@ test("runTests: runs through the resolved node; a missing command or bad cwd is 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("runTirion: code 3 when the executable is missing, code 2 when arguments or cwd are refused", async () => {
+test("runTirion: code 3 when the tool is missing, code 2 when the tool id, arguments or cwd are refused", async () => {
   const dir = scratch();
   try {
-    const missing = await runTirion({ exe: join(dir, "no-such-tirion"), args: [], cwd: dir, timeoutMs: 1000 });
-    assert.equal(missing.code, 3);
-    const badArgs = await runTirion({ exe: process.execPath, args: ["a\0b"], cwd: dir, timeoutMs: 1000 });
+    if (TOOL_PATHS.tirion === null) assert.equal((await runTirion({ args: [], cwd: dir, timeoutMs: 1000 })).code, 3);
+    const badTool = await runTirion({ toolId: join(dir, "no-such-tirion"), args: [], cwd: dir, timeoutMs: 1000 });
+    assert.equal(badTool.code, 2);
+    const badArgs = await runTirion({ toolId: "node", args: ["a\0b"], cwd: dir, timeoutMs: 1000 });
     assert.equal(badArgs.code, 2);
-    const badCwd = await runTirion({ exe: process.execPath, args: ["-v"], cwd: resolve(tmpdir(), "..", "..", "..", ".."), timeoutMs: 1000 });
+    const badCwd = await runTirion({ toolId: "node", args: ["-v"], cwd: resolve(tmpdir(), "..", "..", "..", ".."), timeoutMs: 1000 });
     assert.equal(badCwd.code, 2);
-    const ran = await runTirion({ exe: process.execPath, args: ["-p", "42"], cwd: dir, timeoutMs: 30_000 });
+    const ran = await runTirion({ toolId: "node", args: ["-p", "42"], cwd: dir, timeoutMs: 30_000 });
     assert.equal(ran.code, 0);
     assert.match(ran.tail, /42/);
   } finally { rmSync(dir, { recursive: true, force: true }); }

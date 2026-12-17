@@ -5,14 +5,14 @@
 //
 // Every method is safe to run twice, because a step that was in flight at a kill is run again.
 
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { NOT_FOUND, safeSpawnSync } from "../safe-exec.mjs";
 import { changedFilesSince, commitAll, ensureWorktree, git, revParse } from "../git.mjs";
 import { createSonarClient } from "../sonar.mjs";
 import { runTests } from "../testrun.mjs";
-import { buildTirionArgs, fixPrompt, readTirionResult, redPrompt, runTirion } from "../tirion.mjs";
+import { buildTirionArgs, fixPrompt, readTirionResult, redPrompt, resultFilePath, runTirion } from "../tirion.mjs";
 
 export const attackTestPath = (config, id) => {
   const t = { dir: "tests/redgreen", prefix: "", suffix: ".test.mjs", ...(config.attackTest ?? {}) };
@@ -21,8 +21,15 @@ export const attackTestPath = (config, id) => {
 
 const shortId = (id) => createHash("sha1").update(id).digest("hex").slice(0, 8);
 
+// command is a safe-exec tool id ("gh").
 export function defaultExec(command, args, { cwd } = {}) {
-  const r = spawnSync(command, args, { cwd, encoding: "utf8", windowsHide: true });
+  let r;
+  try {
+    r = safeSpawnSync(command, args, { cwd, encoding: "utf8", windowsHide: true });
+  } catch (e) {
+    if (e?.code !== NOT_FOUND) throw e;
+    r = { status: null, stdout: "", stderr: e.message };
+  }
   return { status: r.status, stdout: (r.stdout ?? "").trim(), stderr: (r.stderr ?? "").trim() };
 }
 
@@ -36,13 +43,14 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
   };
 
   async function tirionStep({ role, f, wt, prompt, attemptKey }) {
-    const resultFile = join(config.runDir, "tirion", `${shortId(f.id)}.${role}.json`);
-    mkdirSync(join(config.runDir, "tirion"), { recursive: true });
+    const resultRunId = `${role}-${shortId(`${config.runId}:${f.id}`)}`;
+    const resultFile = resultFilePath(resultRunId);
+    rmSync(resultFile, { force: true }); // a result left by an earlier run must not be read as this one
     // Same session id every time, so a rerun after a kill resumes the same Tirion session when one exists.
     const sessionId = `rg-${role}-${shortId(f.id)}`;
     const args = buildTirionArgs({ prompt, cwd: wt, sessionId, resultFile, timeoutSec: config.tirion.timeoutSec, maxModelRequests: config.tirion.maxModelRequests, model: config.tirion.model ?? undefined, permissionMode: config.tirion.permissionMode ?? "fail-on-ask" });
-    const r = await tirion({ exe: config.tirion.exe, args, cwd: wt, timeoutMs: (config.tirion.timeoutSec + 60) * 1000 });
-    const result = readTirionResult(resultFile);
+    const r = await tirion({ args, cwd: wt, timeoutMs: (config.tirion.timeoutSec + 60) * 1000 });
+    const result = readTirionResult(resultRunId);
     // A non-zero exit is NOT a verdict. A real run exited 1 ("incomplete, recovery_exhausted") after writing a good
     // test. The gate judges the files, so only record what Tirion said.
     log.emit("tirion_run", { findingId: f.id, role, exitCode: r.code, outcome: result?.outcome ?? null, modelSteps: result?.modelRequests ?? null, attemptKey });

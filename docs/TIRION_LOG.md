@@ -21,3 +21,5 @@ Raw summary line for run 2:
 Honest notes
 - Run 2 reported `failed` only because of the denied test-run permission. After it, one unit test in tests/safe-exec.test.mjs compared a Windows path with a case difference (`.CMD` vs `.cmd`); a human fixed that one assertion line. `npm test` then gave 83 pass, 0 fail.
 - Whether SonarQube Cloud now reports these issues as closed is NOT VERIFIED until the commit is pushed and analysed.
+
+| 8 | 2026-12-18 | sess_28ff2b85a98d8088 | Cut Sonar taint paths (S8707/S8705): frozen tool-id table in safe-exec, tirion-smoke without argv paths, readTirionResult by checked run id, git `--` separators, tests | 5m 37s | claude-sonnet-5-5 | 26 (3 incomplete) | wrote all 12 files; the provider stream dropped at the very end (exit failed), so Tirion did not report. `npm test` run by hand afterwards: 93 pass, 0 fail. No manual code edits. Sonar re-analysis NOT VERIFIED until pushed |

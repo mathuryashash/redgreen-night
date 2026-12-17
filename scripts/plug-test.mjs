@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readLog } from "../src/log.mjs";
-import { resolveSystemExecutable, safeSpawnSync } from "../src/safe-exec.mjs";
+import { safeSpawnSync } from "../src/safe-exec.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const runId = `plug-${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}`;
@@ -51,7 +51,7 @@ async function waitFor(pred, ms, what) {
 
 function killTree(pid) {
   try {
-    const r = safeSpawnSync(resolveSystemExecutable("taskkill"), ["/F", "/T", "/PID", String(pid)], { encoding: "utf8", windowsHide: true });
+    const r = safeSpawnSync("taskkill", ["/F", "/T", "/PID", String(pid)], { encoding: "utf8", windowsHide: true });
     return r.status === 0;
   } catch { return false; }
 }

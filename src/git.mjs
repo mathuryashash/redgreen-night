@@ -26,9 +26,9 @@ export function ensureWorktree({ repo, dir, branch, base }) {
   if (existsSync(target) && existsSync(`${target}/.git`)) return { created: false, dir };
   if (branchExists(repo, branch)) {
     git(repo, ["worktree", "prune"]);
-    git(repo, ["worktree", "add", target, branch]);
+    git(repo, ["worktree", "add", "--", target, branch]);
   } else {
-    git(repo, ["worktree", "add", "-b", branch, target, assertNotOption(base, "base ref")]);
+    git(repo, ["worktree", "add", "-b", branch, "--", target, assertNotOption(base, "base ref")]);
   }
   return { created: true, dir };
 }
@@ -42,7 +42,7 @@ export function commitAll(cwd, message) {
 }
 
 export function changedFilesSince(cwd, baseRef) {
-  const out = git(cwd, ["diff", "--name-only", "--no-renames", assertNotOption(baseRef, "base ref"), "HEAD"]).out;
+  const out = git(cwd, ["diff", "--name-only", "--no-renames", assertNotOption(baseRef, "base ref"), "HEAD", "--"]).out;
   return out ? out.split("\n").map((s) => s.trim()).filter(Boolean) : [];
 }
 
@@ -60,5 +60,5 @@ export function unlinkModulesLink(dir) {
 export function removeWorktree(repo, dir) {
   const target = resolveInside(dir, { label: "worktree dir" });
   unlinkModulesLink(target);
-  git(repo, ["worktree", "remove", "--force", target], { allowFail: true });
+  git(repo, ["worktree", "remove", "--force", "--", target], { allowFail: true });
 }
