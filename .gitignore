@@ -11,3 +11,4 @@ cdk.out/
 .pytest_cache/
 dist/
 .DS_Store
+runs/
