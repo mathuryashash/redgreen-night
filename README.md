@@ -48,6 +48,8 @@ node src/cli.mjs --live-local --config config/expresscart.night.json --only-rule
 
 `config/expresscart.night.json` is the config for the real night (target path, project key `mathuryashash_expressCart`, branch prefix `redgreen/`, attack test location, old suite command, at most 8 findings, 7 hour wall clock). The real night is `node src/cli.mjs --live --i-understand-this-pushes --config config/expresscart.night.json` and has not been run.
 
+What the rehearsal showed (run `live-local-3`, report in `docs/sample-morning-report-live-local.md`): finding jssecurity:S2083 (path traversal in `routes/product.js`) got a Tirion-written attack test that fails on the unchanged code, a Tirion-written fix (path resolved and kept inside `public/`), and the local gate passed: attack test green, old suite 86 of 86. Total 9 minutes. That is a local pass only. SonarQube was skipped, so it is not counted as fixed. Two earlier rehearsals went wrong and are described here: a hung test harness made the gate refuse a good fix, and a harness timeout was once misread as proof that the attack test fails. Both are fixed and covered by unit tests.
+
 How expressCart tests run here: `scripts/run-expresscart-tests.mjs` starts a private in-memory mongod (mongodb-memory-server), sets `databaseConnectionString` for the app, runs ava one worker at a time, and replays the app's `appStarted` event to late listeners (`scripts/ec-preload.cjs`), because with a fast local database the app starts before ava's `before` hook listens and the suite would hang. Details and numbers: `docs/EXPRESSCART_BASELINE.md`.
 
 ## How it survives a power cut
@@ -79,7 +81,7 @@ A step that was in flight is run again from its start. That is the honest cost o
 
 - Live mode: pushing, `gh pr create`, `gh pr merge --match-head-commit`, the SonarQube polling against a real pull request. Only unit tested with fakes.
 - Whether SonarQube Cloud now reports our own repo's findings as closed after the Tirion fixes (needs a push and an analysis).
-- Fix quality across many findings. The local rehearsal covered one expressCart finding; see `build/PROGRESS.md` and `docs/TIRION_LOG.md` for what happened.
+- Fix quality across many findings. The local rehearsal covered one expressCart finding; see `docs/TIRION_LOG.md` for what happened.
 - Most expressCart taint findings (log injection, DOM XSS, stack trace) are expected to end as "could not prove". The plan and reasons are in `docs/FINDINGS_PLAN.md`.
 - A 6 hour unattended run. Nothing has run longer than a few minutes.
 - Token and dollar numbers. The log records Tirion model steps only.
