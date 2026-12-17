@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-f1", "ruleKey": "javascript:S2083", "file": "lib/files.mjs", "line": 6, "message": "Change this code to not construct the path from user-controlled data.", "severity": "BLOCKER" },
+  "sonar": "ok", "modelRequests": { "red": 1, "fix": 2 } }

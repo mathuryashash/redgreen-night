@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-f7", "ruleKey": "javascript:S4790", "file": "lib/hash.mjs", "line": 3, "message": "Make sure this weak hash algorithm is not used in a sensitive context here.", "severity": "CRITICAL" },
+  "sonar": "stale", "modelRequests": { "red": 1, "fix": 2 } }

@@ -1,0 +1,69 @@
+// Runs a test command in a worktree and turns TAP output into the small run shape the gate uses:
+// { status: "pass" | "fail" | "error" | "timeout", tests, pass, fail, failedTests }.
+// parseTap is pure. runTests spawns a process with an argument array (no shell, safe with spaces in paths).
+
+import { spawn, spawnSync } from "node:child_process";
+
+const FILE_NAME = /\.(?:[cm]?[jt]sx?)$/i;
+
+export function parseTap(text, exitCode) {
+  const failedTests = [];
+  let fileLevelFailure = false;
+  let tests = null;
+  let pass = null;
+  let fail = null;
+  for (const raw of String(text).split(/\r?\n/)) {
+    const m = /^(\s*)not ok \d+ - (.+?)(?:\s+# .*)?$/.exec(raw);
+    if (m) {
+      const name = m[2].trim();
+      // Node reports a test FILE that crashed (syntax error, missing import) as a failing "test" named after the file.
+      if (FILE_NAME.test(name)) fileLevelFailure = true;
+      else failedTests.push(name);
+      continue;
+    }
+    const s = /^# (tests|pass|fail) (\d+)/.exec(raw);
+    if (s) {
+      const n = Number(s[2]);
+      if (s[1] === "tests") tests = n;
+      else if (s[1] === "pass") pass = n;
+      else fail = n;
+    }
+  }
+  if (tests === null || tests === 0) return { status: "error", tests: tests ?? 0, pass: pass ?? 0, fail: fail ?? 0, failedTests, why: "no test results found" };
+  if (fileLevelFailure && failedTests.length === 0) return { status: "error", tests, pass, fail, failedTests, why: "the test file crashed before any test ran" };
+  if ((fail ?? 0) > 0 || failedTests.length > 0 || exitCode !== 0) {
+    return { status: "fail", tests, pass, fail, failedTests: [...new Set(failedTests)] };
+  }
+  return { status: "pass", tests, pass, fail: 0, failedTests: [] };
+}
+
+export function killTree(pid) {
+  if (process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(pid)], { stdio: "ignore" });
+  else { try { process.kill(-pid, "SIGKILL"); } catch { /* already gone */ } }
+}
+
+// When this code itself runs under `node --test`, NODE_TEST_CONTEXT is set and a nested `node --test`
+// would print machine-readable output instead of TAP. Strip it so the target's tests report normally.
+export function cleanEnv(source = process.env) {
+  const env = { ...source };
+  delete env.NODE_TEST_CONTEXT;
+  return env;
+}
+
+export function runTests({ command, args = [], cwd, timeoutMs = 120_000, env }) {
+  return new Promise((resolve) => {
+    let out = "";
+    let timedOut = false;
+    const child = spawn(command, args, { cwd, env: env ?? cleanEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    const timer = setTimeout(() => { timedOut = true; killTree(child.pid); }, timeoutMs);
+    const take = (d) => { if (out.length < 2_000_000) out += d; };
+    child.stdout.on("data", take);
+    child.stderr.on("data", take);
+    child.on("error", (err) => { clearTimeout(timer); resolve({ status: "error", tests: 0, pass: 0, fail: 0, failedTests: [], why: String(err.message) }); });
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      if (timedOut) return resolve({ status: "timeout", tests: 0, pass: 0, fail: 0, failedTests: [], why: `killed after ${timeoutMs} ms` });
+      resolve({ ...parseTap(out, code), exitCode: code });
+    });
+  });
+}

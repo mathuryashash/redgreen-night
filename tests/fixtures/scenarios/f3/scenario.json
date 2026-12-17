@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-f3", "ruleKey": "javascript:S6418", "file": "lib/secrets.mjs", "line": 1, "message": "Review this potentially hard-coded credential.", "severity": "BLOCKER" },
+  "sonar": "ok", "modelRequests": { "red": 3, "fix": 0 } }

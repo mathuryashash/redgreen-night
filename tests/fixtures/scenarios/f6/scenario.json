@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-f6", "ruleKey": "javascript:S2245", "file": "lib/token.mjs", "line": 4, "message": "Make sure that using this pseudorandom number generator is safe here.", "severity": "CRITICAL" },
+  "sonar": "error", "modelRequests": { "red": 1, "fix": 1 } }

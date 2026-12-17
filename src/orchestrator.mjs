@@ -1,0 +1,320 @@
+// The durable per-finding workflow, built on Omega (@future-agi/omega-core).
+//
+// How a kill is survived:
+//  1. Omega's workflow runner writes a checkpoint after every step. We save it to disk (atomic rename).
+//  2. Each step also saves its own result in a small ledger file. A step that finished but whose
+//     checkpoint was not written yet is answered from the ledger instead of being done again.
+//  3. Every outside effect (push, PR, merge) is keyed by finding id, so doing it twice does it once.
+//  4. The JSONL run log says which steps started and never finished. On restart that becomes a
+//     run_resumed event, which is what the morning report and the plug test read.
+// A step that was in flight when the process died is run again from its start. Steps are written for that.
+
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, defineWorkflow, inputStep, outputStep, tool, toolStep
+} from "@future-agi/omega-core";
+import { CODES, evaluateFinal, evaluateLocal, evaluateRed } from "./gate.mjs";
+import { classifySonar } from "./sonar.mjs";
+import { createLog, readLog, summariseState } from "./log.mjs";
+
+export const STEPS = ["red", "fix", "local_gate", "push_pr", "poll_sonar", "decide", "record"];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ------------------------------------------------------------------ ledger
+
+function createLedger(dir) {
+  mkdirSync(dir, { recursive: true });
+  const file = (id, step) => join(dir, `${id.replace(/[^\w.-]/g, "_")}.${step}.json`);
+  return {
+    read(id, step) {
+      const f = file(id, step);
+      if (!existsSync(f)) return null;
+      try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; }
+    },
+    write(id, step, result) {
+      const f = file(id, step);
+      writeFileSync(`${f}.tmp`, JSON.stringify(result));
+      renameSync(`${f}.tmp`, f);
+    }
+  };
+}
+
+// ------------------------------------------------------------------ the run
+
+export async function runOrchestrator({ config, adapter, log: injectedLog, onStepStarted }) {
+  mkdirSync(config.runDir, { recursive: true });
+  const logFile = join(config.runDir, "run.jsonl");
+  const log = injectedLog ?? createLog(logFile, { runId: config.runId });
+  const ledger = createLedger(join(config.runDir, "ledger"));
+  const checkpointDir = join(config.runDir, "checkpoints");
+  mkdirSync(checkpointDir, { recursive: true });
+
+  // ---- what happened before this process started
+  const before = readLog(logFile);
+  // Ignore lines written by this very process (start-up notes): "before" means before us.
+  before.events = before.events.filter((e) => e.pid !== process.pid);
+  const state = summariseState(before.events);
+  const attempts = new Map(state.attempts);
+  const finished = before.events.some((e) => e.type === "run_finished");
+  if (finished) {
+    log.emit("run_already_finished", { note: "the log already holds run_finished; nothing to do" });
+    return { alreadyFinished: true, logFile };
+  }
+  const firstStart = before.events.find((e) => e.type === "run_started");
+  const runStartMs = firstStart ? Date.parse(firstStart.ts) : Date.now();
+  if (!firstStart) {
+    log.emit("run_started", {
+      mode: config.dryRun ? "dry-run" : "live",
+      adapter: adapter.kind,
+      projectKey: config.projectKey,
+      limits: config.limits,
+      note: config.dryRun ? "dry run: nothing is pushed, no pull request, no merge, model steps are scripted" : "live run"
+    });
+  } else {
+    const last = state.lastEvent;
+    log.emit("run_resumed", {
+      previousPid: last?.pid ?? null,
+      lastEventAt: last?.ts ?? null,
+      downtimeMs: last ? Date.now() - Date.parse(last.ts) : null,
+      interrupted: state.interrupted.map((e) => ({ findingId: e.findingId, step: e.step, startedAt: e.ts, startLine: e.line, attempt: e.attempt })),
+      tornLines: before.torn
+    });
+  }
+
+  const heartbeat = setInterval(() => log.emit("heartbeat", { upMs: Date.now() - runStartMs }), config.heartbeatMs);
+  heartbeat.unref();
+
+  // ---- step plumbing
+  const findings = new Map();
+  let baselineFailing = [];
+
+  async function runStep(findingId, step, fn) {
+    const key = `${findingId}::${step}`;
+    const attempt = (attempts.get(key) ?? 0) + 1;
+    attempts.set(key, attempt);
+    log.emit("step_started", { findingId, step, attempt });
+    onStepStarted?.({ findingId, step, attempt });
+    const t0 = Date.now();
+    const cached = ledger.read(findingId, step);
+    if (cached) {
+      log.emit("step_replayed", { findingId, step, attempt, note: "finished before the kill; answered from the ledger, not run again" });
+      return cached;
+    }
+    try {
+      const result = await fn();
+      ledger.write(findingId, step, result);
+      log.emit("step_finished", { findingId, step, attempt, durationMs: Date.now() - t0, modelRequests: result.modelRequests ?? 0, summary: result.summary ?? null });
+      return result;
+    } catch (err) {
+      log.emit("step_failed", { findingId, step, attempt, durationMs: Date.now() - t0, error: String(err?.message ?? err) });
+      throw err;
+    }
+  }
+
+  const terminalOf = (id) => {
+    const red = ledger.read(id, "red");
+    if (red && red.verdict.decision !== "proved") return { stage: "red", verdict: red.verdict };
+    const gate = ledger.read(id, "local_gate");
+    if (gate && gate.local.decision !== "merge") return { stage: "local_gate", verdict: gate.local };
+    return null;
+  };
+
+  const impl = {
+    async red(id) {
+      const f = findings.get(id);
+      const prep = await adapter.prepare(f);
+      const w = await adapter.writeRed(f, prep.worktree);
+      const baseAttack = await adapter.runAttack(prep.worktree, w.testPath);
+      const verdict = evaluateRed({ baseAttack });
+      return {
+        ...prep, ...w, baseAttack, verdict: { decision: verdict.decision, codes: verdict.codes, reasons: verdict.reasons },
+        modelRequests: w.modelRequests,
+        summary: verdict.decision === "proved" ? `attack test ${w.testPath} fails on the unchanged code (${baseAttack.failedTests.join("; ") || "assertion failed"})` : `could not prove: ${verdict.codes.join(", ")}`
+      };
+    },
+    async fix(id) {
+      if (terminalOf(id)) return { skipped: true, summary: "skipped, no proof" };
+      const f = findings.get(id);
+      const red = ledger.read(id, "red");
+      const w = await adapter.writeFix(f, red.worktree);
+      const changedFiles = adapter.changedFiles(red.worktree, red.redSha);
+      return { fixSha: w.fixSha, changedFiles, modelRequests: w.modelRequests, summary: `fix commit ${w.fixSha.slice(0, 7)} changes ${changedFiles.join(", ") || "nothing"}` };
+    },
+    async local_gate(id) {
+      if (terminalOf(id)) return { skipped: true, summary: "skipped, no proof" };
+      const red = ledger.read(id, "red");
+      const fix = ledger.read(id, "fix");
+      const fixedAttack = await adapter.runAttack(red.worktree, red.testPath);
+      const oldSuite = await adapter.runOldSuite(red.worktree);
+      const local = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack, oldSuite, changedFiles: fix.changedFiles, baselineFailingTests: baselineFailing, policy: config.policy });
+      return {
+        fixedAttack, oldSuite, local: { decision: local.decision, codes: local.codes, reasons: local.reasons },
+        summary: local.merge ? `attack test passes, old suite ${oldSuite.pass}/${oldSuite.tests} pass, files allowed` : `refused locally: ${local.codes.join(", ")}`
+      };
+    },
+    async push_pr(id) {
+      const t = terminalOf(id);
+      if (t) return { skipped: true, summary: `nothing pushed (${t.stage})` };
+      const red = ledger.read(id, "red");
+      const fix = ledger.read(id, "fix");
+      const pr = await adapter.pushAndOpenPr(findings.get(id), { branch: red.branch, headSha: fix.fixSha });
+      return { ...pr, summary: `${config.dryRun ? "dry run, would open" : "opened"} PR ${pr.pullNumber} for ${fix.fixSha.slice(0, 7)}${pr.duplicate ? " (already existed, reused)" : ""}` };
+    },
+    async poll_sonar(id) {
+      if (terminalOf(id)) return { skipped: true, summary: "not asked, refused earlier" };
+      const f = findings.get(id);
+      const pr = ledger.read(id, "push_pr");
+      const started = Date.now();
+      let snap;
+      let verdict;
+      for (let attempt = 1; ; attempt += 1) {
+        snap = await adapter.snapshot(f, { headSha: pr.headSha, pullNumber: pr.pullNumber, attempt });
+        verdict = classifySonar({ ...snap, timedOut: false });
+        log.emit("sonar_poll", { findingId: id, attempt, state: verdict.state, detail: verdict.detail });
+        if (verdict.state === "ok" || verdict.state === "error") break;
+        if (Date.now() - started >= config.sonarTimeoutMs) {
+          verdict = classifySonar({ ...snap, timedOut: true });
+          break;
+        }
+        await sleep(config.pollIntervalMs);
+      }
+      const timedOut = verdict.state !== "ok" && verdict.state !== "error";
+      return { sonar: { ...snap, timedOut }, state: verdict.state, detail: verdict.detail, summary: `SonarQube PR gate: ${verdict.state} (${verdict.detail})` };
+    },
+    async decide(id) {
+      const f = findings.get(id);
+      const red = ledger.read(id, "red");
+      const gate = ledger.read(id, "local_gate");
+      let verdict;
+      if (red.verdict.decision !== "proved") verdict = evaluateRed({ baseAttack: red.baseAttack });
+      else if (gate.local.decision !== "merge") {
+        verdict = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack: gate.fixedAttack, oldSuite: gate.oldSuite, changedFiles: ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineFailing, policy: config.policy });
+      } else {
+        verdict = evaluateFinal({
+          baseAttack: red.baseAttack, fixedAttack: gate.fixedAttack, oldSuite: gate.oldSuite,
+          changedFiles: ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineFailing, policy: config.policy,
+          sonar: ledger.read(id, "poll_sonar").sonar
+        });
+      }
+      let merged = null;
+      if (verdict.merge) merged = await adapter.merge(f, { pullNumber: ledger.read(id, "push_pr").pullNumber });
+      return {
+        decision: verdict.decision, codes: verdict.codes, reasons: verdict.reasons, merged,
+        summary: verdict.merge ? (config.dryRun ? "gate says merge (dry run: not merged)" : "gate says merge, merged") : `${verdict.decision}: ${verdict.codes.join(", ")}`
+      };
+    },
+    async record(id) {
+      const d = ledger.read(id, "decide");
+      const outcome = { merge: "merged", refuse: "refused" }[d.decision] ?? d.decision;
+      if (!readLog(logFile).events.some((e) => e.type === "finding_done" && e.findingId === id)) {
+        log.emit("finding_done", { findingId: id, outcome, dryRun: config.dryRun, codes: d.codes, reasons: d.reasons.map((r) => r.plain) });
+      }
+      return { outcome, summary: `recorded ${outcome}` };
+    }
+  };
+
+  // ---- Omega workflow: one tool step per row of the pipeline table
+  const tools = new ToolRegistry();
+  for (const step of STEPS) {
+    tools.register(tool({
+      name: `rg_${step}`,
+      description: `RedGreen Night step: ${step}`,
+      inputSchema: { findingId: "string" },
+      execute: async ({ findingId }) => {
+        const r = await runStep(findingId, step, () => impl[step](findingId));
+        return { step, ok: true, summary: r.summary ?? null };
+      }
+    }));
+  }
+  const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry() });
+  let currentFinding = null;
+  const runner = new AgentWorkflowRunner({
+    runtime,
+    agents: [],
+    onEvent: (event) => {
+      if (event.kind !== "workflow.checkpointed" || !currentFinding) return;
+      const file = join(checkpointDir, `${currentFinding.replace(/[^\w.-]/g, "_")}.json`);
+      writeFileSync(`${file}.tmp`, JSON.stringify({ workflowRunId: event.workflowRunId, checkpoint: event.checkpoint }));
+      renameSync(`${file}.tmp`, file);
+      log.emit("checkpoint", { findingId: currentFinding, phase: event.checkpoint.phase, completed: event.checkpoint.completedNodeIds, next: event.checkpoint.nextNodeIds });
+    }
+  });
+  const retry = { maxAttempts: Math.max(1, config.stepRetries), backoffMs: 100 };
+  const workflow = defineWorkflow({
+    id: "redgreen-finding",
+    name: "RedGreen Night finding",
+    steps: [
+      inputStep(),
+      ...STEPS.map((s) => toolStep(s, `rg_${s}`, { arguments: { findingId: "{{input.findingId}}" }, retry })),
+      outputStep("final", { inputFrom: "nodes.record.content" })
+    ]
+  }).workflow;
+
+  // ---- run-level step: fetch findings and the baseline of the old suite
+  const fetched = await runStep("_run", "fetch", async () => {
+    const list = await adapter.listFindings();
+    const baseline = await adapter.baselineOldSuite();
+    return {
+      findings: list, baseline: { status: baseline.status, tests: baseline.tests, pass: baseline.pass, failedTests: baseline.failedTests },
+      summary: `${list.length} findings; old suite on base: ${baseline.pass}/${baseline.tests} pass${baseline.failedTests.length ? `, ${baseline.failedTests.length} already failing` : ""}`
+    };
+  });
+  for (const f of fetched.findings) findings.set(f.id, f);
+  baselineFailing = fetched.baseline.failedTests ?? [];
+  // The adapter keeps its own scenario table in memory; make sure it is loaded after a restart.
+  if (typeof adapter.listFindingsIfNeeded === "function") await adapter.listFindingsIfNeeded();
+
+  // ---- the loop
+  const counts = { merged: 0, refused: 0, could_not_prove: 0, error: 0 };
+  let stopped = null;
+  const order = fetched.findings.slice(0, config.limits.maxFindings);
+  if (fetched.findings.length > order.length) log.emit("limit_reached", { limit: "maxFindings", value: config.limits.maxFindings, notRun: fetched.findings.length - order.length });
+
+  for (const f of order) {
+    const doneNow = readLog(logFile).events;
+    const done = doneNow.find((e) => e.type === "finding_done" && e.findingId === f.id);
+    if (done) { counts[done.outcome === "merged" ? "merged" : done.outcome] += 1; continue; }
+
+    const used = doneNow.filter((e) => e.type === "step_finished").reduce((n, e) => n + (e.modelRequests ?? 0), 0);
+    if (used >= config.limits.maxModelRequests) { stopped = { limit: "maxModelRequests", value: config.limits.maxModelRequests, used }; break; }
+    if (Date.now() - runStartMs >= config.limits.wallClockMs) { stopped = { limit: "wallClockMs", value: config.limits.wallClockMs }; break; }
+
+    const startedBefore = doneNow.some((e) => e.type === "finding_started" && e.findingId === f.id);
+    log.emit(startedBefore ? "finding_resumed" : "finding_started", { findingId: f.id, ruleKey: f.ruleKey, file: f.file, sourceLine: f.line, message: f.message });
+
+    currentFinding = f.id;
+    const cpFile = join(checkpointDir, `${f.id.replace(/[^\w.-]/g, "_")}.json`);
+    let saved = null;
+    if (existsSync(cpFile)) { try { saved = JSON.parse(readFileSync(cpFile, "utf8")); } catch { saved = null; } }
+    let result;
+    try {
+      if (saved && saved.checkpoint.phase !== "finished") {
+        log.emit("workflow_resume", { findingId: f.id, completed: saved.checkpoint.completedNodeIds, next: saved.checkpoint.nextNodeIds });
+        result = await runner.resume(workflow, { input: { findingId: f.id } }, { checkpoint: saved.checkpoint });
+      } else if (saved) {
+        // finished in the previous process, only the final log line might be missing
+        await runStep(f.id, "record", () => impl.record(f.id));
+        result = { status: "succeeded" };
+      } else {
+        result = await runner.run(workflow, { input: { findingId: f.id } });
+      }
+    } catch (err) {
+      result = { status: "failed", error: String(err?.message ?? err) };
+    }
+    if (result.status !== "succeeded") {
+      const why = result.error ?? JSON.stringify(result.failure ?? result.status);
+      log.emit("finding_done", { findingId: f.id, outcome: "error", codes: [], reasons: [`workflow ${result.status}: ${why}`], dryRun: config.dryRun });
+    }
+    const outcome = readLog(logFile).events.findLast((e) => e.type === "finding_done" && e.findingId === f.id)?.outcome ?? "error";
+    counts[outcome] = (counts[outcome] ?? 0) + 1;
+  }
+  currentFinding = null;
+
+  if (stopped) log.emit("limit_reached", stopped);
+  clearInterval(heartbeat);
+  log.emit("run_finished", { counts, stopped, elapsedMs: Date.now() - runStartMs });
+  return { counts, logFile, stopped };
+}
+
+export { CODES };

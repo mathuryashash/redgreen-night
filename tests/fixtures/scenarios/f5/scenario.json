@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-f5", "ruleKey": "javascript:S3330", "file": "lib/cookies.mjs", "line": 2, "message": "Make sure creating this cookie without the HttpOnly flag is safe.", "severity": "MAJOR" },
+  "sonar": "ok", "modelRequests": { "red": 1, "fix": 2 } }

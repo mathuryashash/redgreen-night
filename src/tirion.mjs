@@ -1,0 +1,82 @@
+// Tirion hand-off. Argument building and exit-code reading are pure. The runner uses spawn with an
+// argument array and an allowlisted environment (never a shell string; the home path has a space).
+
+import { spawn } from "node:child_process";
+import { readFileSync, existsSync } from "node:fs";
+import { killTree } from "./testrun.mjs";
+
+export const DEFAULT_TIRION = "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe";
+
+export function buildTirionArgs({ prompt, cwd, sessionId, resume = false, resultFile, timeoutSec = 900, maxModelRequests = 40, model }) {
+  if (!prompt || !cwd || !sessionId || !resultFile) throw new Error("buildTirionArgs needs prompt, cwd, sessionId and resultFile");
+  const args = ["--prompt", prompt, "-C", cwd, "--access", "workspace", "--prompt-permission-mode", "fail-on-ask",
+    resume ? "--resume" : "--session-id", sessionId,
+    "--result-file", resultFile, "--timeout", String(timeoutSec), "--max-model-requests", String(maxModelRequests)];
+  if (model) args.push("--build-base-model", model);
+  return args;
+}
+
+// From `tirion --help`: 0 ok, 1 failed, 2 usage, 3 not found, 75 provider unreachable (safe to rerun), 130 Ctrl+C, 143 timeout.
+export function interpretTirionExit(code) {
+  const table = {
+    0: { ok: true, retry: false, why: "ok" },
+    1: { ok: false, retry: false, why: "Tirion reported failure" },
+    2: { ok: false, retry: false, why: "bad Tirion arguments" },
+    3: { ok: false, retry: false, why: "Tirion not found" },
+    75: { ok: false, retry: true, why: "model provider unreachable" },
+    130: { ok: false, retry: false, why: "interrupted" },
+    143: { ok: false, retry: false, why: "Tirion timeout" }
+  };
+  return table[code] ?? { ok: false, retry: false, why: `unknown exit code ${code}` };
+}
+
+export function redPrompt(finding, testPath) {
+  return [
+    "ROLE: attack-test writer. You are not allowed to fix anything.",
+    `SonarQube found this security issue: rule ${finding.ruleKey} in ${finding.file}${finding.line ? ` line ${finding.line}` : ""}: ${finding.message}`,
+    `Write ONE test file at ${testPath} that demonstrates the problem by FAILING on the current code.`,
+    "Use the project's own test framework. Do not edit any other file. Do not change the code under test.",
+    "If you cannot make a real failing test, say so plainly and write nothing."
+  ].join("\n");
+}
+
+export function fixPrompt(finding, testPath) {
+  return [
+    "ROLE: fixer.",
+    `Fix this SonarQube security issue: rule ${finding.ruleKey} in ${finding.file}${finding.line ? ` line ${finding.line}` : ""}: ${finding.message}`,
+    `The attack test ${testPath} currently fails and must pass after your change.`,
+    "Keep the change small. Do not edit tests, CI files, package manifests or Sonar settings. Existing tests must keep passing."
+  ].join("\n");
+}
+
+const ENV_ALLOW = ["PATH", "SystemRoot", "SYSTEMROOT", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "TEMP", "TMP", "HOME", "ComSpec", "PATHEXT"];
+
+export function tirionEnv(source = process.env) {
+  const env = {};
+  for (const k of ENV_ALLOW) if (source[k] !== undefined) env[k] = source[k];
+  env.TIRION_DISABLE_TELEMETRY = "1";
+  env.TIRION_DISABLE_TRACE_UPLOADS = "1";
+  return env;
+}
+
+// Reads usage out of Tirion's --result-file JSON. The exact schema is not verified, so every field is optional.
+export function readTirionResult(file) {
+  if (!existsSync(file)) return null;
+  try {
+    const j = JSON.parse(readFileSync(file, "utf8"));
+    return { raw: j, modelRequests: j.model_requests ?? j.modelRequests ?? j.usage?.model_requests ?? null, vortex: j.vortex ?? null };
+  } catch { return null; }
+}
+
+export function runTirion({ exe = DEFAULT_TIRION, args, cwd, timeoutMs }) {
+  return new Promise((resolve) => {
+    const child = spawn(exe, args, { cwd, env: tirionEnv(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+    let tail = "";
+    const keep = (d) => { tail = (tail + d).slice(-4000); };
+    child.stdout.on("data", keep);
+    child.stderr.on("data", keep);
+    const timer = setTimeout(() => killTree(child.pid), timeoutMs);
+    child.on("error", (e) => { clearTimeout(timer); resolve({ code: 3, tail: String(e.message) }); });
+    child.on("close", (code) => { clearTimeout(timer); resolve({ code, tail }); });
+  });
+}
