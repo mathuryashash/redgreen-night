@@ -7,6 +7,10 @@ export const DEFAULTS = {
   runId: null, // set at start-up when not given
   runsDir: "runs",
   dryRun: true,
+  liveLocal: false, // real Tirion and real local gate, but no push, no PR, no merge, SonarQube step SKIPPED
+  findingRules: null, // optional list of rule keys to attempt, in this order, e.g. ["jssecurity:S2083"]
+  attackTest: { dir: "tests/redgreen", prefix: "", suffix: ".test.mjs" }, // where the red writer must put its test
+  testHint: "", // extra target-specific text for the red writer and fixer prompts
   targetRepoPath: null, // live mode only: the fork that Hermes imported into SonarQube Cloud
   baseBranch: "main",
   branchPrefix: "redgreen/",
@@ -23,7 +27,7 @@ export const DEFAULTS = {
   sonarTimeoutMs: 20 * 60_000,
   heartbeatMs: 60_000,
   stepRetries: 2,
-  tirion: { exe: "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe", model: null, timeoutSec: 900, maxModelRequests: 40 },
+  tirion: { exe: "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe", model: null, timeoutSec: 900, maxModelRequests: 40, permissionMode: "fail-on-ask" },
   commands: {
     attack: { command: "node", args: ["--test", "{file}"] },
     oldSuite: { command: "node", args: ["--test", "tests/*.test.mjs"] }
@@ -44,7 +48,7 @@ export function parseArgs(argv) {
     const a = argv[i];
     if (!a.startsWith("--")) throw new Error(`unexpected argument ${a}`);
     const [k, inline] = a.slice(2).split("=");
-    const needsValue = !["dry-run", "live", "i-understand-this-pushes"].includes(k);
+    const needsValue = !["dry-run", "live", "live-local", "i-understand-this-pushes"].includes(k);
     flags[k] = needsValue ? (inline ?? argv[++i]) : true;
     if (needsValue && flags[k] === undefined) throw new Error(`--${k} needs a value`);
   }
@@ -58,7 +62,13 @@ export function buildConfig(flags = {}, fileConfig = {}) {
     if (!flags["i-understand-this-pushes"]) throw new Error("--live pushes branches and opens pull requests. Add --i-understand-this-pushes to confirm. Not enabled in stage 1.");
     cfg.dryRun = false;
   }
-  if (flags["dry-run"]) cfg.dryRun = true;
+  if (flags["live-local"]) {
+    if (flags.live) throw new Error("use either --live or --live-local, not both");
+    cfg.dryRun = false;
+    cfg.liveLocal = true;
+  }
+  if (flags["dry-run"]) { cfg.dryRun = true; cfg.liveLocal = false; }
+  if (flags["only-rule"]) cfg.findingRules = String(flags["only-rule"]).split(",").filter(Boolean);
   if (flags["run-id"]) cfg.runId = flags["run-id"];
   if (flags["runs-dir"]) cfg.runsDir = flags["runs-dir"];
   if (flags.target) cfg.targetRepoPath = flags.target;

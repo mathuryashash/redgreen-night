@@ -1,0 +1,18 @@
+{
+  "targetRepoPath": "D:/hackathons/nightshift/targets/expressCart-fork",
+  "baseBranch": "master",
+  "projectKey": "mathuryashash_expressCart",
+  "branchPrefix": "redgreen/",
+  "findingRules": ["jssecurity:S2083", "jssecurity:S6776", "jssecurity:S5145", "jssecurity:S7044", "jssecurity:S2631"],
+  "limits": { "maxFindings": 8, "maxModelRequests": 400, "wallClockMs": 25200000, "testTimeoutMs": 420000 },
+  "policy": { "maxChangedFiles": 4 },
+  "attackTest": { "dir": "test/specs", "prefix": "redgreen_", "suffix": ".js" },
+  "commands": {
+    "attack": { "command": "node", "args": ["D:/hackathons/nightshift/repo/scripts/run-expresscart-tests.mjs", "--modules-from", "D:/hackathons/nightshift/targets/expressCart-fork", "--", "{file}"] },
+    "oldSuite": { "command": "node", "args": ["D:/hackathons/nightshift/repo/scripts/run-expresscart-tests.mjs", "--modules-from", "D:/hackathons/nightshift/targets/expressCart-fork", "--old-suite"] }
+  },
+  "tirion": { "timeoutSec": 1200, "maxModelRequests": 60, "permissionMode": "fail-on-ask" },
+  "pollIntervalMs": 20000,
+  "sonarTimeoutMs": 1200000,
+  "testHint": "TARGET NOTES (expressCart: Express + MongoDB, CommonJS, tests use ava 3 with supertest). Specs live in test/specs/*.js. Copy this skeleton from existing specs such as test/specs/pages.js: const { serial: test } = require('ava'); const { runBefore, g } = require('../helper'); test.before(async () => { await runBefore(); }); then call the running app through g.request (a supertest agent). Log in as admin first: await g.request.post('/admin/login_action').send({ email: g.users[0].userEmail, password: 'test' }). g.db is the Mongo database, g.products holds seeded products. The test database is an in-memory MongoDB that the harness provides; you cannot start it yourself, so reason carefully instead of running the test. The attack test file name must start with redgreen_. Only create or delete files that your test makes itself and clean them up in the test (use test.after.always). Assert the SAFE behaviour so the test FAILS on the vulnerable code and passes once it is fixed. Never edit any file that is not your own redgreen_ test (red role) or any test or package file (fix role)."
+}

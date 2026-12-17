@@ -7,9 +7,9 @@ import { killTree } from "./testrun.mjs";
 
 export const DEFAULT_TIRION = "C:/Users/yashash mathur/AppData/Local/Programs/tirion/tirion.exe";
 
-export function buildTirionArgs({ prompt, cwd, sessionId, resume = false, resultFile, timeoutSec = 900, maxModelRequests = 40, model }) {
+export function buildTirionArgs({ prompt, cwd, sessionId, resume = false, resultFile, timeoutSec = 900, maxModelRequests = 40, model, permissionMode = "fail-on-ask" }) {
   if (!prompt || !cwd || !sessionId || !resultFile) throw new Error("buildTirionArgs needs prompt, cwd, sessionId and resultFile");
-  const args = ["--prompt", prompt, "-C", cwd, "--access", "workspace", "--prompt-permission-mode", "fail-on-ask",
+  const args = ["--prompt", prompt, "-C", cwd, "--access", "workspace", "--prompt-permission-mode", permissionMode,
     resume ? "--resume" : "--session-id", sessionId,
     "--result-file", resultFile, "--timeout", String(timeoutSec), "--max-model-requests", String(maxModelRequests)];
   if (model) args.push("--build-base-model", model);
@@ -30,22 +30,24 @@ export function interpretTirionExit(code) {
   return table[code] ?? { ok: false, retry: false, why: `unknown exit code ${code}` };
 }
 
-export function redPrompt(finding, testPath) {
+export function redPrompt(finding, testPath, hint = "") {
   return [
     "ROLE: attack-test writer. You are not allowed to fix anything.",
     `SonarQube found this security issue: rule ${finding.ruleKey} in ${finding.file}${finding.line ? ` line ${finding.line}` : ""}: ${finding.message}`,
     `Write ONE test file at ${testPath} that demonstrates the problem by FAILING on the current code.`,
     "Use the project's own test framework. Do not edit any other file. Do not change the code under test.",
-    "If you cannot make a real failing test, say so plainly and write nothing."
+    "If you cannot make a real failing test, say so plainly and write nothing.",
+    ...(hint ? [hint] : [])
   ].join("\n");
 }
 
-export function fixPrompt(finding, testPath) {
+export function fixPrompt(finding, testPath, hint = "") {
   return [
     "ROLE: fixer.",
     `Fix this SonarQube security issue: rule ${finding.ruleKey} in ${finding.file}${finding.line ? ` line ${finding.line}` : ""}: ${finding.message}`,
     `The attack test ${testPath} currently fails and must pass after your change.`,
-    "Keep the change small. Do not edit tests, CI files, package manifests or Sonar settings. Existing tests must keep passing."
+    "Keep the change small. Do not edit tests, CI files, package manifests or Sonar settings. Existing tests must keep passing.",
+    ...(hint ? [hint] : [])
   ].join("\n");
 }
 

@@ -65,11 +65,11 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   const runStartMs = firstStart ? Date.parse(firstStart.ts) : Date.now();
   if (!firstStart) {
     log.emit("run_started", {
-      mode: config.dryRun ? "dry-run" : "live",
+      mode: config.dryRun ? "dry-run" : config.liveLocal ? "live-local" : "live",
       adapter: adapter.kind,
       projectKey: config.projectKey,
       limits: config.limits,
-      note: config.dryRun ? "dry run: nothing is pushed, no pull request, no merge, model steps are scripted" : "live run"
+      note: config.dryRun ? "dry run: nothing is pushed, no pull request, no merge, model steps are scripted" : config.liveLocal ? "live-local: real Tirion and real local gate, nothing pushed, no pull request, no merge, SonarQube step SKIPPED" : "live run"
     });
   } else {
     const last = state.lastEvent;
@@ -164,6 +164,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     async poll_sonar(id) {
       if (terminalOf(id)) return { skipped: true, summary: "not asked, refused earlier" };
       const f = findings.get(id);
+      if (config.liveLocal) return { sonar: null, state: "skipped", detail: "live-local run: SonarQube Cloud was not asked", summary: "SonarQube PR gate: SKIPPED (live-local, nothing was pushed)" };
       const pr = ledger.read(id, "push_pr");
       const started = Date.now();
       let snap;
@@ -198,6 +199,10 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
         });
       }
       let merged = null;
+      if (config.liveLocal && gate.local.decision === "merge" && red.verdict.decision === "proved") {
+        // Local pass with no SonarQube verdict. This is never a pass: it gets its own outcome and nothing is merged.
+        return { decision: "local_pass_sonar_skipped", codes: ["SONAR_SKIPPED"], reasons: [{ code: "SONAR_SKIPPED", plain: "Local gate passed. SonarQube Cloud was skipped on purpose, so this is NOT a pass and nothing was merged." }], merged: null, summary: "local gate passed; SonarQube SKIPPED; not merged, not counted as a pass" };
+      }
       if (verdict.merge) {
         const pr = ledger.read(id, "push_pr");
         merged = await adapter.merge(f, { pullNumber: pr.pullNumber, headSha: pr.headSha });
@@ -209,7 +214,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     },
     async record(id) {
       const d = ledger.read(id, "decide");
-      const outcome = { merge: "merged", refuse: "refused" }[d.decision] ?? d.decision;
+      const outcome = { merge: "merged", refuse: "refused", local_pass_sonar_skipped: "local_pass_sonar_skipped" }[d.decision] ?? d.decision;
       if (!readLog(logFile).events.some((e) => e.type === "finding_done" && e.findingId === id)) {
         log.emit("finding_done", { findingId: id, outcome, dryRun: config.dryRun, codes: d.codes, reasons: d.reasons.map((r) => r.plain) });
       }
@@ -269,7 +274,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   if (typeof adapter.listFindingsIfNeeded === "function") await adapter.listFindingsIfNeeded();
 
   // ---- the loop
-  const counts = { merged: 0, refused: 0, could_not_prove: 0, error: 0 };
+  const counts = { merged: 0, refused: 0, could_not_prove: 0, error: 0, local_pass_sonar_skipped: 0 };
   let stopped = null;
   const order = fetched.findings.slice(0, config.limits.maxFindings);
   if (fetched.findings.length > order.length) log.emit("limit_reached", { limit: "maxFindings", value: config.limits.maxFindings, notRun: fetched.findings.length - order.length });

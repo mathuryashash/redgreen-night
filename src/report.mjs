@@ -20,6 +20,7 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
   const finished = by("run_finished").at(-1);
   const resumes = by("run_resumed");
   const dry = started?.mode === "dry-run";
+  const local = started?.mode === "live-local";
   const findingsSeen = new Map();
   for (const e of by("finding_started")) if (!findingsSeen.has(e.findingId)) findingsSeen.set(e.findingId, e);
   const done = new Map();
@@ -34,7 +35,7 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
     return out.join("\n") + "\n";
   }
   const lastEvent = events.at(-1);
-  out.push(`- Mode: ${dry ? "DRY RUN. Nothing was pushed, no pull request was opened, nothing was merged, and the model steps were scripted." : "live"} ${L(started)}`);
+  out.push(`- Mode: ${dry ? "DRY RUN. Nothing was pushed, no pull request was opened, nothing was merged, and the model steps were scripted." : local ? "LIVE-LOCAL. Real Tirion sessions and a real local gate, but nothing was pushed, no pull request was opened, nothing was merged, and the SonarQube Cloud step was SKIPPED." : "live"} ${L(started)}`);
   out.push(`- Target project key: ${started.projectKey} ${L(started)}`);
   out.push(`- Started ${started.ts}; ${finished ? `finished ${finished.ts} ${L(finished)}` : `NOT FINISHED, last event ${lastEvent.ts} ${L(lastEvent)}`}`);
   out.push(`- Processes that wrote to this log: ${pids.length} (pids ${pids.join(", ")}). Restarts after a crash: ${resumes.length}.`);
@@ -50,6 +51,7 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
   out.push("| Result | Count |");
   out.push("| --- | --- |");
   out.push(`| ${dry ? "Would merge (gate said yes)" : "Fixed and merged"} | ${outcomes.merged.length} |`);
+  if (local) out.push(`| Passed the local gate, SonarQube SKIPPED (NOT a pass) | ${(outcomes.local_pass_sonar_skipped ?? []).length} |`);
   out.push(`| Refused by the gate | ${outcomes.refused.length} |`);
   out.push(`| Could not prove | ${outcomes.could_not_prove.length} |`);
   out.push(`| Errored | ${outcomes.error.length} |`);
@@ -80,6 +82,23 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
     out.push(`  - Decision: ${clean(dec?.summary)} ${L(dec)}; recorded ${L(done.get(id))}`);
   }
   out.push("");
+
+  // ---- local pass with Sonar skipped (live-local only)
+  if (local) {
+    out.push("## Passed the local gate, SonarQube SKIPPED (not a pass)");
+    out.push("");
+    const lp = outcomes.local_pass_sonar_skipped ?? [];
+    if (!lp.length) out.push("Nothing reached this state.");
+    for (const id of lp) {
+      const red = stepEvent(id, "red"); const fix = stepEvent(id, "fix"); const gate = stepEvent(id, "local_gate"); const dec = stepEvent(id, "decide");
+      out.push(`- ${head(id)}: ${clean(startEv(id)?.message)}`);
+      out.push(`  - Proof: ${clean(red?.summary)} ${L(red)}`);
+      out.push(`  - Fix: ${clean(fix?.summary)} ${L(fix)}`);
+      out.push(`  - Local gate: ${clean(gate?.summary)} ${L(gate)}`);
+      out.push(`  - Decision: ${clean(dec?.summary)} ${L(dec)}; recorded ${L(done.get(id))}`);
+    }
+    out.push("");
+  }
 
   // ---- refused
   out.push("## Refused");

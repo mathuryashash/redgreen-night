@@ -14,6 +14,11 @@ import { createSonarClient } from "../sonar.mjs";
 import { runTests } from "../testrun.mjs";
 import { buildTirionArgs, fixPrompt, readTirionResult, redPrompt, runTirion } from "../tirion.mjs";
 
+export const attackTestPath = (config, id) => {
+  const t = { dir: "tests/redgreen", prefix: "", suffix: ".test.mjs", ...(config.attackTest ?? {}) };
+  return `${t.dir}/${t.prefix}${shortId(id)}${t.suffix}`;
+};
+
 const shortId = (id) => createHash("sha1").update(id).digest("hex").slice(0, 8);
 
 export function defaultExec(command, args, { cwd } = {}) {
@@ -35,7 +40,7 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     mkdirSync(join(config.runDir, "tirion"), { recursive: true });
     // Same session id every time, so a rerun after a kill resumes the same Tirion session when one exists.
     const sessionId = `rg-${role}-${shortId(f.id)}`;
-    const args = buildTirionArgs({ prompt, cwd: wt, sessionId, resultFile, timeoutSec: config.tirion.timeoutSec, maxModelRequests: config.tirion.maxModelRequests, model: config.tirion.model ?? undefined });
+    const args = buildTirionArgs({ prompt, cwd: wt, sessionId, resultFile, timeoutSec: config.tirion.timeoutSec, maxModelRequests: config.tirion.maxModelRequests, model: config.tirion.model ?? undefined, permissionMode: config.tirion.permissionMode ?? "fail-on-ask" });
     const r = await tirion({ exe: config.tirion.exe, args, cwd: wt, timeoutMs: (config.tirion.timeoutSec + 60) * 1000 });
     const result = readTirionResult(resultFile);
     // A non-zero exit is NOT a verdict. A real run exited 1 ("incomplete, recovery_exhausted") after writing a good
@@ -48,7 +53,10 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     kind: "live",
     async listFindings() {
       git(repo, ["fetch", "origin", config.baseBranch]);
-      return client.fetchFindings({ branch: config.baseBranch });
+      const all = await client.fetchFindings({ branch: config.baseBranch });
+      if (!config.findingRules?.length) return all;
+      // Keep only the wanted rules, in the order the operator listed them (stable inside one rule).
+      return config.findingRules.flatMap((rule) => all.filter((f) => f.ruleKey === rule));
     },
     async baselineOldSuite() {
       const dir = join(config.runDir, "wt", "_base");
@@ -62,15 +70,15 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
       return { worktree: dir, branch, baseSha: revParse(repo, `origin/${config.baseBranch}`) };
     },
     async writeRed(f, wt) {
-      const testPath = `tests/redgreen/${shortId(f.id)}.test.mjs`;
+      const testPath = attackTestPath(config, f.id);
       let usage = { modelRequests: 0 };
-      if (!existsSync(join(wt, testPath))) usage = await tirionStep({ role: "red", f, wt, prompt: redPrompt(f, testPath) });
+      if (!existsSync(join(wt, testPath))) usage = await tirionStep({ role: "red", f, wt, prompt: redPrompt(f, testPath, config.testHint) });
       const c = commitAll(wt, `redgreen: attack test for ${f.ruleKey} in ${f.file}`);
       return { testPath, redSha: c.sha, modelRequests: usage.modelRequests };
     },
     async writeFix(f, wt) {
       const red = commitAll(wt, "redgreen: pending"); // nothing to commit normally; returns HEAD
-      const usage = await tirionStep({ role: "fix", f, wt, prompt: fixPrompt(f, `tests/redgreen/${shortId(f.id)}.test.mjs`) });
+      const usage = await tirionStep({ role: "fix", f, wt, prompt: fixPrompt(f, attackTestPath(config, f.id), config.testHint) });
       const c = commitAll(wt, `redgreen: fix ${f.ruleKey} in ${f.file}`);
       return { fixSha: c.sha, modelRequests: usage.modelRequests, from: red.sha };
     },
@@ -84,6 +92,8 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     changedFiles: (wt, baseSha) => changedFilesSince(wt, baseSha),
 
     async pushAndOpenPr(f, { branch, headSha }) {
+      // --live-local: nothing leaves this PC. The branch stays in the local worktree.
+      if (config.liveLocal) return { pullNumber: 0, headSha, url: null, duplicate: false, skipped: true };
       git(repo, ["push", "origin", `${branch}:${branch}`]); // pushing the same commit twice is a no-op
       const existing = JSON.parse(gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,headRefOid,url"]) || "[]");
       if (existing.length) return { pullNumber: existing[0].number, headSha, url: existing[0].url, duplicate: true };
@@ -95,10 +105,12 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     },
 
     async snapshot(f, { headSha, pullNumber }) {
+      if (config.liveLocal) throw new Error("--live-local never asks SonarQube Cloud");
       return client.snapshot({ pullNumber, headSha });
     },
 
     async merge(f, { pullNumber, headSha }) {
+      if (config.liveLocal) throw new Error("--live-local never merges");
       const info = JSON.parse(gh(["pr", "view", String(pullNumber), "--json", "state,headRefOid"]));
       if (info.state === "MERGED") return { merged: true, duplicate: true };
       // The head must still be the commit that SonarQube judged. If anyone pushed since, refuse.
