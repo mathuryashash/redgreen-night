@@ -4,11 +4,14 @@
 
 import { resolveSystemExecutable, safeSpawn, safeSpawnSync } from "./safe-exec.mjs";
 
+// Lines a runner prints when it gave up (ava: no test finished for the --timeout, or the run timed out).
+const HARNESS_FAILURE = /^(?:Exited because no new tests completed|Timed out while running tests|Failed to exit)/i;
 const FILE_NAME = /\.(?:[cm]?[jt]sx?)$/i;
 
 export function parseTap(text, exitCode) {
   const failedTests = [];
   let fileLevelFailure = false;
+  let harnessFailure = null;
   let tests = null;
   let pass = null;
   let fail = null;
@@ -16,6 +19,8 @@ export function parseTap(text, exitCode) {
     const m = /^(\s*)not ok \d+ - (.+?)(?:\s+# .*)?$/.exec(raw);
     if (m) {
       const name = m[2].trim();
+      // ava's own watchdog lines are the harness giving up, not a test that failed an assertion.
+      if (HARNESS_FAILURE.test(name)) { harnessFailure = name; continue; }
       // Node reports a test FILE that crashed (syntax error, missing import) as a failing "test" named after the file.
       if (FILE_NAME.test(name)) fileLevelFailure = true;
       else failedTests.push(name);
@@ -29,6 +34,7 @@ export function parseTap(text, exitCode) {
       else fail = n;
     }
   }
+  if (harnessFailure) return { status: "error", tests: tests ?? 0, pass: pass ?? 0, fail: fail ?? 0, failedTests, why: `the test harness gave up: ${harnessFailure}` };
   if (tests === null || tests === 0) return { status: "error", tests: tests ?? 0, pass: pass ?? 0, fail: fail ?? 0, failedTests, why: "no test results found" };
   if (fileLevelFailure && failedTests.length === 0) return { status: "error", tests, pass, fail, failedTests, why: "the test file crashed before any test ran" };
   if ((fail ?? 0) > 0 || failedTests.length > 0 || exitCode !== 0) {

@@ -1,7 +1,7 @@
 // Idempotent git helpers. Every function is safe to run twice, because a killed step is run again.
 // All calls use an argument array and an absolute git path (see safe-exec.mjs), never a shell.
 
-import { existsSync } from "node:fs";
+import { existsSync, lstatSync, rmdirSync } from "node:fs";
 import { NOT_FOUND, assertNotOption, resolveInside, safeSpawnSync } from "./safe-exec.mjs";
 
 export function git(cwd, args, { allowFail = false } = {}) {
@@ -46,6 +46,19 @@ export function changedFilesSince(cwd, baseRef) {
   return out ? out.split("\n").map((s) => s.trim()).filter(Boolean) : [];
 }
 
+// A worktree may hold a node_modules junction that points at the main checkout (the expressCart test wrapper
+// creates one). Removing the worktree through that link would delete the real packages, so unlink it first.
+// rmdirSync on a junction or symlink removes the link only. A real directory is left alone.
+export function unlinkModulesLink(dir) {
+  const link = `${resolveInside(dir, { label: "worktree dir" })}/node_modules`;
+  try {
+    if (lstatSync(link).isSymbolicLink()) { rmdirSync(link); return true; }
+  } catch { /* no node_modules, or not removable: nothing to unlink */ }
+  return false;
+}
+
 export function removeWorktree(repo, dir) {
-  git(repo, ["worktree", "remove", "--force", resolveInside(dir, { label: "worktree dir" })], { allowFail: true });
+  const target = resolveInside(dir, { label: "worktree dir" });
+  unlinkModulesLink(target);
+  git(repo, ["worktree", "remove", "--force", target], { allowFail: true });
 }

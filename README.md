@@ -2,7 +2,7 @@
 
 Overnight agents that fix only the security issues they can prove: a failing attack test first, a Tirion fix, and a plain-code gate (attack test green, old tests green, SonarQube Cloud gate passing). Built for WeMakeDevs Night Shift (17-23 Dec 2026).
 
-Status: stage 1 is built and runs in dry-run mode only. Nothing here has been pointed at a real target, a real SonarQube Cloud project or a real merge yet. See "What is NOT VERIFIED" below.
+Status: stage 2. The pipeline runs in dry-run mode on a demo target, and in `--live-local` mode on a real target (our fork of expressCart) with real Tirion sessions and a real local gate, but nothing is pushed, no pull request is opened and the SonarQube Cloud step is skipped. The full `--live` night (push, pull request, SonarQube gate, merge) has not been run. See "What is NOT VERIFIED" below.
 
 ## What the agents do
 
@@ -37,7 +37,18 @@ npm run plug-test             # kills the orchestrator twice mid-step and checks
 
 Useful flags for `node src/cli.mjs`: `--run-id <id>` (restart with the same id to resume), `--max-findings N`, `--max-model-requests N`, `--wall-clock-minutes N`, `--poll-interval-ms`, `--sonar-timeout-ms`, `--step-delay-ms`, `--config file.json`.
 
-Live mode (`--live --i-understand-this-pushes --target <repo>`) exists in code and is not enabled or verified in stage 1.
+### Real target, local only
+
+```
+npm run expresscart-tests     # expressCart's own suite against an in-memory MongoDB (no MongoDB install)
+node src/cli.mjs --live-local --config config/expresscart.night.json --only-rule jssecurity:S2083 --max-findings 1 --run-id try-1
+```
+
+`--live-local` is the safe rehearsal: real SonarQube findings are fetched, a real Tirion session writes the attack test, a real Tirion session writes the fix, and the real local gate runs the attack test and the old suite. It never pushes, never opens a pull request, never merges, and the SonarQube step is recorded as SKIPPED. A change that passes the local gate ends as `local_pass_sonar_skipped`, which is explicitly not a pass. Needs the target cloned at the path in the config and `npm install --ignore-scripts` run once inside it.
+
+`config/expresscart.night.json` is the config for the real night (target path, project key `mathuryashash_expressCart`, branch prefix `redgreen/`, attack test location, old suite command, at most 8 findings, 7 hour wall clock). The real night is `node src/cli.mjs --live --i-understand-this-pushes --config config/expresscart.night.json` and has not been run.
+
+How expressCart tests run here: `scripts/run-expresscart-tests.mjs` starts a private in-memory mongod (mongodb-memory-server), sets `databaseConnectionString` for the app, runs ava one worker at a time, and replays the app's `appStarted` event to late listeners (`scripts/ec-preload.cjs`), because with a fast local database the app starts before ava's `before` hook listens and the suite would hang. Details and numbers: `docs/EXPRESSCART_BASELINE.md`.
 
 ## How it survives a power cut
 
@@ -60,14 +71,16 @@ A step that was in flight is run again from its start. That is the honest cost o
 
 - Dry run replaces the red-writer, the fixer and SonarQube with scripted answers from `tests/fixtures/scenarios`. The git worktrees, the `node --test` runs, the gate, the checkpoints and the kills are real. The model steps and the Sonar verdicts are not. The report says so.
 - The demo target in `tests/fixtures/demo-target` exists only for tests and the dry run. It is not the showcase target. The shortlist of real targets is in `docs/TARGETS.md`.
+- Tirion cannot run the target's tests itself in headless mode (the permission prompt is denied under `fail-on-ask`), so the red writer cannot check its own test. The gate does that, in plain code.
 - Omega on Windows is partial and has no network sandbox. We do not claim one.
 - Tirion's exit code is not trusted as a verdict: in one real run Tirion exited 1 ("incomplete, recovery exhausted") after writing a correct failing test. The gate judges the files, not the exit code. See `docs/OMEGA_AND_TIRION_NOTES.md`.
 
 ## What is NOT VERIFIED
 
 - Live mode: pushing, `gh pr create`, `gh pr merge --match-head-commit`, the SonarQube polling against a real pull request. Only unit tested with fakes.
-- Real fix quality of any model. One Tirion red-writer run was done (see notes), no Tirion fixer run.
-- Whether SonarQube Cloud reports the same findings the local scan estimated.
+- Whether SonarQube Cloud now reports our own repo's findings as closed after the Tirion fixes (needs a push and an analysis).
+- Fix quality across many findings. The local rehearsal covered one expressCart finding; see `build/PROGRESS.md` and `docs/TIRION_LOG.md` for what happened.
+- Most expressCart taint findings (log injection, DOM XSS, stack trace) are expected to end as "could not prove". The plan and reasons are in `docs/FINDINGS_PLAN.md`.
 - A 6 hour unattended run. Nothing has run longer than a few minutes.
 - Token and dollar numbers. The log records Tirion model steps only.
 
