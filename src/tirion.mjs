@@ -59,12 +59,15 @@ export function tirionEnv(source = process.env) {
   return env;
 }
 
-// Reads usage out of Tirion's --result-file JSON. The exact schema is not verified, so every field is optional.
+// Reads Tirion's --result-file JSON. Fields seen in a real run (Tirion 0.4.0.980): outcome {status, reason},
+// exit_code, exit_classification, model_steps, usage, tools {calls, errors}, final_text. A run exited 1 with
+// outcome "incomplete / recovery_exhausted" after it had written a perfectly good test, so the exit code is
+// recorded but never used as the verdict. The gate judges the files.
 export function readTirionResult(file) {
   if (!existsSync(file)) return null;
   try {
     const j = JSON.parse(readFileSync(file, "utf8"));
-    return { raw: j, modelRequests: j.model_requests ?? j.modelRequests ?? j.usage?.model_requests ?? null, vortex: j.vortex ?? null };
+    return { raw: j, modelRequests: j.model_steps ?? j.model_requests ?? null, outcome: j.outcome ? `${j.outcome.status}${j.outcome.reason ? `/${j.outcome.reason}` : ""}` : null, vortex: j.vortex ?? null };
   } catch { return null; }
 }
 

@@ -1,0 +1,110 @@
+// Live adapter: real SonarQube Cloud reads, real Tirion sessions, real git push, real gh pull requests.
+// STAGE 1 STATUS: written and unit tested with a fake command runner only. NOT VERIFIED against a real
+// fork, a real SonarQube project or a real merge. The CLI refuses to start it without --live and
+// --i-understand-this-pushes, and Hermes enables it after the fork is imported.
+//
+// Every method is safe to run twice, because a step that was in flight at a kill is run again.
+
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { changedFilesSince, commitAll, ensureWorktree, git, revParse } from "../git.mjs";
+import { createSonarClient } from "../sonar.mjs";
+import { runTests } from "../testrun.mjs";
+import { buildTirionArgs, fixPrompt, readTirionResult, redPrompt, runTirion } from "../tirion.mjs";
+
+const shortId = (id) => createHash("sha1").update(id).digest("hex").slice(0, 8);
+
+export function defaultExec(command, args, { cwd } = {}) {
+  const r = spawnSync(command, args, { cwd, encoding: "utf8", windowsHide: true });
+  return { status: r.status, stdout: (r.stdout ?? "").trim(), stderr: (r.stderr ?? "").trim() };
+}
+
+export function createLiveAdapter(config, { log, exec = defaultExec, tirion = runTirion, sonar } = {}) {
+  const repo = config.targetRepoPath;
+  const client = sonar ?? createSonarClient({ projectKey: config.projectKey, base: config.sonarBase, token: process.env.SONAR_TOKEN });
+  const gh = (args, cwd = repo) => {
+    const r = exec("gh", args, { cwd });
+    if (r.status !== 0) throw new Error(`gh ${args.slice(0, 3).join(" ")} failed: ${r.stderr || r.stdout}`);
+    return r.stdout;
+  };
+
+  async function tirionStep({ role, f, wt, prompt, attemptKey }) {
+    const resultFile = join(config.runDir, "tirion", `${shortId(f.id)}.${role}.json`);
+    mkdirSync(join(config.runDir, "tirion"), { recursive: true });
+    // Same session id every time, so a rerun after a kill resumes the same Tirion session when one exists.
+    const sessionId = `rg-${role}-${shortId(f.id)}`;
+    const args = buildTirionArgs({ prompt, cwd: wt, sessionId, resultFile, timeoutSec: config.tirion.timeoutSec, maxModelRequests: config.tirion.maxModelRequests, model: config.tirion.model ?? undefined });
+    const r = await tirion({ exe: config.tirion.exe, args, cwd: wt, timeoutMs: (config.tirion.timeoutSec + 60) * 1000 });
+    const result = readTirionResult(resultFile);
+    // A non-zero exit is NOT a verdict. A real run exited 1 ("incomplete, recovery_exhausted") after writing a good
+    // test. The gate judges the files, so only record what Tirion said.
+    log.emit("tirion_run", { findingId: f.id, role, exitCode: r.code, outcome: result?.outcome ?? null, modelSteps: result?.modelRequests ?? null, attemptKey });
+    return { exitCode: r.code, modelRequests: result?.modelRequests ?? 1 };
+  }
+
+  return {
+    kind: "live",
+    async listFindings() {
+      git(repo, ["fetch", "origin", config.baseBranch]);
+      return client.fetchFindings({ branch: config.baseBranch });
+    },
+    async baselineOldSuite() {
+      const dir = join(config.runDir, "wt", "_base");
+      ensureWorktree({ repo, dir, branch: `${config.branchPrefix}_base`, base: `origin/${config.baseBranch}` });
+      return runTests({ ...config.commands.oldSuite, cwd: dir, timeoutMs: config.limits.testTimeoutMs });
+    },
+    async prepare(f) {
+      const dir = join(config.runDir, "wt", shortId(f.id));
+      const branch = `${config.branchPrefix}${shortId(f.id)}`;
+      ensureWorktree({ repo, dir, branch, base: `origin/${config.baseBranch}` });
+      return { worktree: dir, branch, baseSha: revParse(repo, `origin/${config.baseBranch}`) };
+    },
+    async writeRed(f, wt) {
+      const testPath = `tests/redgreen/${shortId(f.id)}.test.mjs`;
+      let usage = { modelRequests: 0 };
+      if (!existsSync(join(wt, testPath))) usage = await tirionStep({ role: "red", f, wt, prompt: redPrompt(f, testPath) });
+      const c = commitAll(wt, `redgreen: attack test for ${f.ruleKey} in ${f.file}`);
+      return { testPath, redSha: c.sha, modelRequests: usage.modelRequests };
+    },
+    async writeFix(f, wt) {
+      const red = commitAll(wt, "redgreen: pending"); // nothing to commit normally; returns HEAD
+      const usage = await tirionStep({ role: "fix", f, wt, prompt: fixPrompt(f, `tests/redgreen/${shortId(f.id)}.test.mjs`) });
+      const c = commitAll(wt, `redgreen: fix ${f.ruleKey} in ${f.file}`);
+      return { fixSha: c.sha, modelRequests: usage.modelRequests, from: red.sha };
+    },
+    async runAttack(wt, testPath) {
+      const args = config.commands.attack.args.map((a) => a.replace("{file}", testPath));
+      return runTests({ command: config.commands.attack.command, args, cwd: wt, timeoutMs: config.limits.testTimeoutMs });
+    },
+    async runOldSuite(wt) {
+      return runTests({ ...config.commands.oldSuite, cwd: wt, timeoutMs: config.limits.testTimeoutMs });
+    },
+    changedFiles: (wt, baseSha) => changedFilesSince(wt, baseSha),
+
+    async pushAndOpenPr(f, { branch, headSha }) {
+      git(repo, ["push", "origin", `${branch}:${branch}`]); // pushing the same commit twice is a no-op
+      const existing = JSON.parse(gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,headRefOid,url"]) || "[]");
+      if (existing.length) return { pullNumber: existing[0].number, headSha, url: existing[0].url, duplicate: true };
+      const url = gh(["pr", "create", "--base", config.baseBranch, "--head", branch, "--title", `RedGreen Night: ${f.ruleKey} in ${f.file}`,
+        "--body", `Finding: ${f.message}\n\nAttack test written first and proven failing on the base commit. Merged only after the SonarQube Cloud PR gate is OK for ${headSha}.`]);
+      const number = Number(/\/pull\/(\d+)/.exec(url)?.[1]);
+      if (!Number.isInteger(number)) throw new Error(`could not read PR number from: ${url}`);
+      return { pullNumber: number, headSha, url, duplicate: false };
+    },
+
+    async snapshot(f, { headSha, pullNumber }) {
+      return client.snapshot({ pullNumber, headSha });
+    },
+
+    async merge(f, { pullNumber, headSha }) {
+      const info = JSON.parse(gh(["pr", "view", String(pullNumber), "--json", "state,headRefOid"]));
+      if (info.state === "MERGED") return { merged: true, duplicate: true };
+      // The head must still be the commit that SonarQube judged. If anyone pushed since, refuse.
+      if (headSha && info.headRefOid !== headSha) throw new Error(`PR ${pullNumber} head moved to ${info.headRefOid}, expected ${headSha}`);
+      gh(["pr", "merge", String(pullNumber), "--squash", "--delete-branch", ...(headSha ? ["--match-head-commit", headSha] : [])]);
+      return { merged: true, duplicate: false };
+    }
+  };
+}

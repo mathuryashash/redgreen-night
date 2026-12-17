@@ -198,7 +198,10 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
         });
       }
       let merged = null;
-      if (verdict.merge) merged = await adapter.merge(f, { pullNumber: ledger.read(id, "push_pr").pullNumber });
+      if (verdict.merge) {
+        const pr = ledger.read(id, "push_pr");
+        merged = await adapter.merge(f, { pullNumber: pr.pullNumber, headSha: pr.headSha });
+      }
       return {
         decision: verdict.decision, codes: verdict.codes, reasons: verdict.reasons, merged,
         summary: verdict.merge ? (config.dryRun ? "gate says merge (dry run: not merged)" : "gate says merge, merged") : `${verdict.decision}: ${verdict.codes.join(", ")}`

@@ -11,7 +11,8 @@
     "start": "node src/cli.mjs",
     "dry-run": "node src/cli.mjs --dry-run",
     "report": "node src/report-cli.mjs",
-    "plug-test": "node scripts/plug-test.mjs"
+    "plug-test": "node scripts/plug-test.mjs",
+    "tirion-smoke": "node scripts/tirion-smoke.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.4.0"
