@@ -84,7 +84,13 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     },
     async runAttack(wt, testPath) {
       const args = config.commands.attack.args.map((a) => a.replace("{file}", testPath));
-      return runTests({ command: config.commands.attack.command, args, cwd: wt, timeoutMs: config.limits.testTimeoutMs });
+      const run = () => runTests({ command: config.commands.attack.command, args, cwd: wt, timeoutMs: config.limits.testTimeoutMs });
+      const first = await run();
+      // "error" means no test result at all (the harness hung or crashed), not a failed assertion. Run it once more
+      // and say so in the log. A failed assertion ("fail") is never retried: that is a real answer.
+      if (first.status !== "error") return first;
+      log.emit("attack_rerun", { testPath, why: first.why ?? first.failedTests?.[0] ?? "no result", firstStatus: first.status });
+      return run();
     },
     async runOldSuite(wt) {
       return runTests({ ...config.commands.oldSuite, cwd: wt, timeoutMs: config.limits.testTimeoutMs });

@@ -3,7 +3,7 @@
   "baseBranch": "master",
   "projectKey": "mathuryashash_expressCart",
   "branchPrefix": "redgreen/",
-  "findingRules": ["jssecurity:S2083", "jssecurity:S6776", "jssecurity:S5145", "jssecurity:S7044", "jssecurity:S2631"],
+  "findingRules": ["jssecurity:S2083", "jssecurity:S2631", "jssecurity:S6776", "jssecurity:S5145", "jssecurity:S7044"],
   "limits": { "maxFindings": 8, "maxModelRequests": 400, "wallClockMs": 25200000, "testTimeoutMs": 420000 },
   "policy": { "maxChangedFiles": 4 },
   "attackTest": { "dir": "test/specs", "prefix": "redgreen_", "suffix": ".js" },
