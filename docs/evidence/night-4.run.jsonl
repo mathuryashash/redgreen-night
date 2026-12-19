@@ -84,3 +84,844 @@
 {"ts":"2026-12-19T19:10:51.574Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input"],"next":["red"]}
 {"ts":"2026-12-19T19:10:51.575Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"red","attempt":1}
 {"ts":"2026-12-19T19:11:43.278Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":610921}
+{"ts":"2026-12-19T19:12:28.690Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkg","role":"red","exitCode":1,"outcome":"failed","modelSteps":7}
+{"ts":"2026-12-19T19:12:35.163Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"red","attempt":1,"durationMs":103588,"modelRequests":7,"summary":"attack test test/specs/redgreen_69492878.js fails on the unchanged code ([Security] Blockonomics order not found log must not allow forged log lines)"}
+{"ts":"2026-12-19T19:12:35.165Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T19:12:35.166Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"fix","attempt":1}
+{"ts":"2026-12-19T19:12:43.280Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":670923}
+{"ts":"2026-12-19T19:13:43.285Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":730928}
+{"ts":"2026-12-19T19:14:18.234Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkg","role":"fix","exitCode":0,"outcome":"completed","modelSteps":6}
+{"ts":"2026-12-19T19:14:18.792Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"fix","attempt":1,"durationMs":103625,"modelRequests":6,"summary":"fix commit a03f9c6 changes lib/payments/blockonomics.js"}
+{"ts":"2026-12-19T19:14:18.793Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T19:14:18.794Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T19:14:43.285Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":790928}
+{"ts":"2026-12-19T19:15:28.012Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"local_gate","attempt":1,"durationMs":69218,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T19:15:28.014Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T19:15:28.015Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T19:15:34.785Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"push_pr","attempt":1,"durationMs":6770,"modelRequests":0,"summary":"opened PR 12 for a03f9c6 (already existed, reused)"}
+{"ts":"2026-12-19T19:15:34.787Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T19:15:34.788Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T19:15:36.528Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":1,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:15:43.299Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":850942}
+{"ts":"2026-12-19T19:15:57.652Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":2,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:16:18.797Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":3,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:16:39.768Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":4,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:16:43.300Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":910943}
+{"ts":"2026-12-19T19:17:00.987Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":5,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:17:21.981Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":6,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:17:43.165Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":7,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:17:43.311Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":970954}
+{"ts":"2026-12-19T19:18:03.980Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":8,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:18:24.864Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":9,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:18:43.318Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1030961}
+{"ts":"2026-12-19T19:18:45.542Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":10,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:19:06.476Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":11,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:19:27.330Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":12,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:19:43.321Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1090964}
+{"ts":"2026-12-19T19:19:48.506Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":13,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:20:09.495Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":14,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:20:30.534Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":15,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:20:43.327Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1150970}
+{"ts":"2026-12-19T19:20:51.299Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":16,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:21:12.297Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":17,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:21:33.014Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":18,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:21:43.333Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1210976}
+{"ts":"2026-12-19T19:21:53.802Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":19,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:22:14.952Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":20,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:22:35.849Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":21,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:22:43.335Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1270978}
+{"ts":"2026-12-19T19:22:56.538Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":22,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:23:17.477Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":23,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:23:38.194Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":24,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:23:43.341Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1330984}
+{"ts":"2026-12-19T19:23:58.880Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":25,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:24:19.983Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":26,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:24:40.695Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":27,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:24:43.342Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1390985}
+{"ts":"2026-12-19T19:25:01.562Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":28,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:25:22.278Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":29,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:25:43.156Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":30,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:25:43.351Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1450994}
+{"ts":"2026-12-19T19:26:03.914Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":31,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:26:24.546Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":32,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:26:43.367Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1511010}
+{"ts":"2026-12-19T19:26:45.260Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":33,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:27:06.259Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":34,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:27:27.250Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":35,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:27:43.369Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1571012}
+{"ts":"2026-12-19T19:27:48.477Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":36,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:28:09.218Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":37,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:28:30.164Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":38,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:28:43.377Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1631020}
+{"ts":"2026-12-19T19:28:50.863Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":39,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:29:11.568Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":40,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:29:32.639Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":41,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:29:43.378Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1691021}
+{"ts":"2026-12-19T19:29:53.704Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":42,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:30:14.895Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":43,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:30:35.749Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":44,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:30:43.382Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1751025}
+{"ts":"2026-12-19T19:30:57.137Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":45,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:31:18.287Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":46,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:31:39.050Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":47,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:31:43.395Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1811038}
+{"ts":"2026-12-19T19:31:59.866Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":48,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:32:20.972Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":49,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:32:42.111Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":50,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:32:43.403Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1871046}
+{"ts":"2026-12-19T19:33:02.950Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":51,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:33:23.816Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":52,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:33:43.415Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1931058}
+{"ts":"2026-12-19T19:33:44.465Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":53,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:34:05.197Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":54,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:34:25.941Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":55,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:34:43.429Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":1991072}
+{"ts":"2026-12-19T19:34:46.780Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":56,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:35:07.517Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":57,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:35:28.247Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":58,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:35:43.431Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2051074}
+{"ts":"2026-12-19T19:35:49.248Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":59,"state":"pending","detail":"analysis is for 1466e67, waiting for a03f9c6"}
+{"ts":"2026-12-19T19:35:49.251Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"poll_sonar","attempt":1,"durationMs":1214463,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed 1466e67, head is a03f9c6)"}
+{"ts":"2026-12-19T19:35:49.257Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T19:35:49.258Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"decide","attempt":1}
+{"ts":"2026-12-19T19:35:49.271Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"decide","attempt":1,"durationMs":13,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T19:35:49.275Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T19:35:49.276Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"record","attempt":1}
+{"ts":"2026-12-19T19:35:49.280Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1jsvtNyoAgHkrvkg","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T19:35:49.282Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"record","attempt":1,"durationMs":6,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T19:35:49.288Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T19:35:49.291Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T19:35:49.294Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T19:35:49.300Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1jsvtNyoAgHkrvkh","ruleKey":"jssecurity:S5145","file":"lib/payments/blockonomics.js","sourceLine":69,"message":"Log Injection via unsanitized user input"}
+{"ts":"2026-12-19T19:35:49.305Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T19:35:49.307Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"red","attempt":1}
+{"ts":"2026-12-19T19:36:43.440Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2111083}
+{"ts":"2026-12-19T19:36:56.169Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkh","role":"red","exitCode":0,"outcome":"completed","modelSteps":5}
+{"ts":"2026-12-19T19:37:21.008Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"red","attempt":1,"durationMs":91701,"modelRequests":5,"summary":"attack test test/specs/redgreen_639a065c.js fails on the unchanged code ([Security] Blockonomics payment not final log must not allow forged log lines)"}
+{"ts":"2026-12-19T19:37:21.012Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T19:37:21.013Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"fix","attempt":1}
+{"ts":"2026-12-19T19:37:43.443Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2171086}
+{"ts":"2026-12-19T19:38:43.456Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2231099}
+{"ts":"2026-12-19T19:39:43.470Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2291113}
+{"ts":"2026-12-19T19:40:41.959Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkh","role":"fix","exitCode":1,"outcome":"failed","modelSteps":10}
+{"ts":"2026-12-19T19:40:42.500Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"fix","attempt":1,"durationMs":201487,"modelRequests":10,"summary":"fix commit 266e821 changes lib/payments/blockonomics.js"}
+{"ts":"2026-12-19T19:40:42.502Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T19:40:42.503Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T19:40:43.476Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2351119}
+{"ts":"2026-12-19T19:41:23.817Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"local_gate","attempt":1,"durationMs":41314,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T19:41:23.820Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T19:41:23.821Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T19:41:30.810Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"push_pr","attempt":1,"durationMs":6989,"modelRequests":0,"summary":"opened PR 13 for 266e821 (already existed, reused)"}
+{"ts":"2026-12-19T19:41:30.814Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T19:41:30.816Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T19:41:31.733Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":1,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:41:43.476Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2411119}
+{"ts":"2026-12-19T19:41:52.627Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":2,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:42:13.579Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":3,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:42:34.512Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":4,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:42:43.487Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2471130}
+{"ts":"2026-12-19T19:42:55.518Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":5,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:43:16.701Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":6,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:43:37.509Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":7,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:43:43.495Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2531138}
+{"ts":"2026-12-19T19:43:58.470Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":8,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:44:19.250Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":9,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:44:40.233Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":10,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:44:43.507Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2591150}
+{"ts":"2026-12-19T19:45:01.170Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":11,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:45:22.144Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":12,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:45:43.121Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":13,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:45:43.511Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2651154}
+{"ts":"2026-12-19T19:46:03.782Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":14,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:46:24.745Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":15,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:46:43.523Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2711166}
+{"ts":"2026-12-19T19:46:45.699Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":16,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:47:06.325Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":17,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:47:27.368Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":18,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:47:43.533Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2771176}
+{"ts":"2026-12-19T19:47:48.483Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":19,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:48:09.393Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":20,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:48:30.473Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":21,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:48:43.536Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2831179}
+{"ts":"2026-12-19T19:48:51.408Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":22,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:49:12.461Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":23,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:49:33.293Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":24,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:49:43.541Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2891184}
+{"ts":"2026-12-19T19:49:54.193Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":25,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:50:15.000Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":26,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:50:35.948Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":27,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:50:43.550Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":2951193}
+{"ts":"2026-12-19T19:50:56.899Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":28,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:51:18.098Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":29,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:51:39.134Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":30,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:51:43.553Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3011196}
+{"ts":"2026-12-19T19:52:00.289Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":31,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:52:21.008Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":32,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:52:41.974Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":33,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:52:43.564Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3071207}
+{"ts":"2026-12-19T19:53:02.952Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":34,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:53:23.742Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":35,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:53:43.570Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3131213}
+{"ts":"2026-12-19T19:53:44.638Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":36,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:54:05.648Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":37,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:54:26.665Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":38,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:54:43.580Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3191223}
+{"ts":"2026-12-19T19:54:47.682Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":39,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:55:08.385Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":40,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:55:29.131Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":41,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:55:43.594Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3251237}
+{"ts":"2026-12-19T19:55:49.942Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":42,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:56:10.617Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":43,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:56:31.366Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":44,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:56:43.595Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3311238}
+{"ts":"2026-12-19T19:56:52.101Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":45,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:57:12.702Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":46,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:57:33.473Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":47,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:57:43.595Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3371238}
+{"ts":"2026-12-19T19:57:54.192Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":48,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:58:14.795Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":49,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:58:35.774Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":50,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:58:43.604Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3431247}
+{"ts":"2026-12-19T19:58:56.893Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":51,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:59:18.058Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":52,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:59:39.023Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":53,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T19:59:43.612Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3491255}
+{"ts":"2026-12-19T19:59:59.787Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":54,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T20:00:20.716Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":55,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T20:00:41.712Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":56,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T20:00:43.616Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3551259}
+{"ts":"2026-12-19T20:01:02.837Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":57,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T20:01:23.670Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":58,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T20:01:43.625Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3611268}
+{"ts":"2026-12-19T20:01:44.904Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":59,"state":"pending","detail":"analysis is for f8e21ac, waiting for 266e821"}
+{"ts":"2026-12-19T20:01:44.910Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"poll_sonar","attempt":1,"durationMs":1214093,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed f8e21ac, head is 266e821)"}
+{"ts":"2026-12-19T20:01:44.911Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T20:01:44.912Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"decide","attempt":1}
+{"ts":"2026-12-19T20:01:44.918Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"decide","attempt":1,"durationMs":6,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T20:01:44.919Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T20:01:44.920Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"record","attempt":1}
+{"ts":"2026-12-19T20:01:44.923Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1jsvtNyoAgHkrvkh","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T20:01:44.924Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T20:01:44.926Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T20:01:44.929Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:01:44.930Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:01:44.934Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1jtHtNyoAgHkrvko","ruleKey":"jssecurity:S7044","file":"lib/payments/verifone.js","sourceLine":38,"message":"API Traversal via unsanitized user input"}
+{"ts":"2026-12-19T20:01:44.936Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T20:01:44.936Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"red","attempt":1}
+{"ts":"2026-12-19T20:02:43.627Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3671270}
+{"ts":"2026-12-19T20:03:31.589Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1jtHtNyoAgHkrvko","role":"red","exitCode":1,"outcome":"failed","modelSteps":8}
+{"ts":"2026-12-19T20:03:33.695Z","runId":"night-4","pid":21940,"type":"attack_rerun","testPath":"test/specs/redgreen_baa8bdb9.js","why":"no test results found","firstStatus":"error"}
+{"ts":"2026-12-19T20:03:34.326Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"red","attempt":1,"durationMs":109389,"modelRequests":8,"summary":"could not prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-19T20:03:34.329Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T20:03:34.331Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"fix","attempt":1}
+{"ts":"2026-12-19T20:03:34.334Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"fix","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-19T20:03:34.335Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T20:03:34.336Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T20:03:34.338Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"local_gate","attempt":1,"durationMs":2,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-19T20:03:34.340Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T20:03:34.340Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T20:03:34.342Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"push_pr","attempt":1,"durationMs":1,"modelRequests":0,"summary":"nothing pushed (red)"}
+{"ts":"2026-12-19T20:03:34.343Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T20:03:34.344Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T20:03:34.346Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-19T20:03:34.348Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T20:03:34.350Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"decide","attempt":1}
+{"ts":"2026-12-19T20:03:34.354Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"decide","attempt":1,"durationMs":4,"modelRequests":0,"summary":"could_not_prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-19T20:03:34.355Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T20:03:34.357Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"record","attempt":1}
+{"ts":"2026-12-19T20:03:34.361Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1jtHtNyoAgHkrvko","outcome":"could_not_prove","dryRun":false,"codes":["ATTACK_ERRORED_ON_BASE"],"reasons":["The attack test crashed on the unchanged code instead of failing an assertion, so it proves nothing."]}
+{"ts":"2026-12-19T20:03:34.362Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded could_not_prove"}
+{"ts":"2026-12-19T20:03:34.364Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T20:03:34.365Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:03:34.367Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:03:34.370Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlm","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":642,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-19T20:03:34.373Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T20:03:34.373Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"red","attempt":1}
+{"ts":"2026-12-19T20:03:43.628Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3731271}
+{"ts":"2026-12-19T20:04:43.641Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3791284}
+{"ts":"2026-12-19T20:04:59.564Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlm","role":"red","exitCode":0,"outcome":"completed","modelSteps":9}
+{"ts":"2026-12-19T20:05:11.516Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"red","attempt":1,"durationMs":97142,"modelRequests":9,"summary":"attack test test/specs/redgreen_21f21234.js fails on the unchanged code ([Security] Cross-site form post without a CSRF token cannot add a product image)"}
+{"ts":"2026-12-19T20:05:11.519Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T20:05:11.520Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"fix","attempt":1}
+{"ts":"2026-12-19T20:05:43.652Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3851295}
+{"ts":"2026-12-19T20:06:35.966Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlm","role":"fix","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-19T20:06:36.578Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"fix","attempt":1,"durationMs":85058,"modelRequests":8,"summary":"fix commit 4d2553a changes routes/admin.js, routes/product.js"}
+{"ts":"2026-12-19T20:06:36.581Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T20:06:36.583Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T20:06:43.662Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3911305}
+{"ts":"2026-12-19T20:07:15.120Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"local_gate","attempt":1,"durationMs":38537,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T20:07:15.123Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T20:07:15.123Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T20:07:22.146Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"push_pr","attempt":1,"durationMs":7022,"modelRequests":0,"summary":"opened PR 17 for 4d2553a (already existed, reused)"}
+{"ts":"2026-12-19T20:07:22.149Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T20:07:22.150Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T20:07:23.160Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":1,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:07:43.670Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":3971313}
+{"ts":"2026-12-19T20:07:44.185Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":2,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:08:05.052Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":3,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:08:25.647Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":4,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:08:43.674Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4031317}
+{"ts":"2026-12-19T20:08:46.628Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":5,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:09:07.506Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":6,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:09:28.081Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":7,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:09:43.676Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4091319}
+{"ts":"2026-12-19T20:09:48.839Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":8,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:10:09.647Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":9,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:10:30.361Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":10,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:10:43.684Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4151327}
+{"ts":"2026-12-19T20:10:51.355Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":11,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:11:12.401Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":12,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:11:33.682Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":13,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:11:43.696Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4211339}
+{"ts":"2026-12-19T20:11:54.549Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":14,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:12:15.219Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":15,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:12:36.263Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":16,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:12:43.707Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4271350}
+{"ts":"2026-12-19T20:12:57.240Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":17,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:13:18.146Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":18,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:13:38.979Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":19,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:13:43.719Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4331362}
+{"ts":"2026-12-19T20:13:59.929Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":20,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:14:20.895Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":21,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:14:41.644Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":22,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:14:43.734Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4391377}
+{"ts":"2026-12-19T20:15:02.401Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":23,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:15:23.042Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":24,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:15:43.747Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4451390}
+{"ts":"2026-12-19T20:15:43.821Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":25,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:16:04.557Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":26,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:16:25.435Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":27,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:16:43.754Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4511397}
+{"ts":"2026-12-19T20:16:46.384Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":28,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:17:07.362Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":29,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:17:28.360Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":30,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:17:43.763Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4571406}
+{"ts":"2026-12-19T20:17:49.180Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":31,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:18:09.892Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":32,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:18:30.749Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":33,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:18:43.771Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4631414}
+{"ts":"2026-12-19T20:18:51.584Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":34,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:19:12.364Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":35,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:19:33.077Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":36,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:19:43.783Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4691426}
+{"ts":"2026-12-19T20:19:53.919Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":37,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:20:14.860Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":38,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:20:35.450Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":39,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:20:43.788Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4751431}
+{"ts":"2026-12-19T20:20:56.171Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":40,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:21:16.865Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":41,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:21:37.483Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":42,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:21:43.791Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4811434}
+{"ts":"2026-12-19T20:21:58.440Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":43,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:22:19.878Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":44,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:22:40.965Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":45,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:22:43.805Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4871448}
+{"ts":"2026-12-19T20:23:01.949Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":46,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:23:22.624Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":47,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:23:43.480Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":48,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:23:43.809Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4931452}
+{"ts":"2026-12-19T20:24:04.194Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":49,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:24:24.901Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":50,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:24:43.810Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":4991453}
+{"ts":"2026-12-19T20:24:45.760Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":51,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:25:06.581Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":52,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:25:27.359Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":53,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:25:43.814Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5051457}
+{"ts":"2026-12-19T20:25:48.080Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":54,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:26:09.376Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":55,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:26:30.378Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":56,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:26:43.815Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5111458}
+{"ts":"2026-12-19T20:26:51.547Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":57,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:27:12.750Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":58,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:27:33.468Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":59,"state":"pending","detail":"analysis is for 36c7181, waiting for 4d2553a"}
+{"ts":"2026-12-19T20:27:33.473Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"poll_sonar","attempt":1,"durationMs":1211323,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed 36c7181, head is 4d2553a)"}
+{"ts":"2026-12-19T20:27:33.476Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T20:27:33.476Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"decide","attempt":1}
+{"ts":"2026-12-19T20:27:33.485Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"decide","attempt":1,"durationMs":8,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T20:27:33.486Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T20:27:33.487Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"record","attempt":1}
+{"ts":"2026-12-19T20:27:33.492Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlm","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T20:27:33.494Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T20:27:33.496Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T20:27:33.499Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:27:33.501Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:27:33.508Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlg","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":446,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-19T20:27:33.510Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T20:27:33.511Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"red","attempt":1}
+{"ts":"2026-12-19T20:27:43.814Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5171457}
+{"ts":"2026-12-19T20:28:43.819Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5231462}
+{"ts":"2026-12-19T20:29:43.832Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5291475}
+{"ts":"2026-12-19T20:30:43.838Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5351481}
+{"ts":"2026-12-19T20:31:02.803Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlg","role":"red","exitCode":0,"outcome":"completed","modelSteps":13}
+{"ts":"2026-12-19T20:31:09.078Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"red","attempt":1,"durationMs":215566,"modelRequests":13,"summary":"attack test test/specs/redgreen_7b83b714.js fails on the unchanged code ([Security] A forged cross-site POST cannot reorder the menu)"}
+{"ts":"2026-12-19T20:31:09.079Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T20:31:09.080Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"fix","attempt":1}
+{"ts":"2026-12-19T20:31:43.845Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5411488}
+{"ts":"2026-12-19T20:32:43.856Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5471499}
+{"ts":"2026-12-19T20:32:48.617Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlg","role":"fix","exitCode":0,"outcome":"completed","modelSteps":11}
+{"ts":"2026-12-19T20:32:49.170Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"fix","attempt":1,"durationMs":100090,"modelRequests":11,"summary":"fix commit 2814ad8 changes routes/admin.js"}
+{"ts":"2026-12-19T20:32:49.171Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T20:32:49.171Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T20:33:20.739Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"local_gate","attempt":1,"durationMs":31568,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T20:33:20.740Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T20:33:20.741Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T20:33:27.163Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"push_pr","attempt":1,"durationMs":6422,"modelRequests":0,"summary":"opened PR 18 for 2814ad8 (already existed, reused)"}
+{"ts":"2026-12-19T20:33:27.165Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T20:33:27.166Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T20:33:28.266Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":1,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:33:43.857Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5531500}
+{"ts":"2026-12-19T20:33:49.156Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":2,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:34:09.948Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":3,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:34:30.902Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":4,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:34:43.865Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5591508}
+{"ts":"2026-12-19T20:34:51.771Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":5,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:35:12.752Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":6,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:35:33.461Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":7,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:35:43.879Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5651522}
+{"ts":"2026-12-19T20:35:54.189Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":8,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:36:15.474Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":9,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:36:36.213Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":10,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:36:43.894Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5711537}
+{"ts":"2026-12-19T20:36:57.109Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":11,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:37:17.994Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":12,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:37:39.155Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":13,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:37:43.903Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5771546}
+{"ts":"2026-12-19T20:38:00.010Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":14,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:38:21.652Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":15,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:38:42.539Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":16,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:38:43.905Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5831548}
+{"ts":"2026-12-19T20:39:03.713Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":17,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:39:24.685Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":18,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:39:43.906Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5891549}
+{"ts":"2026-12-19T20:39:45.502Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":19,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:40:06.296Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":20,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:40:27.043Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":21,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:40:43.920Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":5951563}
+{"ts":"2026-12-19T20:40:47.755Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":22,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:41:08.583Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":23,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:41:29.400Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":24,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:41:43.923Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6011566}
+{"ts":"2026-12-19T20:41:49.989Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":25,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:42:10.735Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":26,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:42:31.836Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":27,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:42:43.927Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6071570}
+{"ts":"2026-12-19T20:42:52.540Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":28,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:43:13.332Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":29,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:43:34.087Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":30,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:43:43.927Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6131570}
+{"ts":"2026-12-19T20:43:54.776Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":31,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:44:15.922Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":32,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:44:36.616Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":33,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:44:43.934Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6191577}
+{"ts":"2026-12-19T20:44:57.237Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":34,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:45:17.937Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":35,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:45:39.032Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":36,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:45:43.945Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6251588}
+{"ts":"2026-12-19T20:45:59.873Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":37,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:46:20.709Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":38,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:46:41.433Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":39,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:46:43.951Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6311594}
+{"ts":"2026-12-19T20:47:02.211Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":40,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:47:23.162Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":41,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:47:43.951Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6371594}
+{"ts":"2026-12-19T20:47:43.979Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":42,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:48:05.045Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":43,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:48:26.009Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":44,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:48:43.956Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6431599}
+{"ts":"2026-12-19T20:48:47.000Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":45,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:49:07.695Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":46,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:49:28.426Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":47,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:49:43.970Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6491613}
+{"ts":"2026-12-19T20:49:49.404Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":48,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:50:10.276Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":49,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:50:30.981Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":50,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:50:43.976Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6551619}
+{"ts":"2026-12-19T20:50:52.123Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":51,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:51:12.750Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":52,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:51:33.628Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":53,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:51:43.976Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6611619}
+{"ts":"2026-12-19T20:51:54.820Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":54,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:52:15.803Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":55,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:52:36.898Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":56,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:52:43.982Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6671625}
+{"ts":"2026-12-19T20:52:57.549Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":57,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:53:18.309Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":58,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:53:39.039Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":59,"state":"pending","detail":"analysis is for ff299d2, waiting for 2814ad8"}
+{"ts":"2026-12-19T20:53:39.041Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"poll_sonar","attempt":1,"durationMs":1211874,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed ff299d2, head is 2814ad8)"}
+{"ts":"2026-12-19T20:53:39.043Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T20:53:39.043Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"decide","attempt":1}
+{"ts":"2026-12-19T20:53:39.049Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"decide","attempt":1,"durationMs":6,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T20:53:39.051Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T20:53:39.051Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"record","attempt":1}
+{"ts":"2026-12-19T20:53:39.054Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlg","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T20:53:39.055Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T20:53:39.057Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T20:53:39.058Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:53:39.058Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:53:39.063Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlh","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":456,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-19T20:53:39.065Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T20:53:39.067Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"red","attempt":1}
+{"ts":"2026-12-19T20:53:43.995Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6731638}
+{"ts":"2026-12-19T20:54:41.394Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlh","role":"red","exitCode":0,"outcome":"completed","modelSteps":4}
+{"ts":"2026-12-19T20:54:44.004Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6791647}
+{"ts":"2026-12-19T20:54:45.630Z","runId":"night-4","pid":21940,"type":"attack_rerun","testPath":"test/specs/redgreen_cacd87bc.js","why":"no test results found","firstStatus":"error"}
+{"ts":"2026-12-19T20:54:47.796Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"red","attempt":1,"durationMs":68729,"modelRequests":4,"summary":"could not prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-19T20:54:47.799Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T20:54:47.800Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"fix","attempt":1}
+{"ts":"2026-12-19T20:54:47.803Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"fix","attempt":1,"durationMs":2,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-19T20:54:47.805Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T20:54:47.806Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T20:54:47.810Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"local_gate","attempt":1,"durationMs":2,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-19T20:54:47.813Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T20:54:47.814Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T20:54:47.817Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"push_pr","attempt":1,"durationMs":2,"modelRequests":0,"summary":"nothing pushed (red)"}
+{"ts":"2026-12-19T20:54:47.820Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T20:54:47.821Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T20:54:47.823Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-19T20:54:47.824Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T20:54:47.825Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"decide","attempt":1}
+{"ts":"2026-12-19T20:54:47.830Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"decide","attempt":1,"durationMs":5,"modelRequests":0,"summary":"could_not_prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-19T20:54:47.833Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T20:54:47.834Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"record","attempt":1}
+{"ts":"2026-12-19T20:54:47.840Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlh","outcome":"could_not_prove","dryRun":false,"codes":["ATTACK_ERRORED_ON_BASE"],"reasons":["The attack test crashed on the unchanged code instead of failing an assertion, so it proves nothing."]}
+{"ts":"2026-12-19T20:54:47.842Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded could_not_prove"}
+{"ts":"2026-12-19T20:54:47.844Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T20:54:47.848Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:54:47.849Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T20:54:47.857Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvli","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":515,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-19T20:54:47.863Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T20:54:47.864Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"red","attempt":1}
+{"ts":"2026-12-19T20:55:44.010Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6851653}
+{"ts":"2026-12-19T20:56:44.018Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6911661}
+{"ts":"2026-12-19T20:57:44.031Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":6971674}
+{"ts":"2026-12-19T20:58:06.988Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvli","role":"red","exitCode":0,"outcome":"completed","modelSteps":11}
+{"ts":"2026-12-19T20:58:20.757Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"red","attempt":1,"durationMs":212893,"modelRequests":11,"summary":"attack test test/specs/redgreen_4e691826.js fails on the unchanged code ([Fail] Update a discount code with a forged request without a CSRF token)"}
+{"ts":"2026-12-19T20:58:20.761Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T20:58:20.762Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"fix","attempt":1}
+{"ts":"2026-12-19T20:58:44.031Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7031674}
+{"ts":"2026-12-19T20:59:28.040Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvli","role":"fix","exitCode":1,"outcome":"failed","modelSteps":7}
+{"ts":"2026-12-19T20:59:28.981Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"fix","attempt":1,"durationMs":68219,"modelRequests":7,"summary":"fix commit fca3340 changes routes/admin.js"}
+{"ts":"2026-12-19T20:59:28.983Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T20:59:28.984Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T20:59:44.043Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7091686}
+{"ts":"2026-12-19T20:59:58.667Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"local_gate","attempt":1,"durationMs":29682,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T20:59:58.668Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T20:59:58.669Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T21:00:05.954Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"push_pr","attempt":1,"durationMs":7285,"modelRequests":0,"summary":"opened PR 20 for fca3340 (already existed, reused)"}
+{"ts":"2026-12-19T21:00:05.955Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T21:00:05.955Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T21:00:06.942Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":1,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:00:27.708Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":2,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:00:44.049Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7151692}
+{"ts":"2026-12-19T21:00:48.412Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":3,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:01:09.443Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":4,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:01:30.479Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":5,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:01:44.059Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7211702}
+{"ts":"2026-12-19T21:01:51.173Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":6,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:02:12.018Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":7,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:02:32.979Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":8,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:02:44.064Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7271707}
+{"ts":"2026-12-19T21:02:54.311Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":9,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:03:14.945Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":10,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:03:35.642Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":11,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:03:44.069Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7331712}
+{"ts":"2026-12-19T21:03:56.638Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":12,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:04:17.566Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":13,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:04:38.556Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":14,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:04:44.070Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7391713}
+{"ts":"2026-12-19T21:04:59.277Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":15,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:05:20.250Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":16,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:05:41.579Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":17,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:05:44.084Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7451727}
+{"ts":"2026-12-19T21:06:02.318Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":18,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:06:23.162Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":19,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:06:44.092Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7511735}
+{"ts":"2026-12-19T21:06:44.100Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":20,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:07:05.127Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":21,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:07:26.060Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":22,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:07:44.102Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7571745}
+{"ts":"2026-12-19T21:07:47.010Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":23,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:08:08.134Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":24,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:08:29.050Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":25,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:08:44.115Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7631758}
+{"ts":"2026-12-19T21:08:50.037Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":26,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:09:11.393Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":27,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:09:32.096Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":28,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:09:44.117Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7691760}
+{"ts":"2026-12-19T21:09:52.782Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":29,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:10:13.956Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":30,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:10:34.643Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":31,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:10:44.125Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7751768}
+{"ts":"2026-12-19T21:10:55.286Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":32,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:11:16.569Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":33,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:11:37.262Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":34,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:11:44.129Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7811772}
+{"ts":"2026-12-19T21:11:58.279Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":35,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:12:19.302Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":36,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:12:40.038Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":37,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:12:44.132Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7871775}
+{"ts":"2026-12-19T21:13:00.968Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":38,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:13:21.580Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":39,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:13:42.284Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":40,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:13:44.144Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7931787}
+{"ts":"2026-12-19T21:14:03.002Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":41,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:14:23.611Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":42,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:14:44.149Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":7991792}
+{"ts":"2026-12-19T21:14:44.302Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":43,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:15:04.980Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":44,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:15:25.562Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":45,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:15:44.151Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8051794}
+{"ts":"2026-12-19T21:15:46.271Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":46,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:16:07.424Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":47,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:16:28.466Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":48,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:16:44.154Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8111797}
+{"ts":"2026-12-19T21:16:49.593Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":49,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:17:10.368Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":50,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:17:31.343Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":51,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:17:44.155Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8171798}
+{"ts":"2026-12-19T21:17:52.434Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":52,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:18:13.439Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":53,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:18:34.139Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":54,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:18:44.155Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8231798}
+{"ts":"2026-12-19T21:18:54.837Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":55,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:19:16.188Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":56,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:19:37.051Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":57,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:19:44.164Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8291807}
+{"ts":"2026-12-19T21:19:57.788Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":58,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:20:18.908Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":59,"state":"pending","detail":"analysis is for d6083b3, waiting for fca3340"}
+{"ts":"2026-12-19T21:20:18.909Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"poll_sonar","attempt":1,"durationMs":1212954,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed d6083b3, head is fca3340)"}
+{"ts":"2026-12-19T21:20:18.911Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T21:20:18.912Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"decide","attempt":1}
+{"ts":"2026-12-19T21:20:18.918Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"decide","attempt":1,"durationMs":6,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T21:20:18.919Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T21:20:18.920Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"record","attempt":1}
+{"ts":"2026-12-19T21:20:18.925Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvli","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T21:20:18.926Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T21:20:18.929Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T21:20:18.932Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T21:20:18.935Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T21:20:18.940Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvll","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":629,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-19T21:20:18.944Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T21:20:18.946Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"red","attempt":1}
+{"ts":"2026-12-19T21:20:44.174Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8351817}
+{"ts":"2026-12-19T21:21:44.186Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8411829}
+{"ts":"2026-12-19T21:22:44.196Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8471839}
+{"ts":"2026-12-19T21:23:12.056Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvll","role":"red","exitCode":1,"outcome":"failed","modelSteps":10}
+{"ts":"2026-12-19T21:23:17.775Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"red","attempt":1,"durationMs":178829,"modelRequests":10,"summary":"attack test test/specs/redgreen_490c7d66.js fails on the unchanged code ([Security] Deleting a discount code without a CSRF token is rejected)"}
+{"ts":"2026-12-19T21:23:17.778Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T21:23:17.779Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"fix","attempt":1}
+{"ts":"2026-12-19T21:23:44.202Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8531845}
+{"ts":"2026-12-19T21:24:31.513Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvll","role":"fix","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-19T21:24:32.149Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"fix","attempt":1,"durationMs":74370,"modelRequests":8,"summary":"fix commit 0d1929f changes routes/admin.js"}
+{"ts":"2026-12-19T21:24:32.151Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T21:24:32.151Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T21:24:44.214Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8591857}
+{"ts":"2026-12-19T21:25:01.071Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"local_gate","attempt":1,"durationMs":28919,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T21:25:01.072Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T21:25:01.073Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T21:25:07.050Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"push_pr","attempt":1,"durationMs":5977,"modelRequests":0,"summary":"opened PR 21 for 0d1929f (already existed, reused)"}
+{"ts":"2026-12-19T21:25:07.051Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T21:25:07.052Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T21:25:08.358Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":1,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:25:29.350Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":2,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:25:44.222Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8651865}
+{"ts":"2026-12-19T21:25:50.384Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":3,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:26:11.871Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":4,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:26:32.590Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":5,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:26:44.224Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8711867}
+{"ts":"2026-12-19T21:26:53.472Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":6,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:27:14.502Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":7,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:27:35.550Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":8,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:27:44.239Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8771882}
+{"ts":"2026-12-19T21:27:56.276Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":9,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:28:16.980Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":10,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:28:37.884Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":11,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:28:44.243Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8831886}
+{"ts":"2026-12-19T21:28:58.869Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":12,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:29:19.598Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":13,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:29:40.248Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":14,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:29:44.257Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8891900}
+{"ts":"2026-12-19T21:30:01.065Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":15,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:30:22.000Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":16,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:30:42.654Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":17,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:30:44.263Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":8951906}
+{"ts":"2026-12-19T21:31:03.347Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":18,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:31:24.424Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":19,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:31:44.267Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9011910}
+{"ts":"2026-12-19T21:31:45.386Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":20,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:32:06.275Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":21,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:32:27.318Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":22,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:32:44.267Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9071910}
+{"ts":"2026-12-19T21:32:48.106Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":23,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:33:08.912Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":24,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:33:29.612Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":25,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:33:44.282Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9131925}
+{"ts":"2026-12-19T21:33:50.462Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":26,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:34:11.377Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":27,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:34:32.103Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":28,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:34:44.296Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9191939}
+{"ts":"2026-12-19T21:34:53.051Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":29,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:35:13.777Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":30,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:35:34.712Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":31,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:35:44.298Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9251941}
+{"ts":"2026-12-19T21:35:55.444Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":32,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:36:16.167Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":33,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:36:36.953Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":34,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:36:44.307Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9311950}
+{"ts":"2026-12-19T21:36:58.007Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":35,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:37:19.034Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":36,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:37:39.953Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":37,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:37:44.307Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9371950}
+{"ts":"2026-12-19T21:38:00.910Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":38,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:38:21.598Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":39,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:38:42.508Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":40,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:38:44.318Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9431961}
+{"ts":"2026-12-19T21:39:03.279Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":41,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:39:24.197Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":42,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:39:44.330Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9491973}
+{"ts":"2026-12-19T21:39:44.957Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":43,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:40:06.120Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":44,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:40:26.824Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":45,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:40:44.335Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9551978}
+{"ts":"2026-12-19T21:40:47.511Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":46,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:41:08.331Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":47,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:41:29.079Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":48,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:41:44.350Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9611993}
+{"ts":"2026-12-19T21:41:49.749Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":49,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:42:10.775Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":50,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:42:31.722Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":51,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:42:44.358Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9672001}
+{"ts":"2026-12-19T21:42:52.781Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":52,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:43:13.421Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":53,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:43:34.099Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":54,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:43:44.372Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9732015}
+{"ts":"2026-12-19T21:43:54.977Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":55,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:44:15.833Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":56,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:44:36.583Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":57,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:44:44.386Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9792029}
+{"ts":"2026-12-19T21:44:57.537Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":58,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:45:18.254Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":59,"state":"pending","detail":"analysis is for 884d6f5, waiting for 0d1929f"}
+{"ts":"2026-12-19T21:45:18.257Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"poll_sonar","attempt":1,"durationMs":1211205,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed 884d6f5, head is 0d1929f)"}
+{"ts":"2026-12-19T21:45:18.261Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T21:45:18.262Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"decide","attempt":1}
+{"ts":"2026-12-19T21:45:18.271Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"decide","attempt":1,"durationMs":9,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T21:45:18.275Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T21:45:18.277Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"record","attempt":1}
+{"ts":"2026-12-19T21:45:18.281Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvll","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T21:45:18.283Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"record","attempt":1,"durationMs":6,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T21:45:18.285Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T21:45:18.288Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T21:45:18.290Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T21:45:18.298Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlq","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":767,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-19T21:45:18.302Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T21:45:18.303Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"red","attempt":1}
+{"ts":"2026-12-19T21:45:44.393Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9852036}
+{"ts":"2026-12-19T21:46:44.408Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9912051}
+{"ts":"2026-12-19T21:46:48.456Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlq","role":"red","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-19T21:46:54.016Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"red","attempt":1,"durationMs":95713,"modelRequests":7,"summary":"attack test test/specs/redgreen_2997aa7b.js fails on the unchanged code ([Fail] Cross-site admin search without a CSRF token is rejected)"}
+{"ts":"2026-12-19T21:46:54.020Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T21:46:54.021Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"fix","attempt":1}
+{"ts":"2026-12-19T21:47:44.421Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":9972064}
+{"ts":"2026-12-19T21:48:22.531Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlq","role":"fix","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-19T21:48:23.147Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"fix","attempt":1,"durationMs":89125,"modelRequests":7,"summary":"fix commit 82595f3 changes routes/admin.js"}
+{"ts":"2026-12-19T21:48:23.149Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T21:48:23.149Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T21:48:44.435Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10032078}
+{"ts":"2026-12-19T21:48:52.774Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"local_gate","attempt":1,"durationMs":29624,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T21:48:52.775Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T21:48:52.776Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T21:48:59.089Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"push_pr","attempt":1,"durationMs":6313,"modelRequests":0,"summary":"opened PR 22 for 82595f3 (already existed, reused)"}
+{"ts":"2026-12-19T21:48:59.090Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T21:48:59.090Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T21:49:00.358Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":1,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:49:21.434Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":2,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:49:42.505Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":3,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:49:44.437Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10092080}
+{"ts":"2026-12-19T21:50:03.380Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":4,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:50:24.061Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":5,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:50:44.440Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10152083}
+{"ts":"2026-12-19T21:50:45.169Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":6,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:51:06.010Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":7,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:51:26.696Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":8,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:51:44.445Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10212088}
+{"ts":"2026-12-19T21:51:47.406Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":9,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:52:08.132Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":10,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:52:28.878Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":11,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:52:44.458Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10272101}
+{"ts":"2026-12-19T21:52:49.976Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":12,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:53:10.957Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":13,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:53:31.722Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":14,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:53:44.460Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10332103}
+{"ts":"2026-12-19T21:53:52.778Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":15,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:54:13.674Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":16,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:54:34.364Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":17,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:54:44.474Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10392117}
+{"ts":"2026-12-19T21:54:55.151Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":18,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:55:16.055Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":19,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:55:36.779Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":20,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:55:44.476Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10452119}
+{"ts":"2026-12-19T21:55:57.918Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":21,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:56:18.899Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":22,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:56:39.853Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":23,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:56:44.476Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10512119}
+{"ts":"2026-12-19T21:57:00.824Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":24,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:57:21.650Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":25,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:57:42.358Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":26,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:57:44.483Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10572126}
+{"ts":"2026-12-19T21:58:03.256Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":27,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:58:23.998Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":28,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:58:44.486Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10632129}
+{"ts":"2026-12-19T21:58:44.749Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":29,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:59:05.452Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":30,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:59:26.175Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":31,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T21:59:44.489Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10692132}
+{"ts":"2026-12-19T21:59:47.107Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":32,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:00:07.790Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":33,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:00:28.691Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":34,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:00:44.492Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10752135}
+{"ts":"2026-12-19T22:00:49.544Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":35,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:01:10.436Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":36,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:01:31.470Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":37,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:01:44.493Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10812136}
+{"ts":"2026-12-19T22:01:52.539Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":38,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:02:13.223Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":39,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:02:34.039Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":40,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:02:44.498Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10872141}
+{"ts":"2026-12-19T22:02:55.041Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":41,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:03:15.954Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":42,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:03:36.881Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":43,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:03:44.512Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10932155}
+{"ts":"2026-12-19T22:03:57.659Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":44,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:04:18.582Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":45,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:04:39.424Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":46,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:04:44.526Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":10992169}
+{"ts":"2026-12-19T22:05:00.497Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":47,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:05:21.809Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":48,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:05:42.919Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":49,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:05:44.531Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":11052174}
+{"ts":"2026-12-19T22:06:03.985Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":50,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:06:25.014Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":51,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:06:44.534Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":11112177}
+{"ts":"2026-12-19T22:06:46.068Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":52,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:07:07.416Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":53,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:07:28.441Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":54,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:07:44.546Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":11172189}
+{"ts":"2026-12-19T22:07:49.185Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":55,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:08:10.158Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":56,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:08:31.095Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":57,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:08:44.555Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":11232198}
+{"ts":"2026-12-19T22:08:51.903Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":58,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:09:13.507Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlq","attempt":59,"state":"pending","detail":"analysis is for 7375254, waiting for 82595f3"}
+{"ts":"2026-12-19T22:09:13.509Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"poll_sonar","attempt":1,"durationMs":1214418,"modelRequests":0,"summary":"SonarQube PR gate: stale (analysed 7375254, head is 82595f3)"}
+{"ts":"2026-12-19T22:09:13.511Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T22:09:13.512Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"decide","attempt":1}
+{"ts":"2026-12-19T22:09:13.522Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"decide","attempt":1,"durationMs":10,"modelRequests":0,"summary":"refuse: SONAR_STALE"}
+{"ts":"2026-12-19T22:09:13.525Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T22:09:13.526Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"record","attempt":1}
+{"ts":"2026-12-19T22:09:13.534Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlq","outcome":"refused","dryRun":false,"codes":["SONAR_STALE"],"reasons":["SonarQube Cloud analysed a different commit than the one we would merge."]}
+{"ts":"2026-12-19T22:09:13.537Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"record","attempt":1,"durationMs":11,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-19T22:09:13.541Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T22:09:13.544Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T22:09:13.546Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T22:09:13.555Z","runId":"night-4","pid":21940,"type":"limit_reached","limit":"wallClockMs","value":10800000}
+{"ts":"2026-12-19T22:09:13.559Z","runId":"night-4","pid":21940,"type":"run_finished","counts":{"merged":1,"refused":7,"could_not_prove":3,"error":0,"local_pass_sonar_skipped":0},"stopped":{"limit":"wallClockMs","value":10800000},"patrolCycles":0,"elapsedMs":11261202}

@@ -158,7 +158,9 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
       // --live-local: nothing leaves this PC. The branch stays in the local worktree.
       if (config.liveLocal) return { pullNumber: 0, headSha, url: null, duplicate: false, skipped: true };
       git(repo, ["push", "origin", `${branch}:${branch}`]); // pushing the same commit twice is a no-op
-      const existing = JSON.parse(gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,headRefOid,url"]) || "[]");
+      // Only an OPEN pull request on this branch is ours to reuse (a resume after the PR was created). A closed or
+      // merged one belongs to an earlier run: SonarQube's analysis there is for an old commit, so open a new PR.
+      const existing = JSON.parse(gh(["pr", "list", "--head", branch, "--state", "open", "--json", "number,headRefOid,url"]) || "[]");
       if (existing.length) return { pullNumber: existing[0].number, headSha, url: existing[0].url, duplicate: true };
       const url = gh(["pr", "create", "--base", config.baseBranch, "--head", branch, "--title", `RedGreen Night: ${f.ruleKey} in ${f.file}`,
         "--body", `Finding: ${f.message}\n\nAttack test written first and proven failing on the base commit. Merged only after the SonarQube Cloud PR gate is OK for ${headSha}.`]);
