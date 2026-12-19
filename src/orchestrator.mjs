@@ -14,7 +14,7 @@ import { join } from "node:path";
 import {
   AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, defineWorkflow, inputStep, outputStep, tool, toolStep
 } from "@future-agi/omega-core";
-import { CODES, evaluateFinal, evaluateLocal, evaluateRed } from "./gate.mjs";
+import { CODES, evaluateFinal, plainReason, evaluateLocal, evaluateRed } from "./gate.mjs";
 import { classifySonar } from "./sonar.mjs";
 import { createLog, readLog, summariseState } from "./log.mjs";
 import { knownFrom, remainingSleepMs, selectNew } from "./patrol.mjs";
@@ -89,6 +89,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   // ---- step plumbing
   const findings = new Map();
   let baselineFailing = [];
+  let baselineSha = null;
 
   async function runStep(findingId, step, fn) {
     const key = `${findingId}::${step}`;
@@ -118,8 +119,20 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     if (red && red.verdict.decision !== "proved") return { stage: "red", verdict: red.verdict };
     const gate = ledger.read(id, "local_gate");
     if (gate && gate.local.decision !== "merge") return { stage: "local_gate", verdict: gate.local };
+    const pr = ledger.read(id, "push_pr");
+    if (pr?.refused) return { stage: "push_pr", verdict: pr.refused };
     return null;
   };
+  // The old-suite baseline of the finding's base. After a rebase onto a moved base it is the fresh one.
+  const baselineOf = (id) => ledger.read(id, "push_pr")?.baselineFailing ?? ledger.read(id, "local_gate")?.baselineFailing ?? baselineFailing;
+  // Old-suite failures on the finding's own base commit (cached per sha); the run-start baseline when the base is the same.
+  const baseCache = new Map();
+  async function baselineFor(sha) {
+    if (!sha || sha === baselineSha || typeof adapter.baselineAt !== "function") return baselineFailing;
+    if (!baseCache.has(sha)) baseCache.set(sha, (await adapter.baselineAt(sha)).failedTests ?? []);
+    return baseCache.get(sha);
+  }
+  const refusal = (code) => ({ decision: "refuse", codes: [code], reasons: [{ code, plain: plainReason(code) }] });
 
   const impl = {
     async red(id) {
@@ -148,9 +161,10 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       const fix = ledger.read(id, "fix");
       const fixedAttack = await adapter.runAttack(red.worktree, red.testPath);
       const oldSuite = await adapter.runOldSuite(red.worktree);
-      const local = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack, oldSuite, changedFiles: fix.changedFiles, baselineFailingTests: baselineFailing, policy: config.policy });
+      const baselineFailingNow = await baselineFor(red.baseSha);
+      const local = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack, oldSuite, changedFiles: fix.changedFiles, baselineFailingTests: baselineFailingNow, policy: config.policy });
       return {
-        fixedAttack, oldSuite, local: { decision: local.decision, codes: local.codes, reasons: local.reasons },
+        baselineFailing: baselineFailingNow, fixedAttack, oldSuite, local: { decision: local.decision, codes: local.codes, reasons: local.reasons },
         summary: local.merge ? `attack test passes, old suite ${oldSuite.pass}/${oldSuite.tests} pass, files allowed` : `refused locally: ${local.codes.join(", ")}`
       };
     },
@@ -159,8 +173,28 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       if (t) return { skipped: true, summary: `nothing pushed (${t.stage})` };
       const red = ledger.read(id, "red");
       const fix = ledger.read(id, "fix");
-      const pr = await adapter.pushAndOpenPr(findings.get(id), { branch: red.branch, headSha: fix.fixSha });
-      return { ...pr, summary: `${config.dryRun ? "dry run, would open" : "opened"} PR ${pr.pullNumber} for ${fix.fixSha.slice(0, 7)}${pr.duplicate ? " (already existed, reused)" : ""}` };
+      let headSha = fix.fixSha;
+      let extra = {};
+      if (typeof adapter.syncBase === "function") {
+        const f = findings.get(id);
+        const sync = await adapter.syncBase(f, { worktree: red.worktree, branch: red.branch, baseSha: red.baseSha });
+        extra = { sync: { moved: sync.moved, rebased: sync.rebased, conflict: sync.conflict, baseSha: sync.baseSha } };
+        if (sync.moved) log.emit("base_moved", { findingId: id, from: red.baseSha, to: sync.baseSha, rebased: sync.rebased, conflict: sync.conflict });
+        if (sync.conflict) return { ...extra, refused: refusal(CODES.BASE_MOVED_CONFLICT), summary: "base moved and the rebase conflicts: aborted, nothing pushed (BASE_MOVED_CONFLICT)" };
+        if (sync.rebased) {
+          // The code changed under the fix: run the local gate again, against the fresh base.
+          headSha = sync.headSha;
+          const changed = adapter.changedFiles(red.worktree, sync.baseSha);
+          const fixedAttack = await adapter.runAttack(red.worktree, red.testPath);
+          const oldSuite = await adapter.runOldSuite(red.worktree);
+          const baselineFailingNow = await baselineFor(sync.baseSha);
+          const local = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack, oldSuite, changedFiles: changed, baselineFailingTests: baselineFailingNow, policy: config.policy });
+          extra = { ...extra, regate: { fixedAttack, oldSuite, changedFiles: changed }, baselineFailing: baselineFailingNow, headSha };
+          if (!local.merge) return { ...extra, refused: { decision: local.decision, codes: local.codes, reasons: local.reasons }, summary: `rebased onto the new base, local gate refused: ${local.codes.join(", ")}` };
+        }
+      }
+      const pr = await adapter.pushAndOpenPr(findings.get(id), { branch: red.branch, headSha });
+      return { ...extra, ...pr, summary: `${config.dryRun ? "dry run, would open" : "opened"} PR ${pr.pullNumber} for ${fix.fixSha.slice(0, 7)}${pr.duplicate ? " (already existed, reused)" : ""}` };
     },
     async poll_sonar(id) {
       if (terminalOf(id)) return { skipped: true, summary: "not asked, refused earlier" };
@@ -188,14 +222,17 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       const f = findings.get(id);
       const red = ledger.read(id, "red");
       const gate = ledger.read(id, "local_gate");
+      const pushed = ledger.read(id, "push_pr");
+      const regate = pushed?.regate;
       let verdict;
       if (red.verdict.decision !== "proved") verdict = evaluateRed({ baseAttack: red.baseAttack });
+      else if (pushed?.refused) verdict = pushed.refused;
       else if (gate.local.decision !== "merge") {
-        verdict = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack: gate.fixedAttack, oldSuite: gate.oldSuite, changedFiles: ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineFailing, policy: config.policy });
+        verdict = evaluateLocal({ baseAttack: red.baseAttack, fixedAttack: gate.fixedAttack, oldSuite: gate.oldSuite, changedFiles: ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineOf(id), policy: config.policy });
       } else {
         verdict = evaluateFinal({
-          baseAttack: red.baseAttack, fixedAttack: gate.fixedAttack, oldSuite: gate.oldSuite,
-          changedFiles: ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineFailing, policy: config.policy,
+          baseAttack: red.baseAttack, fixedAttack: regate?.fixedAttack ?? gate.fixedAttack, oldSuite: regate?.oldSuite ?? gate.oldSuite,
+          changedFiles: regate?.changedFiles ?? ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineOf(id), policy: config.policy,
           sonar: ledger.read(id, "poll_sonar").sonar
         });
       }
@@ -265,12 +302,13 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     const list = await adapter.listFindings();
     const baseline = await adapter.baselineOldSuite();
     return {
-      findings: list, baseline: { status: baseline.status, tests: baseline.tests, pass: baseline.pass, failedTests: baseline.failedTests },
+      findings: list, baseline: { baseSha: baseline.baseSha ?? null, status: baseline.status, tests: baseline.tests, pass: baseline.pass, failedTests: baseline.failedTests },
       summary: `${list.length} findings; old suite on base: ${baseline.pass}/${baseline.tests} pass${baseline.failedTests.length ? `, ${baseline.failedTests.length} already failing` : ""}`
     };
   });
   for (const f of fetched.findings) findings.set(f.id, f);
   baselineFailing = fetched.baseline.failedTests ?? [];
+  baselineSha = fetched.baseline.baseSha ?? null;
   // The adapter keeps its own scenario table in memory; make sure it is loaded after a restart.
   if (typeof adapter.listFindingsIfNeeded === "function") await adapter.listFindingsIfNeeded();
 

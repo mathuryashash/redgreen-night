@@ -16,21 +16,36 @@ export function git(cwd, args, { allowFail = false } = {}) {
   return { status: r.status, out: (r.stdout ?? "").trim(), err: (r.stderr ?? "").trim() };
 }
 
-export const revParse = (cwd, ref) => git(cwd, ["rev-parse", assertNotOption(ref, "ref")]).out;
+export const revParse = (cwd, ref, gitFn = git) => gitFn(cwd, ["rev-parse", assertNotOption(ref, "ref")]).out;
 export const branchExists = (cwd, branch) => git(cwd, ["rev-parse", "--verify", "--quiet", `refs/heads/${assertNotOption(branch, "branch")}`], { allowFail: true }).status === 0;
 
-// Deterministic worktree and branch per finding. Reuse when present, create when missing.
-export function ensureWorktree({ repo, dir, branch, base }) {
+// Branches that are checked out in some worktree (porcelain output), as short names.
+export function checkedOutBranches(repo, gitFn = git) {
+  const out = gitFn(repo, ["worktree", "list", "--porcelain"], { allowFail: true }).out || "";
+  return new Set(out.split("\n").filter((l) => l.startsWith("branch ")).map((l) => l.slice(7).trim().replace(/^refs\/heads\//, "")));
+}
+
+// Deterministic worktree and branch per finding. An existing worktree dir is reused as is (resume).
+// When the dir is missing the worktree belongs to a new run, so a leftover branch is reset to `base`
+// (git branch -f) instead of reusing stale content, unless it is checked out in another worktree:
+// that branch is never touched.
+export function ensureWorktree({ repo, dir, branch, base, gitFn = git }) {
   const target = resolveInside(dir, { label: "worktree dir" });
   assertNotOption(branch, "branch");
-  if (existsSync(target) && existsSync(`${target}/.git`)) return { created: false, dir };
-  if (branchExists(repo, branch)) {
-    git(repo, ["worktree", "prune"]);
-    git(repo, ["worktree", "add", "--", target, branch]);
+  assertNotOption(base, "base ref");
+  if (existsSync(target) && existsSync(`${target}/.git`)) return { created: false, reset: false, dir };
+  gitFn(repo, ["worktree", "prune"]);
+  let reset = false;
+  if (gitFn(repo, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`], { allowFail: true }).status === 0) {
+    if (!checkedOutBranches(repo, gitFn).has(branch)) {
+      gitFn(repo, ["branch", "-f", branch, base]);
+      reset = true;
+    }
+    gitFn(repo, ["worktree", "add", "--", target, branch]);
   } else {
-    git(repo, ["worktree", "add", "-b", branch, "--", target, assertNotOption(base, "base ref")]);
+    gitFn(repo, ["worktree", "add", "-b", branch, "--", target, base]);
   }
-  return { created: true, dir };
+  return { created: true, reset, dir };
 }
 
 // Commit everything in the worktree, only if there is something to commit. Returns the head SHA either way.

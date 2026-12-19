@@ -33,3 +33,7 @@ Honest notes
 | 11 | 2026-12-19 | sess_7ec58b9cd7efa074 | Dry adapter honours findingRules (so a one-finding dry run can show patrol cycles inside a 1 minute wall clock); tests/dry-rules.test.mjs | 51 s | claude-sonnet-5-5 | completed. No manual edits |
 
 After the three sessions `npm test` gives 119 pass, 0 fail (was 93). Humans wrote the README text for this stage and the session prompts only. Not run: a real `--live` patrol, a real merge with the new order.
+
+## Stage 4: fresh base per finding
+
+No Tirion session was used for this change: it was written by hand by the Hermes subagent in the `repo-fix` worktree (a Tirion run in the same machine as the live night was not worth the risk and cost for a small change). `npm test` gives 128 pass, 0 fail (was 119). Not run: a real `--live` night with the fix; the effect on SonarQube PR analysis is NOT VERIFIED.

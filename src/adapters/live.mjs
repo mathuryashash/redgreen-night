@@ -91,13 +91,40 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     },
     async baselineOldSuite() {
       const dir = join(config.runDir, "wt", "_base");
-      ensureWorktree({ repo, dir, branch: `${config.branchPrefix}_base`, base: `origin/${config.baseBranch}` });
+      ensureWorktree({ repo, dir, branch: `${config.branchPrefix}_base`, base: `origin/${config.baseBranch}`, gitFn });
       return runTests({ ...config.commands.oldSuite, cwd: dir, timeoutMs: config.limits.testTimeoutMs });
     },
+    // Each finding starts from the CURRENT origin/<base>, so fixes merged earlier are in its code and SonarQube does
+    // not flag them as new. A worktree that already exists (resume) keeps its base: baseSha is read back from it.
     async prepare(f) {
       const { dir, branch } = findingNames(config, f.id);
-      ensureWorktree({ repo, dir, branch, base: `origin/${config.baseBranch}` });
-      return { worktree: dir, branch, baseSha: revParse(repo, `origin/${config.baseBranch}`) };
+      const resuming = existsSync(join(dir, ".git"));
+      if (!resuming) gitFn(repo, ["fetch", "origin", config.baseBranch]);
+      const fresh = revParse(repo, `origin/${config.baseBranch}`, gitFn);
+      ensureWorktree({ repo, dir, branch, base: fresh, gitFn });
+      const baseSha = resuming ? gitFn(dir, ["merge-base", "HEAD", `origin/${config.baseBranch}`]).out : fresh;
+      return { worktree: dir, branch, baseSha };
+    },
+    // Before the push: if origin/<base> moved past the finding's base, rebase the finding branch onto it.
+    // A conflict is aborted and reported, nothing is forced. Returns the new head and base.
+    async syncBase(f, { worktree, baseSha }) {
+      gitFn(repo, ["fetch", "origin", config.baseBranch]);
+      const target = revParse(repo, `origin/${config.baseBranch}`, gitFn);
+      const contained = gitFn(worktree, ["merge-base", "--is-ancestor", target, "HEAD"], { allowFail: true }).status === 0;
+      if (contained) return { moved: target !== baseSha, rebased: false, conflict: false, baseSha: target, headSha: revParse(worktree, "HEAD", gitFn) };
+      const r = gitFn(worktree, ["rebase", target], { allowFail: true });
+      if (r.status !== 0) {
+        gitFn(worktree, ["rebase", "--abort"], { allowFail: true });
+        return { moved: true, rebased: false, conflict: true, baseSha: target, headSha: revParse(worktree, "HEAD", gitFn), detail: r.err || r.out };
+      }
+      return { moved: true, rebased: true, conflict: false, baseSha: target, headSha: revParse(worktree, "HEAD", gitFn) };
+    },
+    // The old suite on a given base commit, for when the base moved.
+    async baselineAt(sha) {
+      const dir = join(config.runDir, "wt", "_base");
+      ensureWorktree({ repo, dir, branch: `${config.branchPrefix}_base`, base: sha, gitFn });
+      gitFn(dir, ["checkout", "--detach", sha]);
+      return runTests({ ...config.commands.oldSuite, cwd: dir, timeoutMs: config.limits.testTimeoutMs });
     },
     async writeRed(f, wt) {
       const testPath = attackTestPath(config, f.id);

@@ -23,7 +23,8 @@ export const CODES = Object.freeze({
   SONAR_MISSING: "SONAR_MISSING",
   SONAR_STALE: "SONAR_STALE",
   SONAR_PENDING: "SONAR_PENDING",
-  SONAR_TIMEOUT: "SONAR_TIMEOUT"
+  SONAR_TIMEOUT: "SONAR_TIMEOUT",
+  BASE_MOVED_CONFLICT: "BASE_MOVED_CONFLICT"
 });
 
 // Codes that mean "we never had a failing attack test", which is a different story in the report
@@ -57,6 +58,7 @@ const PLAIN_REASONS = {
   NO_CHANGES: "The fix changed no files.",
   FORBIDDEN_FILES: "The fix touched files it is not allowed to touch.",
   TOO_MANY_FILES: "The fix changed more files than the limit allows.",
+  BASE_MOVED_CONFLICT: "The base branch moved while this fix was being made and the fix no longer rebases onto it cleanly, so nothing was pushed.",
   SONAR_NOT_CHECKED: "SonarQube Cloud has not judged this change yet.",
   SONAR_ERROR: "SonarQube Cloud quality gate failed for this change.",
   SONAR_MISSING: "SonarQube Cloud has no analysis for this change.",
