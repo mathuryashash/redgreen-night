@@ -2,6 +2,8 @@
 // RedGreen Night orchestrator entry point. Dry run is the default.
 //   node src/cli.mjs --dry-run --run-id demo --max-findings 7
 // Restart with the same --run-id after a kill and it carries on from the step it was in.
+// --patrol-minutes N (may be fractional): when the queue is drained, fetch again every N minutes and work
+// on new findings until a limit (usually --wall-clock-minutes) ends the run. Off by default.
 
 import { buildConfig, loadConfigFile, parseArgs } from "./config.mjs";
 import { createLog } from "./log.mjs";
@@ -50,7 +52,7 @@ async function main() {
   console.log(`run ${config.runId} (${config.dryRun ? "dry run" : "LIVE"}) pid ${process.pid} log ${join(config.runDir, "run.jsonl")}`);
   const result = await runOrchestrator({ config, adapter, log });
   if (result.alreadyFinished) console.log("this run is already finished; use a new --run-id for a new night");
-  else console.log(`finished: ${JSON.stringify(result.counts)}${result.stopped ? ` stopped by ${result.stopped.limit}` : ""}`);
+  else console.log(`finished: ${JSON.stringify(result.counts)}${result.stopped ? ` stopped by ${result.stopped.limit}` : ""}${result.patrolCycles ? ` after ${result.patrolCycles} patrol cycles` : ""}`);
 }
 
 main().catch((e) => { console.error(String(e?.message ?? e)); process.exit(1); });

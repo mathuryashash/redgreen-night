@@ -17,6 +17,7 @@ import {
 import { CODES, evaluateFinal, evaluateLocal, evaluateRed } from "./gate.mjs";
 import { classifySonar } from "./sonar.mjs";
 import { createLog, readLog, summariseState } from "./log.mjs";
+import { knownFrom, remainingSleepMs, selectNew } from "./patrol.mjs";
 
 export const STEPS = ["red", "fix", "local_gate", "push_pr", "poll_sonar", "decide", "record"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -42,10 +43,10 @@ function createLedger(dir) {
 
 // ------------------------------------------------------------------ the run
 
-export async function runOrchestrator({ config, adapter, log: injectedLog, onStepStarted }) {
+export async function runOrchestrator({ config, adapter, log: injectedLog, onStepStarted, sleep: patrolSleep = sleep, now = () => Date.now() }) {
   mkdirSync(config.runDir, { recursive: true });
   const logFile = join(config.runDir, "run.jsonl");
-  const log = injectedLog ?? createLog(logFile, { runId: config.runId });
+  const log = injectedLog ?? createLog(logFile, { runId: config.runId, now });
   const ledger = createLedger(join(config.runDir, "ledger"));
   const checkpointDir = join(config.runDir, "checkpoints");
   mkdirSync(checkpointDir, { recursive: true });
@@ -62,7 +63,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     return { alreadyFinished: true, logFile };
   }
   const firstStart = before.events.find((e) => e.type === "run_started");
-  const runStartMs = firstStart ? Date.parse(firstStart.ts) : Date.now();
+  const runStartMs = firstStart ? Date.parse(firstStart.ts) : now();
   if (!firstStart) {
     log.emit("run_started", {
       mode: config.dryRun ? "dry-run" : config.liveLocal ? "live-local" : "live",
@@ -76,13 +77,13 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     log.emit("run_resumed", {
       previousPid: last?.pid ?? null,
       lastEventAt: last?.ts ?? null,
-      downtimeMs: last ? Date.now() - Date.parse(last.ts) : null,
+      downtimeMs: last ? now() - Date.parse(last.ts) : null,
       interrupted: state.interrupted.map((e) => ({ findingId: e.findingId, step: e.step, startedAt: e.ts, startLine: e.line, attempt: e.attempt })),
       tornLines: before.torn
     });
   }
 
-  const heartbeat = setInterval(() => log.emit("heartbeat", { upMs: Date.now() - runStartMs }), config.heartbeatMs);
+  const heartbeat = setInterval(() => log.emit("heartbeat", { upMs: now() - runStartMs }), config.heartbeatMs);
   heartbeat.unref();
 
   // ---- step plumbing
@@ -279,14 +280,15 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   const order = fetched.findings.slice(0, config.limits.maxFindings);
   if (fetched.findings.length > order.length) log.emit("limit_reached", { limit: "maxFindings", value: config.limits.maxFindings, notRun: fetched.findings.length - order.length });
 
-  for (const f of order) {
+  // Takes one finding through the workflow. Returns the limit that stops the run, or null to carry on.
+  async function processFinding(f) {
     const doneNow = readLog(logFile).events;
     const done = doneNow.find((e) => e.type === "finding_done" && e.findingId === f.id);
-    if (done) { counts[done.outcome === "merged" ? "merged" : done.outcome] += 1; continue; }
+    if (done) { counts[done.outcome === "merged" ? "merged" : done.outcome] += 1; return null; }
 
     const used = doneNow.filter((e) => e.type === "step_finished").reduce((n, e) => n + (e.modelRequests ?? 0), 0);
-    if (used >= config.limits.maxModelRequests) { stopped = { limit: "maxModelRequests", value: config.limits.maxModelRequests, used }; break; }
-    if (Date.now() - runStartMs >= config.limits.wallClockMs) { stopped = { limit: "wallClockMs", value: config.limits.wallClockMs }; break; }
+    if (used >= config.limits.maxModelRequests) return { limit: "maxModelRequests", value: config.limits.maxModelRequests, used };
+    if (now() - runStartMs >= config.limits.wallClockMs) return { limit: "wallClockMs", value: config.limits.wallClockMs };
 
     const startedBefore = doneNow.some((e) => e.type === "finding_started" && e.findingId === f.id);
     log.emit(startedBefore ? "finding_resumed" : "finding_started", { findingId: f.id, ruleKey: f.ruleKey, file: f.file, sourceLine: f.line, message: f.message });
@@ -316,13 +318,73 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
     }
     const outcome = readLog(logFile).events.findLast((e) => e.type === "finding_done" && e.findingId === f.id)?.outcome ?? "error";
     counts[outcome] = (counts[outcome] ?? 0) + 1;
+    return null;
+  }
+
+  // ---- patrol mode: the queue is drained, so keep fetching until a limit ends the night
+  async function patrol() {
+    const intervalMs = config.patrolIntervalMs;
+    const { maxFindings, wallClockMs } = config.limits;
+    const deadline = runStartMs + wallClockMs;
+    const outOfTime = { limit: "wallClockMs", value: wallClockMs };
+    const chunkMs = Math.max(1, Math.min(config.heartbeatMs || 1000, 1000));
+    for (;;) {
+      if (now() >= deadline) return outOfTime;
+      const events = readLog(logFile).events;
+      const cycle = 1 + events.filter((e) => e.type === "patrol_cycle_done").length;
+
+      // Written before sleeping, so a restart sleeps only what is left.
+      let idle = events.find((e) => e.type === "patrol_idle" && e.cycle === cycle);
+      if (!idle) {
+        const processed = new Set(events.filter((e) => e.type === "finding_done").map((e) => e.findingId)).size;
+        idle = log.emit("patrol_idle", { cycle, intervalMs, sleepUntil: new Date(now() + intervalMs).toISOString(), processed });
+      }
+      const from = now();
+      const wakeAt = Math.min(from + remainingSleepMs(idle.sleepUntil, from), deadline);
+      while (now() < wakeAt) await patrolSleep(Math.min(wakeAt - now(), chunkMs));
+      if (now() >= deadline) return outOfTime;
+
+      // Ledgered: a restart in the middle of the cycle works on the same list.
+      const found = await runStep("_patrol", `fetch_${cycle}`, async () => {
+        const list = await adapter.listFindings();
+        const fresh = selectNew(list, knownFrom(readLog(logFile).events, fetched.findings));
+        return { findings: fresh, seen: list.length, summary: `patrol ${cycle}: ${list.length} findings fetched, ${fresh.length} new` };
+      });
+      const report = { cycle, fetched: found.seen, newFindings: found.findings.length, findingIds: found.findings.map((f) => f.id) };
+      if (!readLog(logFile).events.some((e) => e.type === "patrol_cycle" && e.cycle === cycle)) log.emit("patrol_cycle", report);
+
+      for (const f of found.findings) {
+        findings.set(f.id, f);
+        const started = new Set(readLog(logFile).events.filter((e) => e.type === "finding_started").map((e) => e.findingId));
+        if (!started.has(f.id) && started.size >= maxFindings) return { limit: "maxFindings", value: maxFindings };
+        const limit = await processFinding(f);
+        if (limit) return limit;
+      }
+      log.emit("patrol_cycle_done", report);
+    }
+  }
+
+  for (const f of order) {
+    stopped = await processFinding(f);
+    if (stopped) break;
+  }
+  if (!stopped && config.patrolIntervalMs > 0) {
+    stopped = await patrol().catch((err) => { clearInterval(heartbeat); throw err; });
   }
   currentFinding = null;
 
   if (stopped) log.emit("limit_reached", stopped);
   clearInterval(heartbeat);
-  log.emit("run_finished", { counts, stopped, elapsedMs: Date.now() - runStartMs });
-  return { counts, logFile, stopped };
+  const events = readLog(logFile).events;
+  const patrolCycles = events.filter((e) => e.type === "patrol_cycle_done").length;
+  if (events.some((e) => e.type === "patrol_cycle")) {
+    // Patrol findings finished before a restart are not visited again, so count from the log.
+    const outcomes = new Map(events.filter((e) => e.type === "finding_done").map((e) => [e.findingId, e.outcome]));
+    for (const key of Object.keys(counts)) counts[key] = 0;
+    for (const outcome of outcomes.values()) counts[outcome] = (counts[outcome] ?? 0) + 1;
+  }
+  log.emit("run_finished", { counts, stopped, patrolCycles, elapsedMs: now() - runStartMs });
+  return { counts, logFile, stopped, patrolCycles };
 }
 
 export { CODES };

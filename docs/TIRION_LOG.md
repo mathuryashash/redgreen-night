@@ -23,3 +23,13 @@ Honest notes
 - Whether SonarQube Cloud now reports these issues as closed is NOT VERIFIED until the commit is pushed and analysed.
 
 | 8 | 2026-12-18 | sess_28ff2b85a98d8088 | Cut Sonar taint paths (S8707/S8705): frozen tool-id table in safe-exec, tirion-smoke without argv paths, readTirionResult by checked run id, git `--` separators, tests | 5m 37s | claude-sonnet-5-5 | 26 (3 incomplete) | wrote all 12 files; the provider stream dropped at the very end (exit failed), so Tirion did not report. `npm test` run by hand afterwards: 93 pass, 0 fail. No manual code edits. Sonar re-analysis NOT VERIFIED until pushed |
+
+## Stage 3: patrol mode and merge fix
+
+| # | Date (IST) | Session id | Task | Duration | Model | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 9 | 2026-12-19 | sess_92daa7a72c47ea16 | Patrol mode: new src/patrol.mjs (dedupe by id and by rule+file+line, remaining sleep), `--patrol-minutes`, durable patrol cycles in the orchestrator (patrol_idle, ledgered fetch, patrol_cycle, patrol_cycle_done), tests/patrol.test.mjs | 2m 51s | claude-sonnet-5-5 | wrote all code and 13 tests. Reported `cancelled` because it tried a shell command that fail-on-ask denied; the files were complete. Run by hand afterwards: 13 of 13 pass. No manual edits |
+| 10 | 2026-12-19 | sess_655c988f36830d67 | Merge vs worktree: remove worktree first, merge without `--delete-branch`, delete remote branch through `gh api`, delete local branch; morning report "Patrol cycles" section; night config (S4502, maxFindings 40, patrolIntervalMs); tests | 2m 04s | claude-sonnet-5-5 | completed, 14 files. No manual code edits |
+| 11 | 2026-12-19 | sess_7ec58b9cd7efa074 | Dry adapter honours findingRules (so a one-finding dry run can show patrol cycles inside a 1 minute wall clock); tests/dry-rules.test.mjs | 51 s | claude-sonnet-5-5 | completed. No manual edits |
+
+After the three sessions `npm test` gives 119 pass, 0 fail (was 93). Humans wrote the README text for this stage and the session prompts only. Not run: a real `--live` patrol, a real merge with the new order.

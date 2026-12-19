@@ -35,7 +35,7 @@ npm run report                # builds MORNING_REPORT.md from the latest run's l
 npm run plug-test             # kills the orchestrator twice mid-step and checks it resumes (about 2 minutes)
 ```
 
-Useful flags for `node src/cli.mjs`: `--run-id <id>` (restart with the same id to resume), `--max-findings N`, `--max-model-requests N`, `--wall-clock-minutes N`, `--poll-interval-ms`, `--sonar-timeout-ms`, `--step-delay-ms`, `--config file.json`.
+Useful flags for `node src/cli.mjs`: `--run-id <id>` (restart with the same id to resume), `--max-findings N`, `--max-model-requests N`, `--wall-clock-minutes N`, `--patrol-minutes N`, `--only-rule a,b`, `--poll-interval-ms`, `--sonar-timeout-ms`, `--step-delay-ms`, `--config file.json`.
 
 ### Real target, local only
 
@@ -46,7 +46,15 @@ node src/cli.mjs --live-local --config config/expresscart.night.json --only-rule
 
 `--live-local` is the safe rehearsal: real SonarQube findings are fetched, a real Tirion session writes the attack test, a real Tirion session writes the fix, and the real local gate runs the attack test and the old suite. It never pushes, never opens a pull request, never merges, and the SonarQube step is recorded as SKIPPED. A change that passes the local gate ends as `local_pass_sonar_skipped`, which is explicitly not a pass. Needs the target cloned at the path in the config and `npm install --ignore-scripts` run once inside it.
 
-`config/expresscart.night.json` is the config for the real night (target path, project key `mathuryashash_expressCart`, branch prefix `redgreen/`, attack test location, old suite command, at most 8 findings, 7 hour wall clock). The real night is `node src/cli.mjs --live --i-understand-this-pushes --config config/expresscart.night.json` and has not been run.
+`config/expresscart.night.json` is the config for the real night (target path, project key `mathuryashash_expressCart`, branch prefix `redgreen/`, attack test location, old suite command, rules S2083, S2631, S6776, S5145, S7044 and javascript:S4502 (CSRF) in that order, at most 40 findings, 7 hour wall clock, patrol every 10 minutes). The real night is `node src/cli.mjs --live --i-understand-this-pushes --config config/expresscart.night.json`. One short live run (`live-check-3`, one finding, pull request #1 on our expressCart fork) has gone through fetch, red, fix, local gate, push, SonarQube PR gate and merge; the long night has not been run yet.
+
+### Patrol mode
+
+Without patrol the run ends when the findings queue is empty, which is about 8 minutes per finding. With `--patrol-minutes N` (config key `patrolIntervalMs`, 0 = off) a drained queue is not the end: the run records `patrol_idle`, sleeps N minutes, fetches the SonarQube findings again (a fresh analysis after each merge), and works only on findings it has not seen in this run. A finding counts as seen when its key OR its rule, file and line match one already started or finished, so an issue that SonarQube re-keys after a merge is not redone. This repeats until `limits.wallClockMs`, then the run stops cleanly with `run_finished stopped=wallClockMs`. `maxFindings` and `maxModelRequests` also end a patrol.
+
+Each cycle is durable. `patrol_idle` holds the wake-up time and is written before the sleep, so a kill during the sleep resumes with the remaining time, not from zero. The fetch of a cycle is saved in the ledger, so a restart in the middle of a cycle works on the same list and never repeats a finished finding. The morning report has a "Patrol cycles" section: cycles completed, interval, new findings per cycle, and any cycle that was interrupted while sleeping. Dry-run check: `node src/cli.mjs --dry-run --only-rule javascript:S2083 --patrol-minutes 0.05 --wall-clock-minutes 1 --run-id patrol-dry`. Patrol is covered by unit tests with a fake clock; a real multi-hour patrol has not been run.
+
+Merging removes the finding's worktree first, then runs `gh pr merge --squash --match-head-commit <sha>` without `--delete-branch`, then deletes the remote branch through `gh api` and the local branch with a forced local branch delete. All cleanup steps are safe to repeat. (A live run showed that `--delete-branch` fails while the branch is checked out in the worktree.)
 
 What the rehearsal showed (run `live-local-3`, report in `docs/sample-morning-report-live-local.md`): finding jssecurity:S2083 (path traversal in `routes/product.js`) got a Tirion-written attack test that fails on the unchanged code, a Tirion-written fix (path resolved and kept inside `public/`), and the local gate passed: attack test green, old suite 86 of 86. Total 9 minutes. That is a local pass only. SonarQube was skipped, so it is not counted as fixed. Two earlier rehearsals went wrong and are described here: a hung test harness made the gate refuse a good fix, and a harness timeout was once misread as proof that the attack test fails. Both are fixed and covered by unit tests.
 
@@ -79,11 +87,11 @@ A step that was in flight is run again from its start. That is the honest cost o
 
 ## What is NOT VERIFIED
 
-- Live mode: pushing, `gh pr create`, `gh pr merge --match-head-commit`, the SonarQube polling against a real pull request. Only unit tested with fakes.
+- Live mode beyond one finding: one real pull request (#1) was pushed, gated by SonarQube and merged. The new merge order (worktree removed first, no `--delete-branch`, remote branch deleted through `gh api`) is unit tested with fakes and has not met a real merge yet.
 - Whether SonarQube Cloud now reports our own repo's findings as closed after the Tirion fixes (needs a push and an analysis).
 - Fix quality across many findings. The local rehearsal covered one expressCart finding; see `docs/TIRION_LOG.md` for what happened.
 - Most expressCart taint findings (log injection, DOM XSS, stack trace) are expected to end as "could not prove". The plan and reasons are in `docs/FINDINGS_PLAN.md`.
-- A 6 hour unattended run. Nothing has run longer than a few minutes.
+- A 6 hour unattended run and a real patrol cycle against SonarQube Cloud. Nothing has run longer than a few minutes.
 - Token and dollar numbers. The log records Tirion model steps only.
 
 ## Built during the hackathon

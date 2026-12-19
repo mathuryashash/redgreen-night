@@ -60,6 +60,35 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
   for (const l of limit) out.push(`\nLimit reached: ${l.limit} ${l.value ?? ""} ${l.notRun ? `(${l.notRun} findings not attempted)` : ""} ${L(l)}`);
   out.push("");
 
+  // ---- patrol cycles (only when the run patrolled, so other reports stay as they were)
+  const idles = by("patrol_idle");
+  const cycles = by("patrol_cycle");
+  const cyclesDone = by("patrol_cycle_done");
+  if (idles.length || cycles.length || cyclesDone.length) {
+    out.push("## Patrol cycles");
+    out.push("");
+    out.push(`- Patrol cycles completed: ${cyclesDone.length} ${L(cyclesDone.at(-1))}`);
+    const idle = idles.at(-1);
+    out.push(`- Interval: ${fmtMs(idle?.intervalMs)} ${L(idle)}`);
+    out.push(`- New findings found by patrol: ${cycles.reduce((n, c) => n + (c.newFindings ?? 0), 0)} ${L(cycles.at(-1))}`);
+    for (const i of idles) {
+      const resumed = resumes.find((r) => r.line > i.line);
+      if (!resumed) continue;
+      const cycle = cycles.find((c) => c.cycle === i.cycle);
+      // A fetch that had already started means the sleep was over when the process died.
+      const awake = events.some((e) => e.type === "step_started" && e.findingId === "_patrol" && e.step === `fetch_${i.cycle}` && e.line < resumed.line);
+      if (!awake && (!cycle || resumed.line < cycle.line)) out.push(`- cycle ${i.cycle} was interrupted while sleeping; resumed with the remaining time ${L(i)} ${L(resumed)}`);
+    }
+    if (finished?.stopped?.limit === "wallClockMs") out.push(`- Stopped cleanly at the wall clock limit. ${L(finished)}`);
+    if (cycles.length) {
+      out.push("");
+      out.push("| Cycle | Fetched | New findings | Log line |");
+      out.push("| --- | --- | --- | --- |");
+      for (const c of cycles) out.push(`| ${c.cycle} | ${c.fetched} | ${c.newFindings} | ${L(c)} |`);
+    }
+    out.push("");
+  }
+
   const startEv = (id) => findingsSeen.get(id);
   const head = (id) => {
     const s = startEv(id);

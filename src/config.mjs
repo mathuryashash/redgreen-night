@@ -27,6 +27,7 @@ export const DEFAULTS = {
   sonarTimeoutMs: 20 * 60_000,
   heartbeatMs: 60_000,
   stepRetries: 2,
+  patrolIntervalMs: 0, // 0 = off. Above 0, a drained queue is refetched at this interval until a limit is hit
   tirion: { model: null, timeoutSec: 900, maxModelRequests: 40, permissionMode: "fail-on-ask" },
   commands: {
     attack: { command: "node", args: ["--test", "{file}"] },
@@ -83,12 +84,13 @@ export function buildConfig(flags = {}, fileConfig = {}) {
     dry: flags["step-delay-ms"] ? { stepDelayMs: num(flags["step-delay-ms"]) } : {},
     ...(flags["poll-interval-ms"] ? { pollIntervalMs: num(flags["poll-interval-ms"]) } : {}),
     ...(flags["sonar-timeout-ms"] ? { sonarTimeoutMs: num(flags["sonar-timeout-ms"]) } : {}),
-    ...(flags["heartbeat-ms"] ? { heartbeatMs: num(flags["heartbeat-ms"]) } : {})
+    ...(flags["heartbeat-ms"] ? { heartbeatMs: num(flags["heartbeat-ms"]) } : {}),
+    ...(flags["patrol-minutes"] ? { patrolIntervalMs: num(flags["patrol-minutes"]) * 60_000 } : {})
   });
   if (!cfg.runId) cfg.runId = `run-${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}`;
   cfg.runDir = resolve(cfg.runsDir, cfg.runId);
   if (!cfg.dryRun && !cfg.targetRepoPath) throw new Error("live mode needs --target <path to the target repo>");
-  for (const [k, v] of Object.entries({ ...cfg.limits, pollIntervalMs: cfg.pollIntervalMs, sonarTimeoutMs: cfg.sonarTimeoutMs })) {
+  for (const [k, v] of Object.entries({ ...cfg.limits, pollIntervalMs: cfg.pollIntervalMs, sonarTimeoutMs: cfg.sonarTimeoutMs, patrolIntervalMs: cfg.patrolIntervalMs })) {
     if (!Number.isFinite(v) || v < 0) throw new Error(`bad number for ${k}: ${v}`);
   }
   return cfg;

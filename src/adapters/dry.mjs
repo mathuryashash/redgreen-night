@@ -64,7 +64,9 @@ export function createDryAdapter(config, { log }) {
         scenarios.set(s.finding.id, s);
         out.push(s.finding);
       }
-      return out;
+      if (!config.findingRules?.length) return out;
+      // Same filter and order as the live adapter. Only the returned list is filtered: `scenarios` keeps every one.
+      return config.findingRules.flatMap((rule) => out.filter((f) => f.ruleKey === rule));
     },
 
     async baselineOldSuite() {

@@ -9,7 +9,7 @@ import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { NOT_FOUND, safeSpawnSync } from "../safe-exec.mjs";
-import { changedFilesSince, commitAll, ensureWorktree, git, revParse } from "../git.mjs";
+import { changedFilesSince, commitAll, ensureWorktree, git, removeWorktree, revParse } from "../git.mjs";
 import { createSonarClient } from "../sonar.mjs";
 import { runTests } from "../testrun.mjs";
 import { buildTirionArgs, fixPrompt, readTirionResult, redPrompt, resultFilePath, runTirion } from "../tirion.mjs";
@@ -20,6 +20,12 @@ export const attackTestPath = (config, id) => {
 };
 
 const shortId = (id) => createHash("sha1").update(id).digest("hex").slice(0, 8);
+
+// The worktree folder and branch of one finding. prepare() creates them and merge() removes them.
+const findingNames = (config, id) => ({
+  dir: join(config.runDir, "wt", shortId(id)),
+  branch: `${config.branchPrefix}${shortId(id)}`
+});
 
 // command is a safe-exec tool id ("gh").
 export function defaultExec(command, args, { cwd } = {}) {
@@ -33,7 +39,7 @@ export function defaultExec(command, args, { cwd } = {}) {
   return { status: r.status, stdout: (r.stdout ?? "").trim(), stderr: (r.stderr ?? "").trim() };
 }
 
-export function createLiveAdapter(config, { log, exec = defaultExec, tirion = runTirion, sonar } = {}) {
+export function createLiveAdapter(config, { log, exec = defaultExec, tirion = runTirion, sonar, removeWt = removeWorktree, gitFn = git } = {}) {
   const repo = config.targetRepoPath;
   const client = sonar ?? createSonarClient({ projectKey: config.projectKey, base: config.sonarBase, token: process.env.SONAR_TOKEN });
   const gh = (args, cwd = repo) => {
@@ -41,6 +47,23 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     if (r.status !== 0) throw new Error(`gh ${args.slice(0, 3).join(" ")} failed: ${r.stderr || r.stdout}`);
     return r.stdout;
   };
+
+  // Deletes the branch on GitHub. gh fills {owner}/{repo} from the repository in cwd. It never throws: the merge
+  // already happened, so a failure here is only a warning. Returns true when the branch is gone.
+  function deleteRemoteBranch(findingId, branch) {
+    let detail;
+    try {
+      const r = exec("gh", ["api", "-X", "DELETE", `repos/{owner}/{repo}/git/refs/heads/${branch}`], { cwd: repo });
+      if (r.status === 0) return true;
+      const output = `${r.stderr ?? ""}\n${r.stdout ?? ""}`.trim();
+      if (/\b(404|422)\b|Reference does not exist/.test(output)) return true; // already deleted
+      detail = output || `gh api exited with ${r.status}`;
+    } catch (e) {
+      detail = String(e?.message ?? e);
+    }
+    log.emit("merge_cleanup_warning", { findingId, step: "delete_remote_branch", detail });
+    return false;
+  }
 
   async function tirionStep({ role, f, wt, prompt, attemptKey }) {
     const resultRunId = `${role}-${shortId(`${config.runId}:${f.id}`)}`;
@@ -72,8 +95,7 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
       return runTests({ ...config.commands.oldSuite, cwd: dir, timeoutMs: config.limits.testTimeoutMs });
     },
     async prepare(f) {
-      const dir = join(config.runDir, "wt", shortId(f.id));
-      const branch = `${config.branchPrefix}${shortId(f.id)}`;
+      const { dir, branch } = findingNames(config, f.id);
       ensureWorktree({ repo, dir, branch, base: `origin/${config.baseBranch}` });
       return { worktree: dir, branch, baseSha: revParse(repo, `origin/${config.baseBranch}`) };
     },
@@ -126,11 +148,31 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     async merge(f, { pullNumber, headSha }) {
       if (config.liveLocal) throw new Error("--live-local never merges");
       const info = JSON.parse(gh(["pr", "view", String(pullNumber), "--json", "state,headRefOid"]));
-      if (info.state === "MERGED") return { merged: true, duplicate: true };
+      const alreadyMerged = info.state === "MERGED";
       // The head must still be the commit that SonarQube judged. If anyone pushed since, refuse.
-      if (headSha && info.headRefOid !== headSha) throw new Error(`PR ${pullNumber} head moved to ${info.headRefOid}, expected ${headSha}`);
-      gh(["pr", "merge", String(pullNumber), "--squash", "--delete-branch", ...(headSha ? ["--match-head-commit", headSha] : [])]);
-      return { merged: true, duplicate: false };
+      if (!alreadyMerged && headSha && info.headRefOid !== headSha) throw new Error(`PR ${pullNumber} head moved to ${info.headRefOid}, expected ${headSha}`);
+
+      const { dir, branch } = findingNames(config, f.id);
+      const order = [];
+      const prune = () => {
+        gitFn(repo, ["worktree", "prune"], { allowFail: true });
+        order.push("worktree_prune");
+      };
+      // The branch is checked out in the finding's worktree, so the worktree goes first.
+      removeWt(repo, dir);
+      order.push("remove_worktree");
+      prune();
+      if (!alreadyMerged) {
+        // No --delete-branch: the branches are deleted below, where a failure cannot undo or hide the merge.
+        gh(["pr", "merge", String(pullNumber), "--squash", ...(headSha ? ["--match-head-commit", headSha] : [])]);
+        order.push("pr_merge");
+      }
+      if (deleteRemoteBranch(f.id, branch)) order.push("delete_remote_branch");
+      gitFn(repo, ["branch", "-D", branch], { allowFail: true });
+      order.push("delete_local_branch");
+      prune();
+      log.emit("merge_cleanup", { findingId: f.id, order });
+      return { merged: true, duplicate: alreadyMerged };
     }
   };
 }
