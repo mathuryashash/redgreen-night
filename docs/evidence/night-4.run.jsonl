@@ -1,0 +1,86 @@
+{"ts":"2026-12-19T19:01:25.150Z","runId":"night-4","pid":32816,"type":"process_started","node":"v22.23.5","platform":"win32"}
+{"ts":"2026-12-19T19:01:32.343Z","runId":"night-4","pid":32816,"type":"omega_loaded","loadMs":7193}
+{"ts":"2026-12-19T19:01:32.357Z","runId":"night-4","pid":32816,"type":"run_started","mode":"live","adapter":"live","projectKey":"mathuryashash_expressCart","limits":{"maxFindings":40,"maxModelRequests":900,"wallClockMs":10800000,"testTimeoutMs":420000},"note":"live run"}
+{"ts":"2026-12-19T19:01:32.377Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"_run","step":"fetch","attempt":1}
+{"ts":"2026-12-19T19:02:32.370Z","runId":"night-4","pid":32816,"type":"heartbeat","upMs":60013}
+{"ts":"2026-12-19T19:02:38.966Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"_run","step":"fetch","attempt":1,"durationMs":66589,"modelRequests":0,"summary":"22 findings; old suite on base: 86/86 pass"}
+{"ts":"2026-12-19T19:02:38.970Z","runId":"night-4","pid":32816,"type":"finding_started","findingId":"AaKF1jvQtNyoAgHkrvmU","ruleKey":"jssecurity:S6776","file":"app.js","sourceLine":441,"message":"Stacktrace Disclosure via HTTP response"}
+{"ts":"2026-12-19T19:02:38.996Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T19:02:39.002Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"red","attempt":1}
+{"ts":"2026-12-19T19:03:32.376Z","runId":"night-4","pid":32816,"type":"heartbeat","upMs":120019}
+{"ts":"2026-12-19T19:04:32.377Z","runId":"night-4","pid":32816,"type":"heartbeat","upMs":180020}
+{"ts":"2026-12-19T19:04:33.708Z","runId":"night-4","pid":32816,"type":"tirion_run","findingId":"AaKF1jvQtNyoAgHkrvmU","role":"red","exitCode":1,"outcome":"failed","modelSteps":7}
+{"ts":"2026-12-19T19:04:38.582Z","runId":"night-4","pid":32816,"type":"attack_rerun","testPath":"test/specs/redgreen_bedc215b.js","why":"no test results found","firstStatus":"error"}
+{"ts":"2026-12-19T19:04:41.871Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"red","attempt":1,"durationMs":122868,"modelRequests":7,"summary":"could not prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-19T19:04:41.875Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T19:04:41.877Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"fix","attempt":1}
+{"ts":"2026-12-19T19:04:41.881Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"fix","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-19T19:04:41.884Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T19:04:41.886Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T19:04:41.891Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"local_gate","attempt":1,"durationMs":4,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-19T19:04:41.895Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T19:04:41.897Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T19:04:41.901Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"push_pr","attempt":1,"durationMs":4,"modelRequests":0,"summary":"nothing pushed (red)"}
+{"ts":"2026-12-19T19:04:41.906Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T19:04:41.908Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T19:04:41.912Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"poll_sonar","attempt":1,"durationMs":4,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-19T19:04:41.916Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T19:04:41.920Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"decide","attempt":1}
+{"ts":"2026-12-19T19:04:41.927Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"decide","attempt":1,"durationMs":7,"modelRequests":0,"summary":"could_not_prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-19T19:04:41.931Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T19:04:41.933Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"record","attempt":1}
+{"ts":"2026-12-19T19:04:41.937Z","runId":"night-4","pid":32816,"type":"finding_done","findingId":"AaKF1jvQtNyoAgHkrvmU","outcome":"could_not_prove","dryRun":false,"codes":["ATTACK_ERRORED_ON_BASE"],"reasons":["The attack test crashed on the unchanged code instead of failing an assertion, so it proves nothing."]}
+{"ts":"2026-12-19T19:04:41.939Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded could_not_prove"}
+{"ts":"2026-12-19T19:04:41.942Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T19:04:41.947Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T19:04:41.952Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T19:04:41.958Z","runId":"night-4","pid":32816,"type":"finding_started","findingId":"AaKF1jtJtNyoAgHkrvkt","ruleKey":"jssecurity:S5145","file":"lib/payments/payway.js","sourceLine":55,"message":"Log Injection via unsanitized user input"}
+{"ts":"2026-12-19T19:04:41.963Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T19:04:41.965Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"red","attempt":1}
+{"ts":"2026-12-19T19:05:32.378Z","runId":"night-4","pid":32816,"type":"heartbeat","upMs":240021}
+{"ts":"2026-12-19T19:06:14.555Z","runId":"night-4","pid":32816,"type":"tirion_run","findingId":"AaKF1jtJtNyoAgHkrvkt","role":"red","exitCode":1,"outcome":"failed","modelSteps":4}
+{"ts":"2026-12-19T19:06:23.578Z","runId":"night-4","pid":32816,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"red","attempt":1,"durationMs":101613,"modelRequests":4,"summary":"attack test test/specs/redgreen_22a4c3d0.js fails on the unchanged code ([Fail] Payway declined log does not let request input start a new log line)"}
+{"ts":"2026-12-19T19:06:23.582Z","runId":"night-4","pid":32816,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T19:06:23.584Z","runId":"night-4","pid":32816,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"fix","attempt":1}
+{"ts":"2026-12-19T19:06:32.378Z","runId":"night-4","pid":32816,"type":"heartbeat","upMs":300021}
+{"ts":"2026-12-19T19:07:34.615Z","runId":"night-4","pid":21940,"type":"process_started","node":"v22.23.5","platform":"win32"}
+{"ts":"2026-12-19T19:07:43.231Z","runId":"night-4","pid":21940,"type":"omega_loaded","loadMs":8616}
+{"ts":"2026-12-19T19:07:43.253Z","runId":"night-4","pid":21940,"type":"run_resumed","previousPid":32816,"lastEventAt":"2026-12-19T19:06:32.378Z","downtimeMs":70875,"interrupted":[{"findingId":"AaKF1jtJtNyoAgHkrvkt","step":"fix","startedAt":"2026-12-19T19:06:23.584Z","startLine":44,"attempt":1}],"tornLines":0}
+{"ts":"2026-12-19T19:07:43.271Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"_run","step":"fetch","attempt":2}
+{"ts":"2026-12-19T19:07:43.273Z","runId":"night-4","pid":21940,"type":"step_replayed","findingId":"_run","step":"fetch","attempt":2,"note":"finished before the kill; answered from the ledger, not run again"}
+{"ts":"2026-12-19T19:07:43.277Z","runId":"night-4","pid":21940,"type":"finding_resumed","findingId":"AaKF1jtJtNyoAgHkrvkt","ruleKey":"jssecurity:S5145","file":"lib/payments/payway.js","sourceLine":55,"message":"Log Injection via unsanitized user input"}
+{"ts":"2026-12-19T19:07:43.281Z","runId":"night-4","pid":21940,"type":"workflow_resume","findingId":"AaKF1jtJtNyoAgHkrvkt","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-19T19:07:43.309Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"fix","attempt":2}
+{"ts":"2026-12-19T19:07:46.593Z","runId":"night-4","pid":21940,"type":"tirion_run","findingId":"AaKF1jtJtNyoAgHkrvkt","role":"fix","exitCode":2,"outcome":"failed","modelSteps":0}
+{"ts":"2026-12-19T19:07:47.662Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"fix","attempt":2,"durationMs":4352,"modelRequests":0,"summary":"fix commit 50d5173 changes lib/payments/payway.js"}
+{"ts":"2026-12-19T19:07:47.670Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-19T19:07:47.674Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"local_gate","attempt":1}
+{"ts":"2026-12-19T19:08:43.256Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":430899}
+{"ts":"2026-12-19T19:09:29.251Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"local_gate","attempt":1,"durationMs":101577,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-19T19:09:29.253Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-19T19:09:29.255Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"push_pr","attempt":1}
+{"ts":"2026-12-19T19:09:39.977Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"push_pr","attempt":1,"durationMs":10722,"modelRequests":0,"summary":"opened PR 30 for 50d5173"}
+{"ts":"2026-12-19T19:09:39.979Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-19T19:09:39.980Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-19T19:09:40.885Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jtJtNyoAgHkrvkt","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-19T19:09:43.256Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":490899}
+{"ts":"2026-12-19T19:10:01.966Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jtJtNyoAgHkrvkt","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-19T19:10:22.676Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jtJtNyoAgHkrvkt","attempt":3,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-19T19:10:43.262Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":550905}
+{"ts":"2026-12-19T19:10:43.635Z","runId":"night-4","pid":21940,"type":"sonar_poll","findingId":"AaKF1jtJtNyoAgHkrvkt","attempt":4,"state":"ok","detail":"OK for 50d5173"}
+{"ts":"2026-12-19T19:10:43.637Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"poll_sonar","attempt":1,"durationMs":63657,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for 50d5173)"}
+{"ts":"2026-12-19T19:10:43.639Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-19T19:10:43.641Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"decide","attempt":1}
+{"ts":"2026-12-19T19:10:51.544Z","runId":"night-4","pid":21940,"type":"merge_cleanup","findingId":"AaKF1jtJtNyoAgHkrvkt","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-19T19:10:51.546Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"decide","attempt":1,"durationMs":7905,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-19T19:10:51.548Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-19T19:10:51.550Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"record","attempt":1}
+{"ts":"2026-12-19T19:10:51.553Z","runId":"night-4","pid":21940,"type":"finding_done","findingId":"AaKF1jtJtNyoAgHkrvkt","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-19T19:10:51.555Z","runId":"night-4","pid":21940,"type":"step_finished","findingId":"AaKF1jtJtNyoAgHkrvkt","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-19T19:10:51.557Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-19T19:10:51.563Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T19:10:51.565Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jtJtNyoAgHkrvkt","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-19T19:10:51.570Z","runId":"night-4","pid":21940,"type":"finding_started","findingId":"AaKF1jsvtNyoAgHkrvkg","ruleKey":"jssecurity:S5145","file":"lib/payments/blockonomics.js","sourceLine":65,"message":"Log Injection via unsanitized user input"}
+{"ts":"2026-12-19T19:10:51.574Z","runId":"night-4","pid":21940,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-19T19:10:51.575Z","runId":"night-4","pid":21940,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"red","attempt":1}
+{"ts":"2026-12-19T19:11:43.278Z","runId":"night-4","pid":21940,"type":"heartbeat","upMs":610921}
