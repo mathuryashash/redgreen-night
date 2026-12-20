@@ -1,0 +1,822 @@
+{"ts":"2026-12-20T06:18:26.461Z","runId":"night-5","pid":6844,"type":"process_started","node":"v22.23.5","platform":"win32"}
+{"ts":"2026-12-20T06:18:31.728Z","runId":"night-5","pid":6844,"type":"omega_loaded","loadMs":5268}
+{"ts":"2026-12-20T06:18:31.741Z","runId":"night-5","pid":6844,"type":"run_started","mode":"live","adapter":"live","projectKey":"mathuryashash_expressCart","limits":{"maxFindings":40,"maxModelRequests":900,"wallClockMs":9000000,"testTimeoutMs":420000},"note":"live run"}
+{"ts":"2026-12-20T06:18:31.757Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"_run","step":"fetch","attempt":1}
+{"ts":"2026-12-20T06:19:17.365Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"_run","step":"fetch","attempt":1,"durationMs":45608,"modelRequests":0,"summary":"21 findings; old suite on base: 86/86 pass"}
+{"ts":"2026-12-20T06:19:17.367Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1jvQtNyoAgHkrvmU","ruleKey":"jssecurity:S6776","file":"app.js","sourceLine":441,"message":"Stacktrace Disclosure via HTTP response"}
+{"ts":"2026-12-20T06:19:17.379Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:19:17.382Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"red","attempt":1}
+{"ts":"2026-12-20T06:19:31.755Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":60014}
+{"ts":"2026-12-20T06:20:21.060Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jvQtNyoAgHkrvmU","role":"red","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T06:20:23.306Z","runId":"night-5","pid":6844,"type":"attack_rerun","testPath":"test/specs/redgreen_bedc215b.js","why":"no test results found","firstStatus":"error"}
+{"ts":"2026-12-20T06:20:25.011Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"red","attempt":1,"durationMs":67629,"modelRequests":8,"summary":"could not prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-20T06:20:25.014Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:20:25.015Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:20:25.018Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"fix","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-20T06:20:25.020Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:20:25.021Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:20:25.024Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"local_gate","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-20T06:20:25.026Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:20:25.028Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:20:25.031Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"push_pr","attempt":1,"durationMs":3,"modelRequests":0,"summary":"nothing pushed (red)"}
+{"ts":"2026-12-20T06:20:25.033Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:20:25.035Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:20:25.037Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T06:20:25.039Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:20:25.042Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:20:25.047Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"decide","attempt":1,"durationMs":5,"modelRequests":0,"summary":"could_not_prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-20T06:20:25.049Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:20:25.051Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"record","attempt":1}
+{"ts":"2026-12-20T06:20:25.053Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1jvQtNyoAgHkrvmU","outcome":"could_not_prove","dryRun":false,"codes":["ATTACK_ERRORED_ON_BASE"],"reasons":["The attack test crashed on the unchanged code instead of failing an assertion, so it proves nothing."]}
+{"ts":"2026-12-20T06:20:25.054Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jvQtNyoAgHkrvmU","step":"record","attempt":1,"durationMs":3,"modelRequests":0,"summary":"recorded could_not_prove"}
+{"ts":"2026-12-20T06:20:25.056Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:20:25.059Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:20:25.061Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jvQtNyoAgHkrvmU","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:20:25.064Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1jsvtNyoAgHkrvkg","ruleKey":"jssecurity:S5145","file":"lib/payments/blockonomics.js","sourceLine":65,"message":"Log Injection via unsanitized user input"}
+{"ts":"2026-12-20T06:20:25.067Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:20:25.068Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"red","attempt":1}
+{"ts":"2026-12-20T06:20:31.758Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":120017}
+{"ts":"2026-12-20T06:21:31.760Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":180019}
+{"ts":"2026-12-20T06:21:55.330Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkg","role":"red","exitCode":0,"outcome":"completed","modelSteps":9}
+{"ts":"2026-12-20T06:22:02.694Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"red","attempt":1,"durationMs":97626,"modelRequests":9,"summary":"attack test test/specs/redgreen_69492878.js fails on the unchanged code ([Security] Blockonomics order not found log must not allow forged log lines)"}
+{"ts":"2026-12-20T06:22:02.698Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:22:02.700Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:22:31.769Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":240028}
+{"ts":"2026-12-20T06:23:15.944Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkg","role":"fix","exitCode":0,"outcome":"completed","modelSteps":4}
+{"ts":"2026-12-20T06:23:16.403Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"fix","attempt":1,"durationMs":73703,"modelRequests":4,"summary":"fix commit 986a417 changes lib/payments/blockonomics.js"}
+{"ts":"2026-12-20T06:23:16.406Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:23:16.407Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:23:31.769Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":300028}
+{"ts":"2026-12-20T06:24:11.197Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"local_gate","attempt":1,"durationMs":54790,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:24:11.200Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:24:11.201Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:24:20.743Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"push_pr","attempt":1,"durationMs":9542,"modelRequests":0,"summary":"opened PR 31 for 986a417"}
+{"ts":"2026-12-20T06:24:20.745Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:24:20.746Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:24:21.353Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:24:30.264Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":358523}
+{"ts":"2026-12-20T06:24:42.235Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:25:03.401Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":3,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:25:24.283Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkg","attempt":4,"state":"ok","detail":"OK for 986a417"}
+{"ts":"2026-12-20T06:25:24.285Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"poll_sonar","attempt":1,"durationMs":63539,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for 986a417)"}
+{"ts":"2026-12-20T06:25:24.287Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:25:24.288Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:25:31.546Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1jsvtNyoAgHkrvkg","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T06:25:31.548Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"decide","attempt":1,"durationMs":7260,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T06:25:31.550Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:25:31.551Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"record","attempt":1}
+{"ts":"2026-12-20T06:25:31.554Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1jsvtNyoAgHkrvkg","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T06:25:31.555Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkg","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T06:25:31.557Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:25:31.559Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:25:31.561Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkg","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:25:31.563Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1jsvtNyoAgHkrvkh","ruleKey":"jssecurity:S5145","file":"lib/payments/blockonomics.js","sourceLine":69,"message":"Log Injection via unsanitized user input"}
+{"ts":"2026-12-20T06:25:31.565Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:25:31.565Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"red","attempt":1}
+{"ts":"2026-12-20T06:25:33.664Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":421923}
+{"ts":"2026-12-20T06:26:33.681Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":481940}
+{"ts":"2026-12-20T06:26:46.891Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkh","role":"red","exitCode":1,"outcome":"failed","modelSteps":5}
+{"ts":"2026-12-20T06:26:51.421Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"red","attempt":1,"durationMs":79855,"modelRequests":5,"summary":"attack test test/specs/redgreen_639a065c.js fails on the unchanged code ([Security] Blockonomics payment not final log must not carry control characters)"}
+{"ts":"2026-12-20T06:26:51.423Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:26:51.424Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:27:33.681Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":541940}
+{"ts":"2026-12-20T06:28:33.696Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":601954}
+{"ts":"2026-12-20T06:28:48.412Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jsvtNyoAgHkrvkh","role":"fix","exitCode":0,"outcome":"completed","modelSteps":9}
+{"ts":"2026-12-20T06:28:48.802Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"fix","attempt":1,"durationMs":117378,"modelRequests":9,"summary":"fix commit 84e9810 changes lib/payments/blockonomics.js"}
+{"ts":"2026-12-20T06:28:48.803Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:28:48.804Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:29:33.695Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":661954}
+{"ts":"2026-12-20T06:29:39.338Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"local_gate","attempt":1,"durationMs":50534,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:29:39.339Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:29:39.340Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:29:48.851Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"push_pr","attempt":1,"durationMs":9511,"modelRequests":0,"summary":"opened PR 32 for 84e9810"}
+{"ts":"2026-12-20T06:29:48.852Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:29:48.853Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:29:49.723Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:30:10.498Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:30:31.463Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":3,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:30:33.704Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":721963}
+{"ts":"2026-12-20T06:30:52.557Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jsvtNyoAgHkrvkh","attempt":4,"state":"ok","detail":"OK for 84e9810"}
+{"ts":"2026-12-20T06:30:52.558Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"poll_sonar","attempt":1,"durationMs":63705,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for 84e9810)"}
+{"ts":"2026-12-20T06:30:52.559Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:30:52.560Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:31:00.118Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1jsvtNyoAgHkrvkh","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T06:31:00.119Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"decide","attempt":1,"durationMs":7559,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T06:31:00.121Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:31:00.122Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"record","attempt":1}
+{"ts":"2026-12-20T06:31:00.124Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1jsvtNyoAgHkrvkh","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T06:31:00.124Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jsvtNyoAgHkrvkh","step":"record","attempt":1,"durationMs":2,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T06:31:00.126Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:31:00.127Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:31:00.128Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jsvtNyoAgHkrvkh","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:31:00.130Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1jtHtNyoAgHkrvko","ruleKey":"jssecurity:S7044","file":"lib/payments/verifone.js","sourceLine":38,"message":"API Traversal via unsanitized user input"}
+{"ts":"2026-12-20T06:31:00.131Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:31:00.132Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"red","attempt":1}
+{"ts":"2026-12-20T06:31:33.707Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":781966}
+{"ts":"2026-12-20T06:31:57.809Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jtHtNyoAgHkrvko","role":"red","exitCode":1,"outcome":"failed","modelSteps":5}
+{"ts":"2026-12-20T06:32:01.424Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"red","attempt":1,"durationMs":61292,"modelRequests":5,"summary":"attack test test/specs/redgreen_baa8bdb9.js fails on the unchanged code ([Security] Gateway transaction_id must not traverse to another API path)"}
+{"ts":"2026-12-20T06:32:01.426Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:32:01.426Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:32:33.714Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":841973}
+{"ts":"2026-12-20T06:33:16.169Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1jtHtNyoAgHkrvko","role":"fix","exitCode":0,"outcome":"completed","modelSteps":6}
+{"ts":"2026-12-20T06:33:16.724Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"fix","attempt":1,"durationMs":75298,"modelRequests":6,"summary":"fix commit 70dc912 changes lib/payments/verifone.js"}
+{"ts":"2026-12-20T06:33:16.726Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:33:16.727Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:33:33.718Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":901977}
+{"ts":"2026-12-20T06:34:21.757Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"local_gate","attempt":1,"durationMs":65030,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:34:21.760Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:34:21.761Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:34:31.345Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"push_pr","attempt":1,"durationMs":9583,"modelRequests":0,"summary":"opened PR 33 for 70dc912"}
+{"ts":"2026-12-20T06:34:31.347Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:34:31.347Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:34:32.191Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jtHtNyoAgHkrvko","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:34:33.719Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":961978}
+{"ts":"2026-12-20T06:34:53.221Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jtHtNyoAgHkrvko","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:35:14.250Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1jtHtNyoAgHkrvko","attempt":3,"state":"ok","detail":"OK for 70dc912"}
+{"ts":"2026-12-20T06:35:14.253Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"poll_sonar","attempt":1,"durationMs":42905,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for 70dc912)"}
+{"ts":"2026-12-20T06:35:14.255Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:35:14.256Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:35:21.799Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1jtHtNyoAgHkrvko","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T06:35:21.801Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"decide","attempt":1,"durationMs":7545,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T06:35:21.803Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:35:21.804Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1jtHtNyoAgHkrvko","step":"record","attempt":1}
+{"ts":"2026-12-20T06:35:21.807Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1jtHtNyoAgHkrvko","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T06:35:21.808Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1jtHtNyoAgHkrvko","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T06:35:21.810Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:35:21.812Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:35:21.813Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1jtHtNyoAgHkrvko","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:35:21.816Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlm","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":642,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:35:21.818Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:35:21.818Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"red","attempt":1}
+{"ts":"2026-12-20T06:35:33.728Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1021987}
+{"ts":"2026-12-20T06:36:33.745Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1082004}
+{"ts":"2026-12-20T06:36:46.285Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlm","role":"red","exitCode":0,"outcome":"completed","modelSteps":6}
+{"ts":"2026-12-20T06:36:51.342Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"red","attempt":1,"durationMs":89523,"modelRequests":6,"summary":"attack test test/specs/redgreen_21f21234.js fails on the unchanged code ([Security] Adding an image by URL must reject a cross-site request with no CSRF token)"}
+{"ts":"2026-12-20T06:36:51.344Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:36:51.345Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:37:33.762Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1142021}
+{"ts":"2026-12-20T06:38:33.763Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1202022}
+{"ts":"2026-12-20T06:39:07.299Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlm","role":"fix","exitCode":0,"outcome":"completed","modelSteps":11}
+{"ts":"2026-12-20T06:39:07.698Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"fix","attempt":1,"durationMs":136353,"modelRequests":11,"summary":"fix commit 7fd9f87 changes routes/admin.js, routes/product.js"}
+{"ts":"2026-12-20T06:39:07.700Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:39:07.701Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:39:33.777Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1262036}
+{"ts":"2026-12-20T06:40:07.802Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"local_gate","attempt":1,"durationMs":60100,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:40:07.805Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:40:07.806Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:40:16.847Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"push_pr","attempt":1,"durationMs":9039,"modelRequests":0,"summary":"opened PR 34 for 7fd9f87"}
+{"ts":"2026-12-20T06:40:16.850Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:40:16.851Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:40:17.710Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:40:33.778Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1322037}
+{"ts":"2026-12-20T06:40:38.615Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:40:59.647Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlm","attempt":3,"state":"error","detail":"failed conditions: new_security_rating"}
+{"ts":"2026-12-20T06:40:59.650Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"poll_sonar","attempt":1,"durationMs":42799,"modelRequests":0,"summary":"SonarQube PR gate: error (failed conditions: new_security_rating)"}
+{"ts":"2026-12-20T06:40:59.653Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:40:59.654Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:40:59.667Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"decide","attempt":1,"durationMs":12,"modelRequests":0,"summary":"refuse: SONAR_ERROR"}
+{"ts":"2026-12-20T06:40:59.668Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:40:59.671Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlm","step":"record","attempt":1}
+{"ts":"2026-12-20T06:40:59.675Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlm","outcome":"refused","dryRun":false,"codes":["SONAR_ERROR"],"reasons":["SonarQube Cloud quality gate failed for this change."]}
+{"ts":"2026-12-20T06:40:59.678Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlm","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T06:40:59.681Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:40:59.684Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:40:59.686Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlm","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:40:59.691Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlg","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":446,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:40:59.694Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:40:59.695Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"red","attempt":1}
+{"ts":"2026-12-20T06:41:33.789Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1382048}
+{"ts":"2026-12-20T06:42:17.294Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlg","role":"red","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T06:42:21.876Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"red","attempt":1,"durationMs":82181,"modelRequests":8,"summary":"attack test test/specs/redgreen_7b83b714.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot reorder the menu)"}
+{"ts":"2026-12-20T06:42:21.878Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:42:21.879Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:42:33.789Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1442048}
+{"ts":"2026-12-20T06:43:33.803Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1502062}
+{"ts":"2026-12-20T06:44:33.809Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1562068}
+{"ts":"2026-12-20T06:44:42.443Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlg","role":"fix","exitCode":1,"outcome":"failed","modelSteps":9}
+{"ts":"2026-12-20T06:44:42.942Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"fix","attempt":1,"durationMs":141062,"modelRequests":9,"summary":"fix commit b3b1194 changes routes/admin.js"}
+{"ts":"2026-12-20T06:44:42.944Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:44:42.944Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:45:09.369Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"local_gate","attempt":1,"durationMs":26424,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:45:09.371Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:45:09.371Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:45:19.439Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"push_pr","attempt":1,"durationMs":10067,"modelRequests":0,"summary":"opened PR 35 for b3b1194"}
+{"ts":"2026-12-20T06:45:19.442Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:45:19.443Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:45:20.009Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:45:33.814Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1622073}
+{"ts":"2026-12-20T06:45:41.066Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:46:02.203Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlg","attempt":3,"state":"ok","detail":"OK for b3b1194"}
+{"ts":"2026-12-20T06:46:02.205Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"poll_sonar","attempt":1,"durationMs":42762,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for b3b1194)"}
+{"ts":"2026-12-20T06:46:02.209Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:46:02.210Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:46:10.543Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvlg","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T06:46:10.545Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"decide","attempt":1,"durationMs":8334,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T06:46:10.548Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:46:10.549Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlg","step":"record","attempt":1}
+{"ts":"2026-12-20T06:46:10.555Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlg","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T06:46:10.557Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlg","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T06:46:10.561Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:46:10.564Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:46:10.566Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlg","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:46:10.571Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlh","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":456,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:46:10.575Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:46:10.576Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"red","attempt":1}
+{"ts":"2026-12-20T06:46:33.825Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1682084}
+{"ts":"2026-12-20T06:47:11.352Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlh","role":"red","exitCode":0,"outcome":"completed","modelSteps":5}
+{"ts":"2026-12-20T06:47:14.669Z","runId":"night-5","pid":6844,"type":"attack_rerun","testPath":"test/specs/redgreen_cacd87bc.js","why":"no test results found","firstStatus":"error"}
+{"ts":"2026-12-20T06:47:17.233Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"red","attempt":1,"durationMs":66656,"modelRequests":5,"summary":"could not prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-20T06:47:17.236Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:47:17.237Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:47:17.240Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"fix","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-20T06:47:17.242Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:47:17.243Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:47:17.246Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"local_gate","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-20T06:47:17.247Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:47:17.248Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:47:17.250Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"push_pr","attempt":1,"durationMs":2,"modelRequests":0,"summary":"nothing pushed (red)"}
+{"ts":"2026-12-20T06:47:17.251Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:47:17.252Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:47:17.254Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T06:47:17.256Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:47:17.256Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:47:17.259Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"decide","attempt":1,"durationMs":2,"modelRequests":0,"summary":"could_not_prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-20T06:47:17.260Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:47:17.261Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlh","step":"record","attempt":1}
+{"ts":"2026-12-20T06:47:17.264Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlh","outcome":"could_not_prove","dryRun":false,"codes":["ATTACK_ERRORED_ON_BASE"],"reasons":["The attack test crashed on the unchanged code instead of failing an assertion, so it proves nothing."]}
+{"ts":"2026-12-20T06:47:17.265Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlh","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded could_not_prove"}
+{"ts":"2026-12-20T06:47:17.266Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:47:17.267Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:47:17.269Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlh","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:47:17.273Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvli","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":515,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:47:17.275Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:47:17.275Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"red","attempt":1}
+{"ts":"2026-12-20T06:47:33.830Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1742089}
+{"ts":"2026-12-20T06:48:33.833Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1802092}
+{"ts":"2026-12-20T06:48:54.774Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvli","role":"red","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T06:48:59.327Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"red","attempt":1,"durationMs":102051,"modelRequests":8,"summary":"attack test test/specs/redgreen_4e691826.js fails on the unchanged code ([Fail] Cross-site discount update without a CSRF token is rejected)"}
+{"ts":"2026-12-20T06:48:59.330Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:48:59.331Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:49:33.839Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1862098}
+{"ts":"2026-12-20T06:50:04.802Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvli","role":"fix","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T06:50:05.479Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"fix","attempt":1,"durationMs":66148,"modelRequests":8,"summary":"fix commit db6d8ff changes routes/admin.js"}
+{"ts":"2026-12-20T06:50:05.482Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:50:05.483Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:50:33.851Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1922110}
+{"ts":"2026-12-20T06:50:57.830Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"local_gate","attempt":1,"durationMs":52347,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:50:57.832Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:50:57.834Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:51:08.018Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"push_pr","attempt":1,"durationMs":10184,"modelRequests":0,"summary":"opened PR 36 for db6d8ff"}
+{"ts":"2026-12-20T06:51:08.020Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:51:08.022Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:51:08.619Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:51:29.577Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:51:33.853Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":1982112}
+{"ts":"2026-12-20T06:51:50.402Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvli","attempt":3,"state":"error","detail":"failed conditions: new_security_rating"}
+{"ts":"2026-12-20T06:51:50.403Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"poll_sonar","attempt":1,"durationMs":42381,"modelRequests":0,"summary":"SonarQube PR gate: error (failed conditions: new_security_rating)"}
+{"ts":"2026-12-20T06:51:50.405Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:51:50.405Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:51:50.412Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"decide","attempt":1,"durationMs":6,"modelRequests":0,"summary":"refuse: SONAR_ERROR"}
+{"ts":"2026-12-20T06:51:50.414Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:51:50.415Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvli","step":"record","attempt":1}
+{"ts":"2026-12-20T06:51:50.418Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvli","outcome":"refused","dryRun":false,"codes":["SONAR_ERROR"],"reasons":["SonarQube Cloud quality gate failed for this change."]}
+{"ts":"2026-12-20T06:51:50.419Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvli","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T06:51:50.421Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:51:50.424Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:51:50.425Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvli","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:51:50.428Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvll","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":629,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:51:50.430Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:51:50.431Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"red","attempt":1}
+{"ts":"2026-12-20T06:52:33.860Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2042119}
+{"ts":"2026-12-20T06:53:01.808Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvll","role":"red","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-20T06:53:07.237Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"red","attempt":1,"durationMs":76806,"modelRequests":7,"summary":"attack test test/specs/redgreen_490c7d66.js fails on the unchanged code ([Security] A request without a CSRF token cannot delete a discount code)"}
+{"ts":"2026-12-20T06:53:07.239Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:53:07.240Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:53:33.863Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2102122}
+{"ts":"2026-12-20T06:53:55.197Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvll","role":"fix","exitCode":1,"outcome":"failed","modelSteps":5}
+{"ts":"2026-12-20T06:53:55.560Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"fix","attempt":1,"durationMs":48320,"modelRequests":5,"summary":"fix commit a022bf9 changes routes/admin.js"}
+{"ts":"2026-12-20T06:53:55.562Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:53:55.563Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:54:29.836Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"local_gate","attempt":1,"durationMs":34273,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T06:54:29.839Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:54:29.840Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:54:40.233Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"push_pr","attempt":1,"durationMs":10393,"modelRequests":0,"summary":"opened PR 37 for a022bf9"}
+{"ts":"2026-12-20T06:54:40.235Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:54:40.237Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:54:40.242Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2168501}
+{"ts":"2026-12-20T06:54:40.803Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T06:55:01.885Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:55:22.698Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":3,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T06:55:40.252Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2228511}
+{"ts":"2026-12-20T06:55:43.471Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvll","attempt":4,"state":"ok","detail":"OK for a022bf9"}
+{"ts":"2026-12-20T06:55:43.473Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"poll_sonar","attempt":1,"durationMs":63236,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for a022bf9)"}
+{"ts":"2026-12-20T06:55:43.475Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:55:43.476Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:55:51.785Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvll","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T06:55:51.787Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"decide","attempt":1,"durationMs":8311,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T06:55:51.788Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:55:51.788Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvll","step":"record","attempt":1}
+{"ts":"2026-12-20T06:55:51.793Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvll","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T06:55:51.795Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvll","step":"record","attempt":1,"durationMs":6,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T06:55:51.797Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:55:51.799Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:55:51.801Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvll","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:55:51.806Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlq","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":767,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:55:51.808Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:55:51.809Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"red","attempt":1}
+{"ts":"2026-12-20T06:56:40.254Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2288513}
+{"ts":"2026-12-20T06:57:25.691Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlq","role":"red","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-20T06:57:33.692Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"red","attempt":1,"durationMs":101883,"modelRequests":7,"summary":"attack test test/specs/redgreen_2997aa7b.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot run the admin search)"}
+{"ts":"2026-12-20T06:57:33.694Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T06:57:33.695Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"fix","attempt":1}
+{"ts":"2026-12-20T06:57:40.256Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2348515}
+{"ts":"2026-12-20T06:58:15.006Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlq","role":"fix","exitCode":1,"outcome":"failed","modelSteps":4}
+{"ts":"2026-12-20T06:58:15.370Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"fix","attempt":1,"durationMs":41675,"modelRequests":4,"summary":"fix commit f6a5933 changes nothing"}
+{"ts":"2026-12-20T06:58:15.371Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T06:58:15.372Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T06:58:40.260Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2408519}
+{"ts":"2026-12-20T06:59:14.919Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"local_gate","attempt":1,"durationMs":59547,"modelRequests":0,"summary":"refused locally: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T06:59:14.921Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T06:59:14.921Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T06:59:14.924Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"push_pr","attempt":1,"durationMs":3,"modelRequests":0,"summary":"nothing pushed (local_gate)"}
+{"ts":"2026-12-20T06:59:14.926Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T06:59:14.927Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T06:59:14.929Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T06:59:14.930Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T06:59:14.931Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"decide","attempt":1}
+{"ts":"2026-12-20T06:59:14.935Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"decide","attempt":1,"durationMs":4,"modelRequests":0,"summary":"refuse: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T06:59:14.936Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T06:59:14.937Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlq","step":"record","attempt":1}
+{"ts":"2026-12-20T06:59:14.940Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlq","outcome":"refused","dryRun":false,"codes":["ATTACK_STILL_FAILS","NO_CHANGES"],"reasons":["The attack test still fails after the fix.","The fix changed no files."]}
+{"ts":"2026-12-20T06:59:14.940Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlq","step":"record","attempt":1,"durationMs":3,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T06:59:14.942Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T06:59:14.943Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:59:14.944Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlq","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T06:59:14.948Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlb","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":360,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T06:59:14.949Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T06:59:14.949Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"red","attempt":1}
+{"ts":"2026-12-20T06:59:40.265Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2468524}
+{"ts":"2026-12-20T07:00:31.302Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlb","role":"red","exitCode":0,"outcome":"completed","modelSteps":9}
+{"ts":"2026-12-20T07:00:35.985Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"red","attempt":1,"durationMs":81035,"modelRequests":9,"summary":"attack test test/specs/redgreen_e9f0b431.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token must not create a page)"}
+{"ts":"2026-12-20T07:00:35.987Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:00:35.988Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:00:40.266Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2528525}
+{"ts":"2026-12-20T07:01:40.273Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2588532}
+{"ts":"2026-12-20T07:02:14.713Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlb","role":"fix","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T07:02:15.179Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"fix","attempt":1,"durationMs":99191,"modelRequests":8,"summary":"fix commit 497145b changes routes/admin.js"}
+{"ts":"2026-12-20T07:02:15.182Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:02:15.182Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:02:40.275Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2648534}
+{"ts":"2026-12-20T07:02:43.218Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"local_gate","attempt":1,"durationMs":28035,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:02:43.220Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:02:43.221Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:02:52.847Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"push_pr","attempt":1,"durationMs":9626,"modelRequests":0,"summary":"opened PR 38 for 497145b"}
+{"ts":"2026-12-20T07:02:52.849Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:02:52.850Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:02:53.404Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlb","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:03:14.232Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlb","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:03:35.118Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlb","attempt":3,"state":"error","detail":"failed conditions: new_security_rating"}
+{"ts":"2026-12-20T07:03:35.119Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"poll_sonar","attempt":1,"durationMs":42269,"modelRequests":0,"summary":"SonarQube PR gate: error (failed conditions: new_security_rating)"}
+{"ts":"2026-12-20T07:03:35.126Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:03:35.127Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:03:35.135Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"decide","attempt":1,"durationMs":7,"modelRequests":0,"summary":"refuse: SONAR_ERROR"}
+{"ts":"2026-12-20T07:03:35.137Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:03:35.137Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlb","step":"record","attempt":1}
+{"ts":"2026-12-20T07:03:35.141Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlb","outcome":"refused","dryRun":false,"codes":["SONAR_ERROR"],"reasons":["SonarQube Cloud quality gate failed for this change."]}
+{"ts":"2026-12-20T07:03:35.142Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlb","step":"record","attempt":1,"durationMs":4,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T07:03:35.144Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:03:35.157Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:03:35.158Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlb","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:03:35.162Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlc","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":397,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:03:35.164Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:03:35.164Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"red","attempt":1}
+{"ts":"2026-12-20T07:03:40.287Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2708546}
+{"ts":"2026-12-20T07:04:40.292Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2768551}
+{"ts":"2026-12-20T07:05:40.305Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2828564}
+{"ts":"2026-12-20T07:06:40.317Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2888576}
+{"ts":"2026-12-20T07:06:42.898Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlc","role":"red","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T07:06:48.838Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"red","attempt":1,"durationMs":193673,"modelRequests":8,"summary":"attack test test/specs/redgreen_15c02b8f.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot delete a page)"}
+{"ts":"2026-12-20T07:06:48.840Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:06:48.841Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:07:40.321Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":2948580}
+{"ts":"2026-12-20T07:07:45.811Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlc","role":"fix","exitCode":1,"outcome":"failed","modelSteps":4}
+{"ts":"2026-12-20T07:07:46.271Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"fix","attempt":1,"durationMs":57430,"modelRequests":4,"summary":"fix commit e53ce70 changes nothing"}
+{"ts":"2026-12-20T07:07:46.273Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:07:46.274Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:08:10.988Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"local_gate","attempt":1,"durationMs":24714,"modelRequests":0,"summary":"refused locally: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T07:08:10.990Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:08:10.991Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:08:10.994Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"push_pr","attempt":1,"durationMs":3,"modelRequests":0,"summary":"nothing pushed (local_gate)"}
+{"ts":"2026-12-20T07:08:10.996Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:08:10.997Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:08:10.999Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T07:08:11.001Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:08:11.002Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:08:11.009Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"decide","attempt":1,"durationMs":7,"modelRequests":0,"summary":"refuse: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T07:08:11.010Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:08:11.011Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlc","step":"record","attempt":1}
+{"ts":"2026-12-20T07:08:11.015Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlc","outcome":"refused","dryRun":false,"codes":["ATTACK_STILL_FAILS","NO_CHANGES"],"reasons":["The attack test still fails after the fix.","The fix changed no files."]}
+{"ts":"2026-12-20T07:08:11.016Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlc","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T07:08:11.019Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:08:11.022Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:08:11.023Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlc","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:08:11.027Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlf","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":436,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:08:11.029Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:08:11.030Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"red","attempt":1}
+{"ts":"2026-12-20T07:08:40.322Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3008581}
+{"ts":"2026-12-20T07:09:37.850Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlf","role":"red","exitCode":0,"outcome":"completed","modelSteps":8}
+{"ts":"2026-12-20T07:09:40.324Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3068583}
+{"ts":"2026-12-20T07:09:43.419Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"red","attempt":1,"durationMs":92389,"modelRequests":8,"summary":"attack test test/specs/redgreen_c6ef98a8.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot delete a menu item)"}
+{"ts":"2026-12-20T07:09:43.421Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:09:43.422Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:10:40.336Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3128595}
+{"ts":"2026-12-20T07:11:07.933Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlf","role":"fix","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-20T07:11:08.302Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"fix","attempt":1,"durationMs":84880,"modelRequests":7,"summary":"fix commit 3366c80 changes routes/admin.js"}
+{"ts":"2026-12-20T07:11:08.304Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:11:08.304Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:11:36.246Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"local_gate","attempt":1,"durationMs":27941,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:11:36.247Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:11:36.248Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:11:46.599Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"push_pr","attempt":1,"durationMs":10350,"modelRequests":0,"summary":"opened PR 39 for 3366c80"}
+{"ts":"2026-12-20T07:11:46.601Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:11:46.602Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:11:46.607Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3194866}
+{"ts":"2026-12-20T07:11:47.488Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlf","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:12:08.286Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlf","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:12:29.288Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlf","attempt":3,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:12:46.623Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3254882}
+{"ts":"2026-12-20T07:12:50.099Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlf","attempt":4,"state":"ok","detail":"OK for 3366c80"}
+{"ts":"2026-12-20T07:12:50.100Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"poll_sonar","attempt":1,"durationMs":63498,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for 3366c80)"}
+{"ts":"2026-12-20T07:12:50.102Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:12:50.102Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:12:56.697Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvlf","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T07:12:56.699Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"decide","attempt":1,"durationMs":6596,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T07:12:56.701Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:12:56.701Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlf","step":"record","attempt":1}
+{"ts":"2026-12-20T07:12:56.706Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlf","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T07:12:56.707Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlf","step":"record","attempt":1,"durationMs":6,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T07:12:56.708Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:12:56.710Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:12:56.711Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlf","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:12:56.716Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlo","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":691,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:12:56.718Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:12:56.718Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"red","attempt":1}
+{"ts":"2026-12-20T07:13:46.629Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3314888}
+{"ts":"2026-12-20T07:14:18.741Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlo","role":"red","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-20T07:14:23.734Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"red","attempt":1,"durationMs":87015,"modelRequests":7,"summary":"attack test test/specs/redgreen_7c5fb2ca.js fails on the unchanged code ([Security] File upload without a CSRF token is rejected)"}
+{"ts":"2026-12-20T07:14:23.736Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:14:23.737Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:14:46.635Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3374894}
+{"ts":"2026-12-20T07:15:46.637Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3434896}
+{"ts":"2026-12-20T07:16:46.644Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3494903}
+{"ts":"2026-12-20T07:17:46.659Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3554918}
+{"ts":"2026-12-20T07:18:46.660Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3614919}
+{"ts":"2026-12-20T07:19:46.671Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3674930}
+{"ts":"2026-12-20T07:20:46.672Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3734931}
+{"ts":"2026-12-20T07:20:52.247Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlo","role":"fix","exitCode":1,"outcome":"incomplete/recovery_exhausted","modelSteps":15}
+{"ts":"2026-12-20T07:20:52.829Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"fix","attempt":1,"durationMs":389092,"modelRequests":15,"summary":"fix commit 16c697b changes routes/admin.js, routes/product.js"}
+{"ts":"2026-12-20T07:20:52.833Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:20:52.835Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:21:46.681Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3794940}
+{"ts":"2026-12-20T07:22:04.023Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"local_gate","attempt":1,"durationMs":71187,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:22:04.025Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:22:04.026Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:22:15.259Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"push_pr","attempt":1,"durationMs":11233,"modelRequests":0,"summary":"opened PR 40 for 16c697b"}
+{"ts":"2026-12-20T07:22:15.262Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:22:15.263Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:22:16.216Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlo","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:22:37.275Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlo","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:22:46.681Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3854940}
+{"ts":"2026-12-20T07:22:58.324Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlo","attempt":3,"state":"error","detail":"failed conditions: new_security_rating"}
+{"ts":"2026-12-20T07:22:58.325Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"poll_sonar","attempt":1,"durationMs":43062,"modelRequests":0,"summary":"SonarQube PR gate: error (failed conditions: new_security_rating)"}
+{"ts":"2026-12-20T07:22:58.328Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:22:58.329Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:22:58.337Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"decide","attempt":1,"durationMs":8,"modelRequests":0,"summary":"refuse: SONAR_ERROR"}
+{"ts":"2026-12-20T07:22:58.339Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:22:58.340Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlo","step":"record","attempt":1}
+{"ts":"2026-12-20T07:22:58.344Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlo","outcome":"refused","dryRun":false,"codes":["SONAR_ERROR"],"reasons":["SonarQube Cloud quality gate failed for this change."]}
+{"ts":"2026-12-20T07:22:58.345Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlo","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T07:22:58.347Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:22:58.349Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:22:58.351Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlo","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:22:58.355Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlX","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":94,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:22:58.358Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:22:58.358Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"red","attempt":1}
+{"ts":"2026-12-20T07:23:46.695Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3914954}
+{"ts":"2026-12-20T07:24:46.697Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":3974956}
+{"ts":"2026-12-20T07:25:44.971Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlX","role":"red","exitCode":0,"outcome":"completed","modelSteps":9}
+{"ts":"2026-12-20T07:25:46.699Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4034958}
+{"ts":"2026-12-20T07:26:46.707Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4094966}
+{"ts":"2026-12-20T07:26:52.208Z","runId":"night-5","pid":6844,"type":"attack_rerun","testPath":"test/specs/redgreen_330798b4.js","why":"the test harness gave up: Exited because no new tests completed within the last 60000ms of inactivity","firstStatus":"error"}
+{"ts":"2026-12-20T07:27:46.730Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4154989}
+{"ts":"2026-12-20T07:27:58.694Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"red","attempt":1,"durationMs":300335,"modelRequests":9,"summary":"could not prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-20T07:27:58.698Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:27:58.699Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:27:58.702Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"fix","attempt":1,"durationMs":2,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-20T07:27:58.705Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:27:58.706Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:27:58.709Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"local_gate","attempt":1,"durationMs":3,"modelRequests":0,"summary":"skipped, no proof"}
+{"ts":"2026-12-20T07:27:58.711Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:27:58.712Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:27:58.715Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"push_pr","attempt":1,"durationMs":2,"modelRequests":0,"summary":"nothing pushed (red)"}
+{"ts":"2026-12-20T07:27:58.717Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:27:58.718Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:27:58.720Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"poll_sonar","attempt":1,"durationMs":2,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T07:27:58.722Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:27:58.723Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:27:58.728Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"decide","attempt":1,"durationMs":5,"modelRequests":0,"summary":"could_not_prove: ATTACK_ERRORED_ON_BASE"}
+{"ts":"2026-12-20T07:27:58.730Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:27:58.731Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlX","step":"record","attempt":1}
+{"ts":"2026-12-20T07:27:58.737Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlX","outcome":"could_not_prove","dryRun":false,"codes":["ATTACK_ERRORED_ON_BASE"],"reasons":["The attack test crashed on the unchanged code instead of failing an assertion, so it proves nothing."]}
+{"ts":"2026-12-20T07:27:58.739Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlX","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded could_not_prove"}
+{"ts":"2026-12-20T07:27:58.742Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:27:58.745Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:27:58.748Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlX","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:27:58.754Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlY","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":143,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:27:58.758Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:27:58.758Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"red","attempt":1}
+{"ts":"2026-12-20T07:28:46.731Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4214990}
+{"ts":"2026-12-20T07:29:43.318Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlY","role":"red","exitCode":0,"outcome":"completed","modelSteps":11}
+{"ts":"2026-12-20T07:29:46.745Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4275004}
+{"ts":"2026-12-20T07:29:48.576Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"red","attempt":1,"durationMs":109817,"modelRequests":11,"summary":"attack test test/specs/redgreen_32338c13.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot create the owner account)"}
+{"ts":"2026-12-20T07:29:48.579Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:29:48.580Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:30:40.065Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlY","role":"fix","exitCode":1,"outcome":"failed","modelSteps":4}
+{"ts":"2026-12-20T07:30:40.621Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"fix","attempt":1,"durationMs":52041,"modelRequests":4,"summary":"fix commit 39efc4e changes nothing"}
+{"ts":"2026-12-20T07:30:40.624Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:30:40.626Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:30:46.748Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4335007}
+{"ts":"2026-12-20T07:31:20.294Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"local_gate","attempt":1,"durationMs":39668,"modelRequests":0,"summary":"refused locally: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T07:31:20.297Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:31:20.299Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:31:20.303Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"push_pr","attempt":1,"durationMs":4,"modelRequests":0,"summary":"nothing pushed (local_gate)"}
+{"ts":"2026-12-20T07:31:20.306Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:31:20.307Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:31:20.311Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"poll_sonar","attempt":1,"durationMs":4,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T07:31:20.313Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:31:20.314Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:31:20.322Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"decide","attempt":1,"durationMs":8,"modelRequests":0,"summary":"refuse: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T07:31:20.324Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:31:20.326Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlY","step":"record","attempt":1}
+{"ts":"2026-12-20T07:31:20.330Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlY","outcome":"refused","dryRun":false,"codes":["ATTACK_STILL_FAILS","NO_CHANGES"],"reasons":["The attack test still fails after the fix.","The fix changed no files."]}
+{"ts":"2026-12-20T07:31:20.332Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlY","step":"record","attempt":1,"durationMs":6,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T07:31:20.335Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:31:20.337Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:31:20.340Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlY","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:31:20.347Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlZ","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":243,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:31:20.349Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:31:20.351Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"red","attempt":1}
+{"ts":"2026-12-20T07:31:46.755Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4395014}
+{"ts":"2026-12-20T07:32:46.761Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4455020}
+{"ts":"2026-12-20T07:33:46.769Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4515028}
+{"ts":"2026-12-20T07:34:10.113Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlZ","role":"red","exitCode":0,"outcome":"completed","modelSteps":10}
+{"ts":"2026-12-20T07:34:18.058Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"red","attempt":1,"durationMs":177707,"modelRequests":10,"summary":"attack test test/specs/redgreen_3c57bf2e.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot replace the admin API key)"}
+{"ts":"2026-12-20T07:34:18.061Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:34:18.062Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:34:46.773Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4575032}
+{"ts":"2026-12-20T07:35:46.083Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlZ","role":"fix","exitCode":1,"outcome":"failed","modelSteps":5}
+{"ts":"2026-12-20T07:35:46.896Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"fix","attempt":1,"durationMs":88833,"modelRequests":5,"summary":"fix commit d8d9220 changes nothing"}
+{"ts":"2026-12-20T07:35:46.897Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:35:46.898Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:35:46.917Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4635176}
+{"ts":"2026-12-20T07:36:24.823Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"local_gate","attempt":1,"durationMs":37924,"modelRequests":0,"summary":"refused locally: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T07:36:24.826Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:36:24.827Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:36:24.831Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"push_pr","attempt":1,"durationMs":4,"modelRequests":0,"summary":"nothing pushed (local_gate)"}
+{"ts":"2026-12-20T07:36:24.833Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:36:24.834Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:36:24.838Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"poll_sonar","attempt":1,"durationMs":4,"modelRequests":0,"summary":"not asked, refused earlier"}
+{"ts":"2026-12-20T07:36:24.841Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:36:24.842Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:36:24.848Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"decide","attempt":1,"durationMs":6,"modelRequests":0,"summary":"refuse: ATTACK_STILL_FAILS, NO_CHANGES"}
+{"ts":"2026-12-20T07:36:24.850Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:36:24.851Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlZ","step":"record","attempt":1}
+{"ts":"2026-12-20T07:36:24.858Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlZ","outcome":"refused","dryRun":false,"codes":["ATTACK_STILL_FAILS","NO_CHANGES"],"reasons":["The attack test still fails after the fix.","The fix changed no files."]}
+{"ts":"2026-12-20T07:36:24.859Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlZ","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded refused"}
+{"ts":"2026-12-20T07:36:24.862Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:36:24.865Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:36:24.867Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlZ","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:36:24.874Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvla","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":264,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:36:24.878Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:36:24.879Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"red","attempt":1}
+{"ts":"2026-12-20T07:36:46.925Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4695184}
+{"ts":"2026-12-20T07:37:35.988Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvla","role":"red","exitCode":0,"outcome":"completed","modelSteps":5}
+{"ts":"2026-12-20T07:37:42.701Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"red","attempt":1,"durationMs":77822,"modelRequests":5,"summary":"attack test test/specs/redgreen_d0266549.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot change the settings)"}
+{"ts":"2026-12-20T07:37:42.704Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:37:42.705Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:37:46.927Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4755186}
+{"ts":"2026-12-20T07:38:46.936Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4815195}
+{"ts":"2026-12-20T07:39:27.161Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvla","role":"fix","exitCode":1,"outcome":"incomplete/recovery_exhausted","modelSteps":9}
+{"ts":"2026-12-20T07:39:27.992Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"fix","attempt":1,"durationMs":105287,"modelRequests":9,"summary":"fix commit d6e1efb changes routes/admin.js"}
+{"ts":"2026-12-20T07:39:27.993Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:39:27.993Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:39:46.946Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4875205}
+{"ts":"2026-12-20T07:40:05.333Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"local_gate","attempt":1,"durationMs":37339,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:40:05.335Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:40:05.337Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:40:16.439Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"push_pr","attempt":1,"durationMs":11102,"modelRequests":0,"summary":"opened PR 41 for d6e1efb"}
+{"ts":"2026-12-20T07:40:16.442Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:40:16.443Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:40:17.088Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvla","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:40:37.916Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvla","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:40:46.951Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4935210}
+{"ts":"2026-12-20T07:40:58.786Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvla","attempt":3,"state":"ok","detail":"OK for d6e1efb"}
+{"ts":"2026-12-20T07:40:58.787Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"poll_sonar","attempt":1,"durationMs":42344,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for d6e1efb)"}
+{"ts":"2026-12-20T07:40:58.789Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:40:58.789Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:41:05.611Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvla","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T07:41:05.613Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"decide","attempt":1,"durationMs":6823,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T07:41:05.615Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:41:05.616Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvla","step":"record","attempt":1}
+{"ts":"2026-12-20T07:41:05.619Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvla","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T07:41:05.621Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvla","step":"record","attempt":1,"durationMs":5,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T07:41:05.622Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:41:05.624Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:41:05.627Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvla","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:41:05.632Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvld","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":416,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:41:05.634Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:41:05.635Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"red","attempt":1}
+{"ts":"2026-12-20T07:41:46.961Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":4995220}
+{"ts":"2026-12-20T07:41:53.857Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvld","role":"red","exitCode":1,"outcome":"failed","modelSteps":5}
+{"ts":"2026-12-20T07:41:58.791Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"red","attempt":1,"durationMs":53156,"modelRequests":5,"summary":"attack test test/specs/redgreen_2b260055.js fails on the unchanged code ([Security] A forged cross-site request without a CSRF token cannot create a menu item)"}
+{"ts":"2026-12-20T07:41:58.793Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:41:58.794Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:42:36.991Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvld","role":"fix","exitCode":1,"outcome":"failed","modelSteps":3}
+{"ts":"2026-12-20T07:42:37.668Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"fix","attempt":1,"durationMs":38874,"modelRequests":3,"summary":"fix commit c608843 changes routes/admin.js"}
+{"ts":"2026-12-20T07:42:37.670Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:42:37.671Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:42:46.970Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5055229}
+{"ts":"2026-12-20T07:43:46.901Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"local_gate","attempt":1,"durationMs":69230,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:43:46.903Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:43:46.904Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:43:56.369Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"push_pr","attempt":1,"durationMs":9464,"modelRequests":0,"summary":"opened PR 42 for c608843"}
+{"ts":"2026-12-20T07:43:56.371Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:43:56.372Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:43:56.379Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5124638}
+{"ts":"2026-12-20T07:43:57.174Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvld","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:44:18.200Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvld","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:44:39.324Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvld","attempt":3,"state":"ok","detail":"OK for c608843"}
+{"ts":"2026-12-20T07:44:39.326Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"poll_sonar","attempt":1,"durationMs":42954,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for c608843)"}
+{"ts":"2026-12-20T07:44:39.327Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:44:39.328Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:44:47.264Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvld","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T07:44:47.266Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"decide","attempt":1,"durationMs":7938,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T07:44:47.268Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:44:47.269Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvld","step":"record","attempt":1}
+{"ts":"2026-12-20T07:44:47.275Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvld","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T07:44:47.276Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvld","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T07:44:47.278Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:44:47.279Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:44:47.280Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvld","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:44:47.288Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvle","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":426,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:44:47.291Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:44:47.292Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"red","attempt":1}
+{"ts":"2026-12-20T07:44:56.386Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5184645}
+{"ts":"2026-12-20T07:45:56.389Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5244648}
+{"ts":"2026-12-20T07:46:14.004Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvle","role":"red","exitCode":0,"outcome":"completed","modelSteps":7}
+{"ts":"2026-12-20T07:46:22.592Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"red","attempt":1,"durationMs":95300,"modelRequests":7,"summary":"attack test test/specs/redgreen_730d1b10.js fails on the unchanged code ([Fail] Update a menu item with a forged request lacking a CSRF token)"}
+{"ts":"2026-12-20T07:46:22.595Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:46:22.596Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:46:56.391Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5304650}
+{"ts":"2026-12-20T07:47:56.399Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5364658}
+{"ts":"2026-12-20T07:48:48.317Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvle","role":"fix","exitCode":0,"outcome":"completed","modelSteps":10}
+{"ts":"2026-12-20T07:48:50.456Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"fix","attempt":1,"durationMs":147860,"modelRequests":10,"summary":"fix commit cd245ae changes routes/admin.js"}
+{"ts":"2026-12-20T07:48:50.459Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:48:50.460Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:48:56.403Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5424662}
+{"ts":"2026-12-20T07:49:56.406Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5484665}
+{"ts":"2026-12-20T07:50:41.620Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"local_gate","attempt":1,"durationMs":111160,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:50:41.622Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:50:41.623Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:50:51.659Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"push_pr","attempt":1,"durationMs":10036,"modelRequests":0,"summary":"opened PR 43 for cd245ae"}
+{"ts":"2026-12-20T07:50:51.662Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:50:51.664Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:50:52.242Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvle","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:50:56.421Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5544680}
+{"ts":"2026-12-20T07:51:13.053Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvle","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:51:33.820Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvle","attempt":3,"state":"ok","detail":"OK for cd245ae"}
+{"ts":"2026-12-20T07:51:33.822Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"poll_sonar","attempt":1,"durationMs":42157,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for cd245ae)"}
+{"ts":"2026-12-20T07:51:33.823Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:51:33.824Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:51:41.532Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvle","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T07:51:41.534Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"decide","attempt":1,"durationMs":7710,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T07:51:41.537Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:51:41.538Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvle","step":"record","attempt":1}
+{"ts":"2026-12-20T07:51:41.545Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvle","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T07:51:41.546Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvle","step":"record","attempt":1,"durationMs":7,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T07:51:41.549Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:51:41.551Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:51:41.553Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvle","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:51:41.562Z","runId":"night-5","pid":6844,"type":"finding_started","findingId":"AaKF1juktNyoAgHkrvlp","ruleKey":"javascript:S4502","file":"routes/admin.js","sourceLine":760,"message":"Make sure not using CSRF protection is safe here."}
+{"ts":"2026-12-20T07:51:41.565Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input"],"next":["red"]}
+{"ts":"2026-12-20T07:51:41.565Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"red","attempt":1}
+{"ts":"2026-12-20T07:51:56.424Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5604683}
+{"ts":"2026-12-20T07:52:36.428Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlp","role":"red","exitCode":1,"outcome":"failed","modelSteps":5}
+{"ts":"2026-12-20T07:52:41.984Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"red","attempt":1,"durationMs":60418,"modelRequests":5,"summary":"attack test test/specs/redgreen_3dafd6be.js fails on the unchanged code ([Security] A request without a CSRF token cannot send the test email)"}
+{"ts":"2026-12-20T07:52:41.985Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red"],"next":["fix"]}
+{"ts":"2026-12-20T07:52:41.986Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"fix","attempt":1}
+{"ts":"2026-12-20T07:52:56.436Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5664695}
+{"ts":"2026-12-20T07:53:56.441Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5724700}
+{"ts":"2026-12-20T07:54:56.455Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5784714}
+{"ts":"2026-12-20T07:55:56.464Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5844723}
+{"ts":"2026-12-20T07:56:32.976Z","runId":"night-5","pid":6844,"type":"tirion_run","findingId":"AaKF1juktNyoAgHkrvlp","role":"fix","exitCode":1,"outcome":"incomplete/recovery_exhausted","modelSteps":12}
+{"ts":"2026-12-20T07:56:33.500Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"fix","attempt":1,"durationMs":231514,"modelRequests":12,"summary":"fix commit 41d0aa5 changes routes/admin.js"}
+{"ts":"2026-12-20T07:56:33.502Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix"],"next":["local_gate"]}
+{"ts":"2026-12-20T07:56:33.503Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"local_gate","attempt":1}
+{"ts":"2026-12-20T07:56:56.474Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5904733}
+{"ts":"2026-12-20T07:57:27.992Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"local_gate","attempt":1,"durationMs":54489,"modelRequests":0,"summary":"attack test passes, old suite 86/86 pass, files allowed"}
+{"ts":"2026-12-20T07:57:27.994Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix","local_gate"],"next":["push_pr"]}
+{"ts":"2026-12-20T07:57:27.995Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"push_pr","attempt":1}
+{"ts":"2026-12-20T07:57:37.715Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"push_pr","attempt":1,"durationMs":9719,"modelRequests":0,"summary":"opened PR 44 for 41d0aa5"}
+{"ts":"2026-12-20T07:57:37.717Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr"],"next":["poll_sonar"]}
+{"ts":"2026-12-20T07:57:37.719Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"poll_sonar","attempt":1}
+{"ts":"2026-12-20T07:57:38.340Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlp","attempt":1,"state":"pending","detail":"no pull request entry yet"}
+{"ts":"2026-12-20T07:57:56.478Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":5964737}
+{"ts":"2026-12-20T07:57:59.344Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlp","attempt":2,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:58:20.808Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlp","attempt":3,"state":"pending","detail":"pull request entry has no commit SHA"}
+{"ts":"2026-12-20T07:58:41.824Z","runId":"night-5","pid":6844,"type":"sonar_poll","findingId":"AaKF1juktNyoAgHkrvlp","attempt":4,"state":"ok","detail":"OK for 41d0aa5"}
+{"ts":"2026-12-20T07:58:41.826Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"poll_sonar","attempt":1,"durationMs":64107,"modelRequests":0,"summary":"SonarQube PR gate: ok (OK for 41d0aa5)"}
+{"ts":"2026-12-20T07:58:41.827Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar"],"next":["decide"]}
+{"ts":"2026-12-20T07:58:41.828Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"decide","attempt":1}
+{"ts":"2026-12-20T07:58:48.555Z","runId":"night-5","pid":6844,"type":"merge_cleanup","findingId":"AaKF1juktNyoAgHkrvlp","order":["remove_worktree","worktree_prune","pr_merge","delete_remote_branch","delete_local_branch","worktree_prune"]}
+{"ts":"2026-12-20T07:58:48.557Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"decide","attempt":1,"durationMs":6729,"modelRequests":0,"summary":"gate says merge, merged"}
+{"ts":"2026-12-20T07:58:48.559Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide"],"next":["record"]}
+{"ts":"2026-12-20T07:58:48.560Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"AaKF1juktNyoAgHkrvlp","step":"record","attempt":1}
+{"ts":"2026-12-20T07:58:48.565Z","runId":"night-5","pid":6844,"type":"finding_done","findingId":"AaKF1juktNyoAgHkrvlp","outcome":"merged","dryRun":false,"codes":[],"reasons":[]}
+{"ts":"2026-12-20T07:58:48.568Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"AaKF1juktNyoAgHkrvlp","step":"record","attempt":1,"durationMs":8,"modelRequests":0,"summary":"recorded merged"}
+{"ts":"2026-12-20T07:58:48.570Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record"],"next":["final"]}
+{"ts":"2026-12-20T07:58:48.572Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"after_superstep","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:58:48.574Z","runId":"night-5","pid":6844,"type":"checkpoint","findingId":"AaKF1juktNyoAgHkrvlp","phase":"finished","completed":["input","red","fix","local_gate","push_pr","poll_sonar","decide","record","final"],"next":[]}
+{"ts":"2026-12-20T07:58:48.585Z","runId":"night-5","pid":6844,"type":"patrol_idle","cycle":1,"intervalMs":600000,"sleepUntil":"2026-12-20T08:08:48.585Z","processed":21}
+{"ts":"2026-12-20T07:58:56.478Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6024737}
+{"ts":"2026-12-20T07:59:56.491Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6084750}
+{"ts":"2026-12-20T08:00:56.498Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6144757}
+{"ts":"2026-12-20T08:01:56.499Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6204758}
+{"ts":"2026-12-20T08:02:56.506Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6264765}
+{"ts":"2026-12-20T08:03:56.506Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6324765}
+{"ts":"2026-12-20T08:04:56.518Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6384777}
+{"ts":"2026-12-20T08:05:56.530Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6444789}
+{"ts":"2026-12-20T08:06:56.540Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6504799}
+{"ts":"2026-12-20T08:07:56.551Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6564810}
+{"ts":"2026-12-20T08:08:48.592Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"_patrol","step":"fetch_1","attempt":1}
+{"ts":"2026-12-20T08:08:51.178Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"_patrol","step":"fetch_1","attempt":1,"durationMs":2585,"modelRequests":0,"summary":"patrol 1: 12 findings fetched, 0 new"}
+{"ts":"2026-12-20T08:08:51.181Z","runId":"night-5","pid":6844,"type":"patrol_cycle","cycle":1,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:08:51.181Z","runId":"night-5","pid":6844,"type":"patrol_cycle_done","cycle":1,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:08:51.185Z","runId":"night-5","pid":6844,"type":"patrol_idle","cycle":2,"intervalMs":600000,"sleepUntil":"2026-12-20T08:18:51.185Z","processed":21}
+{"ts":"2026-12-20T08:08:56.555Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6624814}
+{"ts":"2026-12-20T08:09:56.561Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6684820}
+{"ts":"2026-12-20T08:10:56.567Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6744826}
+{"ts":"2026-12-20T08:11:56.575Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6804834}
+{"ts":"2026-12-20T08:12:56.578Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6864837}
+{"ts":"2026-12-20T08:13:56.592Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6924851}
+{"ts":"2026-12-20T08:14:56.596Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":6984855}
+{"ts":"2026-12-20T08:15:56.611Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7044870}
+{"ts":"2026-12-20T08:16:56.619Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7104878}
+{"ts":"2026-12-20T08:17:56.623Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7164882}
+{"ts":"2026-12-20T08:18:51.195Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"_patrol","step":"fetch_2","attempt":1}
+{"ts":"2026-12-20T08:18:53.250Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"_patrol","step":"fetch_2","attempt":1,"durationMs":2054,"modelRequests":0,"summary":"patrol 2: 12 findings fetched, 0 new"}
+{"ts":"2026-12-20T08:18:53.254Z","runId":"night-5","pid":6844,"type":"patrol_cycle","cycle":2,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:18:53.255Z","runId":"night-5","pid":6844,"type":"patrol_cycle_done","cycle":2,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:18:53.258Z","runId":"night-5","pid":6844,"type":"patrol_idle","cycle":3,"intervalMs":600000,"sleepUntil":"2026-12-20T08:28:53.258Z","processed":21}
+{"ts":"2026-12-20T08:18:56.625Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7224884}
+{"ts":"2026-12-20T08:19:56.637Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7284896}
+{"ts":"2026-12-20T08:20:56.640Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7344899}
+{"ts":"2026-12-20T08:21:56.655Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7404914}
+{"ts":"2026-12-20T08:22:56.656Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7464915}
+{"ts":"2026-12-20T08:23:56.665Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7524924}
+{"ts":"2026-12-20T08:24:56.669Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7584928}
+{"ts":"2026-12-20T08:25:56.679Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7644938}
+{"ts":"2026-12-20T08:26:56.686Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7704945}
+{"ts":"2026-12-20T08:27:56.700Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7764959}
+{"ts":"2026-12-20T08:28:53.269Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"_patrol","step":"fetch_3","attempt":1}
+{"ts":"2026-12-20T08:28:55.439Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"_patrol","step":"fetch_3","attempt":1,"durationMs":2169,"modelRequests":0,"summary":"patrol 3: 12 findings fetched, 0 new"}
+{"ts":"2026-12-20T08:28:55.443Z","runId":"night-5","pid":6844,"type":"patrol_cycle","cycle":3,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:28:55.443Z","runId":"night-5","pid":6844,"type":"patrol_cycle_done","cycle":3,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:28:55.447Z","runId":"night-5","pid":6844,"type":"patrol_idle","cycle":4,"intervalMs":600000,"sleepUntil":"2026-12-20T08:38:55.447Z","processed":21}
+{"ts":"2026-12-20T08:28:56.711Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7824970}
+{"ts":"2026-12-20T08:29:56.714Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7884973}
+{"ts":"2026-12-20T08:30:56.718Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":7944977}
+{"ts":"2026-12-20T08:31:56.726Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8004985}
+{"ts":"2026-12-20T08:32:56.727Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8064986}
+{"ts":"2026-12-20T08:33:56.734Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8124993}
+{"ts":"2026-12-20T08:34:56.738Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8184997}
+{"ts":"2026-12-20T08:35:56.752Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8245011}
+{"ts":"2026-12-20T08:36:56.759Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8305018}
+{"ts":"2026-12-20T08:37:56.774Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8365033}
+{"ts":"2026-12-20T08:38:55.450Z","runId":"night-5","pid":6844,"type":"step_started","findingId":"_patrol","step":"fetch_4","attempt":1}
+{"ts":"2026-12-20T08:38:58.008Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8426267}
+{"ts":"2026-12-20T08:38:58.540Z","runId":"night-5","pid":6844,"type":"step_finished","findingId":"_patrol","step":"fetch_4","attempt":1,"durationMs":3090,"modelRequests":0,"summary":"patrol 4: 12 findings fetched, 0 new"}
+{"ts":"2026-12-20T08:38:58.550Z","runId":"night-5","pid":6844,"type":"patrol_cycle","cycle":4,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:38:58.551Z","runId":"night-5","pid":6844,"type":"patrol_cycle_done","cycle":4,"fetched":12,"newFindings":0,"findingIds":[]}
+{"ts":"2026-12-20T08:38:58.560Z","runId":"night-5","pid":6844,"type":"patrol_idle","cycle":5,"intervalMs":600000,"sleepUntil":"2026-12-20T08:48:58.560Z","processed":21}
+{"ts":"2026-12-20T08:39:58.019Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8486278}
+{"ts":"2026-12-20T08:40:58.034Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8546293}
+{"ts":"2026-12-20T08:41:58.049Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8606308}
+{"ts":"2026-12-20T08:42:58.053Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8666312}
+{"ts":"2026-12-20T08:43:58.054Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8726313}
+{"ts":"2026-12-20T08:44:58.067Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8786326}
+{"ts":"2026-12-20T08:45:58.077Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8846336}
+{"ts":"2026-12-20T08:46:58.085Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8906344}
+{"ts":"2026-12-20T08:47:58.094Z","runId":"night-5","pid":6844,"type":"heartbeat","upMs":8966353}
+{"ts":"2026-12-20T08:48:31.746Z","runId":"night-5","pid":6844,"type":"limit_reached","limit":"wallClockMs","value":9000000}
+{"ts":"2026-12-20T08:48:31.758Z","runId":"night-5","pid":6844,"type":"run_finished","counts":{"merged":10,"refused":8,"could_not_prove":3,"error":0,"local_pass_sonar_skipped":0},"stopped":{"limit":"wallClockMs","value":9000000},"patrolCycles":4,"elapsedMs":9000016}
