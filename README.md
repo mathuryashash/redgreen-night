@@ -2,7 +2,7 @@
 
 Overnight agents that fix only the security issues they can prove: a failing attack test first, a Tirion fix, and a plain-code gate (attack test green, old tests green, SonarQube Cloud gate passing). Built for WeMakeDevs Night Shift (17-23 Dec 2026).
 
-Status: submitted for Night Shift. The full `--live` pipeline (fetch, red, fix, local gate, push, pull request, SonarQube Cloud pull request gate, merge) has run for real against [our fork of expressCart](https://github.com/mathuryashash/expressCart) in three long runs:
+Status: entry for WeMakeDevs Night Shift. The full `--live` pipeline (fetch, red, fix, local gate, push, pull request, SonarQube Cloud pull request gate, merge) has run for real against [our fork of expressCart](https://github.com/mathuryashash/expressCart) in three long runs:
 
 | Run | Length | What it showed | Result |
 | --- | --- | --- | --- |
