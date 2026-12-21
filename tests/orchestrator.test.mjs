@@ -6,10 +6,11 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { readLog } from "../src/log.mjs";
 import { buildReport } from "../src/report.mjs";
 
-const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const root = fileURLToPath(new URL("..", import.meta.url)); // decodes %20, so a clone under a folder with a space works
 
 test("dry run: seven findings, every gate path taken, nothing leaves the machine", { timeout: 240_000 }, () => {
   const runsDir = mkdtempSync(join(tmpdir(), "rg-runs-"));
