@@ -11,6 +11,15 @@ const TEST_TOOLS = Object.freeze(["node", "npm"]);
 const HARNESS_FAILURE = /^(?:Exited because no new tests completed|Timed out while running tests|Failed to exit)/i;
 const FILE_NAME = /\.(?:[cm]?[jt]sx?)$/i;
 
+// Drops an optional trailing "# directive" (whitespace, then "# ") from a TAP test name. A linear scan, because a
+// lazy name followed by an optional directive in one regular expression backtracks super-linearly.
+function stripDirective(rest) {
+  for (let p = rest.indexOf("# ", 2); p !== -1; p = rest.indexOf("# ", p + 1)) {
+    if (/\s/.test(rest[p - 1])) return rest.slice(0, p);
+  }
+  return rest;
+}
+
 export function parseTap(text, exitCode) {
   const failedTests = [];
   let fileLevelFailure = false;
@@ -19,9 +28,9 @@ export function parseTap(text, exitCode) {
   let pass = null;
   let fail = null;
   for (const raw of String(text).split(/\r?\n/)) {
-    const m = /^(\s*)not ok \d+ - (.+?)(?:\s+# .*)?$/.exec(raw);
+    const m = /^(\s*)not ok \d+ - (.+)$/.exec(raw);
     if (m) {
-      const name = m[2].trim();
+      const name = stripDirective(m[2]).trim();
       // ava's own watchdog lines are the harness giving up, not a test that failed an assertion.
       if (HARNESS_FAILURE.test(name)) { harnessFailure = name; continue; }
       // Node reports a test FILE that crashed (syntax error, missing import) as a failing "test" named after the file.

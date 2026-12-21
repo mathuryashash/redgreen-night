@@ -126,7 +126,7 @@ export function createDryAdapter(config, { log }) {
     async pushAndOpenPr(f, { branch, headSha }) {
       // The effect is written first and the pause comes after it, so a kill in the pause leaves the effect
       // on disk with no ledger entry. The rerun must find it and not create a second one.
-      const num = 100 + (parseInt(shortId(f.id).slice(0, 4), 16) % 800);
+      const num = 100 + (Number.parseInt(shortId(f.id).slice(0, 4), 16) % 800);
       const r = effectOnce(`pr:${f.id}`, { action: "would push branch and open PR", dryRun: true, branch, headSha, pullNumber: num });
       await sleep(delay);
       return { pullNumber: r.effect.pullNumber, headSha, url: `dry-run://pull/${r.effect.pullNumber}`, duplicate: r.duplicate };
