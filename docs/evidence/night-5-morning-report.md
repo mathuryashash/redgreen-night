@@ -1,5 +1,43 @@
 # Morning report: run night-5
 
+> **Hand-written summary, added on 22 Dec 2026.** The generated report starts below the line. Every number in this summary is copied from that report and from `run.jsonl` (`run_finished` at line 822); none is new data. The sentences that start with "A human should" or "What I would check first" are my judgement, not log data.
+
+## The short version
+
+
+The agents worked for 2.50 hours on the expressCart fork, looked at 21 SonarQube security findings, and merged 10 fixes. Each merged fix had a test that failed before the change, passed after it, kept all 86 old tests green, and got a green SonarQube pull request gate on the exact commit that was merged. The other 11 findings were not merged, and that is the part to read first.
+
+| What happened | Count | Plain meaning |
+| --- | --- | --- |
+| Merged | 10 | Proven, gated, merged (PRs 31, 32, 33, 35, 37, 39, 41, 42, 43, 44) |
+| Refused: SonarQube said no | 4 | The fix passed my own checks but SonarQube Cloud's gate failed, so nothing merged (code SONAR_ERROR) |
+| Refused: fix did nothing | 4 | The attack test still failed after the fix and the fix changed no files (ATTACK_STILL_FAILS, NO_CHANGES) |
+| Could not prove | 3 | My attack test crashed on the unchanged code instead of failing an assertion, so I left the code alone |
+| Errored or left half done | 0 | None |
+
+## What went wrong tonight
+
+- 10 of the 11 non-merges were CSRF findings in `routes/admin.js` (S4502), the same rule that also produced 7 of the 10 merges. That rule was mixed for this agent (7 merged, 10 not), and the report does not record which SonarQube condition failed on the 4 gate refusals. A human should look at those 4 pull requests before anyone trusts the CSRF fixes as a class.
+- 4 times the fixer ran and changed nothing. The gate caught it, but the fixer step still cost model time.
+- 3 times the red step wrote a test that crashed. By the rules that is not proof, so the finding waited for a human.
+- Cost: not measured. The log records 285 model requests and no token or dollar numbers. Tokens and dollars are NOT VERIFIED.
+
+## What went right
+
+- No restarts, no crashes, no step ran twice.
+- Patrol checked SonarQube 4 times at 10 minute intervals (12 findings each time, 0 new) and then stopped cleanly at the 2.5 hour wall clock.
+- Every merge and every refusal below cites the log line it came from, so you can check any of it in under a minute.
+
+## What I would check first in the morning
+
+1. The 4 SONAR_ERROR pull requests (findings on `routes/admin.js` lines 642, 515, 360, 691). Why did the gate fail them?
+2. The 3 could-not-prove findings (`app.js:441`, `routes/admin.js:456`, `routes/admin.js:94`). They need a person to write the test.
+3. Whether the admin pages that call the 7 newly CSRF-protected routes still work in a browser. The 86 old tests do not click through the admin UI. I have not done this check.
+
+---
+
+*Generated report (made by `npm run report`, not edited):*
+
 - Mode: live [L3]
 - Target project key: mathuryashash_expressCart [L3]
 - Started 2026-12-20T06:18:31.741Z; finished 2026-12-20T08:48:31.758Z [L822]
