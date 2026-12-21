@@ -2,7 +2,17 @@
 
 Overnight agents that fix only the security issues they can prove: a failing attack test first, a Tirion fix, and a plain-code gate (attack test green, old tests green, SonarQube Cloud gate passing). Built for WeMakeDevs Night Shift (17-23 Dec 2026).
 
-Status: stage 2. The pipeline runs in dry-run mode on a demo target, and in `--live-local` mode on a real target (our fork of expressCart) with real Tirion sessions and a real local gate, but nothing is pushed, no pull request is opened and the SonarQube Cloud step is skipped. The full `--live` night (push, pull request, SonarQube gate, merge) has not been run. See "What is NOT VERIFIED" below.
+Status: submitted for Night Shift. The full `--live` pipeline (fetch, red, fix, local gate, push, pull request, SonarQube Cloud pull request gate, merge) has run for real against [our fork of expressCart](https://github.com/mathuryashash/expressCart) in three long runs:
+
+| Run | Length | What it showed | Result |
+| --- | --- | --- | --- |
+| `night-3` | 7.00 h, 18 patrol cycles, one process, no restart | a long patrol run, and a real bug (see "Patrol mode") | merged 6, refused 18, could not prove 3, error 7 |
+| `night-4` | 3.13 h | a live pull-the-plug: killed with `taskkill /F /T` in the middle of a fix, then resumed | merged 1, refused 7 (all `SONAR_STALE`, a closed-pull-request reuse bug, fixed), could not prove 3 |
+| `night-5` | 2.50 h, 4 patrol cycles | the same code after both fixes | merged 10, refused 8, could not prove 3 |
+
+18 pull requests are merged on the fork: #1 from the earlier short run `live-check-3`, plus 6 (night-3), 1 (night-4) and 10 (night-5). Each was merged only after the SonarQube Cloud pull request gate was green for that exact commit. 4 pull requests (#34, #36, #38, #40, from night-5) are still open because SonarQube refused them. The logs are in `runs/` (the same files are in `docs/evidence/`), each night has a morning report there, and `docs/TIMELINE_night-3.md` and `docs/TIMELINE_night-4.md` are readable tables made from the logs.
+
+This repo's own SonarQube Cloud project (`mathuryashash_redgreen-night`): quality gate OK, 0 open issues. 21 issues were closed. 19 of them were closed by code changes. 2 (S4790 in `tests/fixtures/demo-target/lib/hash.mjs` and S2245 in `tests/fixtures/demo-target/lib/token.mjs`) were closed by excluding the intentionally vulnerable demo target from analysis in `.sonarcloud.properties`, not by fixing them. The target project, `mathuryashash_expressCart`, still has open issues on master. The claim is about the pull request gates, not about master. See "What is NOT VERIFIED" below.
 
 ## What the agents do
 
@@ -23,19 +33,52 @@ The merge call is ordinary code. No model can skip the gate. Refusals are logged
 
 Every night produces `run.jsonl` (one JSON event per line) and `npm run report` turns it into `MORNING_REPORT.md`: fixed, refused, could not prove, my mistakes, what the crash cost, time and model usage. Every line in the report cites the log line it came from. See `docs/sample-morning-report-dry-run.md` for a real dry-run example that includes two kills.
 
+## Roles and hand-offs
+
+RedGreen Night is one Omega durable workflow per finding, run as a relay of named roles. Each role hands the next one a file or a record, not a promise:
+
+| Role | Who | Receives | Hands on |
+| --- | --- | --- | --- |
+| Scout | plain code | SonarQube Cloud findings | one finding |
+| Red agent | Tirion session | the finding | a committed attack test that fails on the base |
+| Fix agent | Tirion session, own git worktree | the failing test | a fix commit |
+| Gatekeeper | plain code | the fix commit | pass, or a reason code |
+| Courier | plain code | a passing fix | one branch, one pull request |
+| Referee | plain code | the SonarQube pull request gate for that exact commit | merge, or refuse with a reason code |
+| Scribe | plain code | the decision | one line in `run.jsonl` |
+
+Only the Red agent and the Fix agent are models, and both are Tirion sessions. They are not Omega agents. Omega runs the relay and saves it after every step, but it does not run the models here: the workflow is made of plain tool steps and Omega had no model provider on this PC (see `docs/OMEGA_AND_TIRION_NOTES.md`). The role names are labels for the steps; the roles do not talk to each other freely. The workflow passes artifacts through saved step results, which is what lets a kill be survived. The same names are used by `npm run timeline`.
+
 ## Run it
 
 Needs Node 22.18 or newer. Windows 11 is the tested platform.
 
 ```
-npm install
-npm test                      # unit and integration tests (node --test)
-npm run dry-run               # whole pipeline on the built-in demo target, nothing leaves the machine
+npm ci                        # or npm install
+npm test                      # unit and integration tests (node --test), 128 tests, about 3 minutes
+npm run dry-run               # whole pipeline on the built-in demo target, nothing leaves the machine (about 1 minute)
 npm run report                # builds MORNING_REPORT.md from the latest run's log
-npm run plug-test             # kills the orchestrator twice mid-step and checks it resumes (about 2 minutes)
+npm run timeline -- runs/night-3/run.jsonl   # readable table of a run: who did what, when, which log line
+npm run plug-test             # kills the orchestrator twice mid-step and checks it resumes (about 1 to 1.5 minutes, dry run)
 ```
 
+`npm run dry-run` passes `--poll-interval-ms 500 --sonar-timeout-ms 10000`. Without those two flags the scripted "stale SonarQube analysis" finding waits for the default 20 minute timeout (21.7 minutes measured in a clean clone), which looks like a hang. The result is the same either way: merged 2, refused 4, could not prove 1.
+
 Useful flags for `node src/cli.mjs`: `--run-id <id>` (restart with the same id to resume), `--max-findings N`, `--max-model-requests N`, `--wall-clock-minutes N`, `--patrol-minutes N`, `--only-rule a,b`, `--poll-interval-ms`, `--sonar-timeout-ms`, `--step-delay-ms`, `--config file.json`.
+
+Only one process may write a run at a time. A `run.lock` file in the run folder holds the pid; a second start on the same run id is refused while that pid is alive, and a lock left by a killed process is ignored.
+
+## Pull the plug yourself
+
+Automatic: `npm run plug-test`. It ends with `plug test PASSED: 21/21 checks`. It is a dry run: the model steps and SonarQube verdicts are scripted, the worktrees, tests, gate, checkpoints and kills are real. On macOS and Linux it uses `SIGKILL` instead of `taskkill`, but only Windows 11 has been tested.
+
+By hand, two terminals, from the repo root, after `npm ci`:
+
+1. Terminal A: `node src/cli.mjs --dry-run --run-id my-plug --max-findings 3 --step-delay-ms 1500 --poll-interval-ms 500 --sonar-timeout-ms 10000`
+2. Terminal B: wait until `runs/my-plug/run.jsonl` has a `step_started` line for `fix` or `push_pr`. Take the node pid from the `process_started` line and kill it hard. In cmd or PowerShell: `taskkill /F /T /PID <pid>`. In Git Bash: `MSYS_NO_PATHCONV=1 taskkill /F /T /PID <pid>`. Without that variable Git Bash rewrites `/F` and the kill silently fails, the first process keeps running, and the second start is then refused by the lock. Check that terminal A has stopped.
+3. Terminal A: run the same command again with the same `--run-id my-plug`.
+4. Look for: one `run_resumed` line naming the step that was in flight, `step_replayed` lines for finished work, the interrupted step started again as attempt 2, earlier steps started once, and one `run_finished`. `npm run timeline -- runs/my-plug/run.jsonl` prints this as a table.
+5. Open `runs/my-plug/effects.jsonl`: each `pr:` and `merge:` key appears once.
 
 ### Real target, local only
 
@@ -46,15 +89,19 @@ node src/cli.mjs --live-local --config config/expresscart.night.json --only-rule
 
 `--live-local` is the safe rehearsal: real SonarQube findings are fetched, a real Tirion session writes the attack test, a real Tirion session writes the fix, and the real local gate runs the attack test and the old suite. It never pushes, never opens a pull request, never merges, and the SonarQube step is recorded as SKIPPED. A change that passes the local gate ends as `local_pass_sonar_skipped`, which is explicitly not a pass. Needs the target cloned at the path in the config and `npm install --ignore-scripts` run once inside it.
 
-`config/expresscart.night.json` is the config for the real night (target path, project key `mathuryashash_expressCart`, branch prefix `redgreen/`, attack test location, old suite command, rules S2083, S2631, S6776, S5145, S7044 and javascript:S4502 (CSRF) in that order, at most 40 findings, 7 hour wall clock, patrol every 10 minutes). The real night is `node src/cli.mjs --live --i-understand-this-pushes --config config/expresscart.night.json`. One short live run (`live-check-3`, one finding, pull request #1 on our expressCart fork) has gone through fetch, red, fix, local gate, push, SonarQube PR gate and merge; the long night has not been run yet.
+`--live` needs more than a clone of this repo: the fork cloned at the path in the config, `gh` logged in with push rights to it, a `SONAR_TOKEN` environment variable for SonarQube Cloud, and Tirion installed and signed in. The path to `tirion.exe` is hard coded in `src/safe-exec.mjs` for this PC, so the live path will not run on another machine without editing it. A judge can verify the live runs from the logs and the public pull requests, and can run everything else (tests, dry run, plug test) from a clean clone.
+
+`config/expresscart.night.json` is the config for the real night (target path, project key `mathuryashash_expressCart`, branch prefix `redgreen/`, attack test location, old suite command, rules S2083, S2631, S6776, S5145, S7044 and javascript:S4502 (CSRF) in that order, at most 40 findings, 7 hour wall clock, patrol every 10 minutes). The real night is `node src/cli.mjs --live --i-understand-this-pushes --config config/expresscart.night.json`.
 
 ### Patrol mode
 
 Without patrol the run ends when the findings queue is empty, which is about 8 minutes per finding. With `--patrol-minutes N` (config key `patrolIntervalMs`, 0 = off) a drained queue is not the end: the run records `patrol_idle`, sleeps N minutes, fetches the SonarQube findings again (a fresh analysis after each merge), and works only on findings it has not seen in this run. A finding counts as seen when its key OR its rule, file and line match one already started or finished, so an issue that SonarQube re-keys after a merge is not redone. This repeats until `limits.wallClockMs`, then the run stops cleanly with `run_finished stopped=wallClockMs`. `maxFindings` and `maxModelRequests` also end a patrol.
 
-Each cycle is durable. `patrol_idle` holds the wake-up time and is written before the sleep, so a kill during the sleep resumes with the remaining time, not from zero. The fetch of a cycle is saved in the ledger, so a restart in the middle of a cycle works on the same list and never repeats a finished finding. The morning report has a "Patrol cycles" section: cycles completed, interval, new findings per cycle, and any cycle that was interrupted while sleeping. Dry-run check: `node src/cli.mjs --dry-run --only-rule javascript:S2083 --patrol-minutes 0.05 --wall-clock-minutes 1 --run-id patrol-dry`. Patrol is covered by unit tests with a fake clock, and the live run `night-3` patrolled for real: 7 hours unattended against the expressCart fork, 18 patrol cycles, stopped at the wall clock. Its full log and morning report are in `docs/evidence/`. That run also exposed the stale-base bug described below (finding branches cut from the run-start base, so SonarQube flagged already-fixed code and refused 18 pull requests); the fix landed in e24203b.
+Each cycle is durable. `patrol_idle` holds the wake-up time and is written before the sleep, so a kill during the sleep resumes with the remaining time, not from zero. The fetch of a cycle is saved in the ledger, so a restart in the middle of a cycle works on the same list and never repeats a finished finding. The morning report has a "Patrol cycles" section: cycles completed, interval, new findings per cycle, and any cycle that was interrupted while sleeping. Dry-run check: `node src/cli.mjs --dry-run --only-rule javascript:S2083 --patrol-minutes 0.05 --wall-clock-minutes 1 --run-id patrol-dry`. Patrol is covered by unit tests with a fake clock, and the live run `night-3` patrolled for real: 7.00 hours in one process against the expressCart fork, 18 patrol cycles, stopped at the wall clock. Its full log and morning report are in `docs/evidence/`.
 
-Pull-the-plug, live: in run `night-4` the orchestrator was killed with `taskkill /F /T` while Tirion was writing a fix. The restart with the same run id logged `run_resumed` naming the interrupted `fix` step, ran it again as attempt 2 without repeating the attack step, and the finding went on to pass the local gate, the SonarQube PR gate and merge (expressCart PR #30). Log: `docs/evidence/night-4.run.jsonl`.
+What `night-3` got wrong. Of its 34 findings, 18 were refused: 15 because the SonarQube Cloud gate failed on the pull request (`SONAR_ERROR`, pull requests #15 to #29) and 3 because the attack test still failed after a fix that changed no files (`ATTACK_STILL_FAILS`, no pull request). 7 more ended as `error`: GitHub reported the pull request as not mergeable (#3 to #7, #12, #13). My diagnosis is that finding branches were cut from the run-start base, so they were stale and SonarQube flagged already-fixed code. The log does not prove that cause by itself; what supports it is that the fresh-base change (commit e24203b) was followed by no `SONAR_ERROR` in `night-4` and by 10 merges in `night-5`. `night-5` still had 4 `SONAR_ERROR` refusals, which are new, unexplained failures and are listed below.
+
+Pull-the-plug, live: in run `night-4` the orchestrator was killed with `taskkill /F /T` while Tirion was writing a fix. The restart with the same run id logged `run_resumed` naming the interrupted `fix` step (attempt 1, 70.9 s of downtime), did not repeat the attack step, and ran the `fix` step again as attempt 2. Be careful what "again" means here: in the log (line 54) that second Tirion call exited with code 2 and 0 model steps, yet a fix commit was made. The commit step takes whatever is in the worktree, so the commit most likely came from edits the first Tirion call had already written before the kill (my assumption; I did not verify that the first Tirion process outlived the kill). The gate then judged those files by itself (attack test green, 86 of 86 old tests, SonarQube PR gate green) and the finding merged as expressCart PR #30, so the merge was earned, but Tirion did not redo the work. Log: `docs/evidence/night-4.run.jsonl`, readable form: `docs/TIMELINE_night-4.md`.
 
 Every finding branch is created from a freshly fetched `origin/<baseBranch>` (its `baseSha` is saved so a resume keeps it), and before the push the branch is rebased onto the new base if the base moved, with the local gate run again; a rebase conflict is aborted and the finding is refused as `BASE_MOVED_CONFLICT`. Dry-run check: `node src/cli.mjs --dry-run --run-id fresh-base-dry`.
 
@@ -73,7 +120,7 @@ Built on Omega (`@future-agi/omega-core`). Four layers, each cheap:
 3. Outside effects (push, pull request, merge) are keyed by finding id, so doing one twice does it once.
 4. The run log says which step started and never finished. On restart that becomes a `run_resumed` line, which the report and the plug test read.
 
-A step that was in flight is run again from its start. That is the honest cost of a hard kill and the report states it.
+A step that was in flight is run again from its start. That is the honest cost of a hard kill and the report states it. Importing Omega takes about 9 to 16 seconds on this PC (8.6 s in the night-4 log, 15.6 s measured by hand), and every restart pays it.
 
 `npm run plug-test` starts a dry run, kills the process tree with `taskkill /F /T` twice (once right after the pull request effect was written but before the step was saved, once in the middle of the fixer step), restarts each time with the same run id, and then checks from the log: the restart names the exact step that was in flight, Omega resumes at that step, that step is started again as attempt 2, earlier steps are not repeated, no step finished twice, each finding is recorded once, and there is exactly one pull request effect per finding.
 
@@ -81,22 +128,69 @@ A step that was in flight is run again from its start. That is the honest cost o
 
 `src/gate.mjs` is a pure module (no files, no network, no clock, no model) with `node --test` cases for every refusal path: attack test passes on base, attack test crashes or times out on base, attack test still fails after the fix, old tests fail, old tests not run or timed out, empty change, forbidden files (including `..`, absolute paths, Windows separators and case tricks), too many files, Sonar status ERROR, analysis missing, analysis for a stale commit, pending, timeout, and Sonar never consulted. Any missing or malformed input is a refusal.
 
+## Would you leave it running?
+
+Short answer: on a fork or a scratch branch, yes. Pointed straight at a production repo with merge rights, not yet.
+
+What makes it safe to leave alone:
+- Nothing is merged on the model's say-so. Merging is plain code that needs the attack test to fail before the fix and pass after it, all 86 expressCart tests to pass, no test, CI or Sonar config touched, and a green SonarQube Cloud pull request gate on the exact commit.
+- It refuses by default. In night-5, 11 of 21 findings were not merged, each with a reason code in the log.
+- It survives being killed. A kill mid-step is logged as `run_resumed`, the step is run again, and outside effects are keyed so a pull request is never opened twice (night-4, PR #30).
+- The log is readable. Every line in the morning report cites its source line in `run.jsonl`.
+
+What a team lead should still worry about:
+- The checks prove that one attack test now passes and the old suite still passes. They do not prove the fix is the one a human would write, or that screens outside the test suite still work. The 86 tests do not click through the admin UI.
+- Merges go to a fork, with no human review. For a real repo I would turn the final merge into "approve and leave the pull request open" and let a person press the button.
+- The SonarQube gate checks the quality of new code. It does not check behaviour.
+- Some fixes are strict by design. For example the Verifone fix (PR #33) rejects any gateway transaction id that is not letters, digits, underscore or dash. If a real gateway sends another character, payments would fail loudly rather than silently.
+- Attack tests that wait on a timer (500 ms in the CSRF tests) can be flaky on a slow machine.
+- Cost per night is not measured. Token and dollar numbers are NOT VERIFIED.
+- Night-3 found a stale-base bug that sent 15 pull requests to a failed gate and left 7 unmergeable. A long run will find more bugs like that, which is why the log matters.
+
 ## Honest limits
 
 - Dry run replaces the red-writer, the fixer and SonarQube with scripted answers from `tests/fixtures/scenarios`. The git worktrees, the `node --test` runs, the gate, the checkpoints and the kills are real. The model steps and the Sonar verdicts are not. The report says so.
-- The demo target in `tests/fixtures/demo-target` exists only for tests and the dry run. It is not the showcase target. The shortlist of real targets is in `docs/TARGETS.md`.
+- The demo target in `tests/fixtures/demo-target` exists only for tests and the dry run. It is not the showcase target. The shortlist in `docs/TARGETS.md` is the 18 Dec plan; the run used expressCart.
 - Tirion cannot run the target's tests itself in headless mode (the permission prompt is denied under `fail-on-ask`), so the red writer cannot check its own test. The gate does that, in plain code.
 - Omega on Windows is partial and has no network sandbox. We do not claim one.
 - Tirion's exit code is not trusted as a verdict: in one real run Tirion exited 1 ("incomplete, recovery exhausted") after writing a correct failing test. The gate judges the files, not the exit code. See `docs/OMEGA_AND_TIRION_NOTES.md`.
+- `npm audit` reports 3 critical advisories, all in the MongoDB driver pulled in by the dev dependency `mongodb-memory-server`. It is used only by the local test harness for expressCart. It is not upgraded here because the fix is a breaking major version that I have not tested.
 
 ## What is NOT VERIFIED
 
-- Live mode beyond one finding: one real pull request (#1) was pushed, gated by SonarQube and merged. The new merge order (worktree removed first, no `--delete-branch`, remote branch deleted through `gh api`) is unit tested with fakes and has not met a real merge yet.
-- Whether SonarQube Cloud now reports our own repo's findings as closed after the Tirion fixes (needs a push and an analysis).
-- Fix quality across many findings. The local rehearsal covered one expressCart finding; see `docs/TIRION_LOG.md` for what happened.
-- Most expressCart taint findings (log injection, DOM XSS, stack trace) are expected to end as "could not prove". The plan and reasons are in `docs/FINDINGS_PLAN.md`.
-- A 6 hour unattended run and a real patrol cycle against SonarQube Cloud. Nothing has run longer than a few minutes.
-- Token and dollar numbers. The log records Tirion model steps only.
+- "Unattended". The `night-3` log shows one process for 7.00 hours with no restart. It does not show who was at the keyboard.
+- Token and dollar numbers. The log records Tirion model steps and requests only.
+- Fix quality across many findings. The gate proves an attack test passes and 86 old tests pass, and only a sample of the merged diffs (7 of the 18, among them #1, #2, #8, #31, #33, #35 and #44) was read by a reviewer, who found them sensible. The other diffs, and the admin pages that call the CSRF-protected routes in a browser, were not checked.
+- The target `mathuryashash_expressCart` still has open SonarQube issues on master (102 open on 22 Dec). The merged pull requests passed their gates; master as a whole is not clean.
+- Why 4 of night-5's pull requests failed the SonarQube gate (#34, #36, #38, #40, still open). The log does not record which gate condition failed.
+- The effect of the stale-base fix beyond `night-4` and `night-5`.
+- The session ids of Tirion session 1, of one killed fixer, and of the 22 Dec Tirion Desktop session (not recorded, see `docs/TIRION_LOG.md`).
+- Anything on macOS or Linux.
+
+## Built with Tirion and other AI tools
+
+**Tirion** (WeMakeDevs Night Shift tool, signed in with a Claude Code subscription, model claude-sonnet-5-5).
+- At runtime Tirion does every model step of the product. Each finding gets one headless `tirion --prompt` session to write the attack test and one to write the fix. The run logs in `runs/` record 131 `tirion_run` events: night-3 65, night-4 19, night-5 39, and 8 in earlier rehearsals.
+- At build time Tirion wrote five sessions of this repo's own code (sessions 2, 8, 9, 10 and 11 in `docs/TIRION_LOG.md`) and, on 22 Dec, one live Tirion Desktop session fixed the last two SonarQube issues in this repo (S7773 and S8786, commit a4378a7). Counted from git, the four commits that say they were written with Tirion (3c58b7d, 355d15c, e1a3fbc, a4378a7) add 1,191 of the 4,180 lines of code, tests and config in `src`, `scripts`, `tests` and `config`, which is 28 percent.
+
+**Claude, through the Hermes agent and Claude Code** (claude-sonnet-5-5), acting as my builder agent on my PC and working under my direction.
+- It wrote most of the rest of the code: the Omega workflow and checkpoints, the gate, the dry-run adapter, the run log and morning report, the live adapter, the expressCart test harness, the fresh-base change (commit e24203b, no Tirion session) and the stale pull request fix. That is the larger share of the code (the other 72 percent of added lines, by the same count, sit in commits that are not Tirion sessions), and it was not written inside Tirion. I wrote the Tirion prompts with it, and I reviewed and ran everything.
+- It also helped draft the README text, the form answers and the video edit.
+
+**Omega** (`@future-agi/omega-core`) runs the durable workflow and its checkpoints.
+
+**Whisper** (faster-whisper) was used only to time the video captions. **edge-tts** (a Microsoft Edge voice) was used only for an earlier draft of the video. The final video is in my own voice.
+
+Not used: Vortex (the WeMakeDevs team said it is not needed, so Tirion was not connected to it), and no other code generator.
+
+Every Tirion session, its session id, its result and what had to be done by hand afterwards (for example running `npm test`, because Tirion cannot run it under `fail-on-ask`) is in `docs/TIRION_LOG.md`.
+
+## Third-party
+
+- This repo is MIT licensed (`LICENSE`). Its npm dependencies are permissive (MIT, Apache-2.0 including `@future-agi/omega-core`, ISC, BSD-2-Clause, 0BSD).
+- The expressCart target is MIT. It is not copied into this repo.
+- `mongodb-memory-server` downloads a MongoDB server binary when the expressCart tests first run. That binary is licensed under the Server Side Public License (SSPL). It is downloaded to the local machine for tests and is not distributed with this repo.
+- Tirion and Claude are tools used from the local machine and are not redistributed.
 
 ## Built during the hackathon
 
