@@ -1,5 +1,8 @@
 # Target shortlist (task A, 18 Dec 2026)
 
+> Note, 22 Dec 2026: this file is the shortlist and pick from 18 Dec, kept as written. What actually happened: the project did not use YouTransfer. The target is mrvautin/expressCart (our fork, SonarQube Cloud project `mathuryashash_expressCart`), whose tests do run here with an in-memory MongoDB (see `docs/EXPRESSCART_BASELINE.md`, 86 of 86 pass). The "NOT RUN" for expressCart below was true on 18 Dec.
+
+
 All clones are shallow, in D:/hackathons/nightshift/targets/ (outside the repo). Scan tool: semgrep via `uvx semgrep` with p/javascript, p/nodejs, p/security-audit (p/python and p/flask for grip), run on Windows, results in targets/sg_*.json. Semgrep counts are a rough estimate only; SonarQube Cloud will report its own numbers after Hermes imports the fork.
 
 ## Ranking

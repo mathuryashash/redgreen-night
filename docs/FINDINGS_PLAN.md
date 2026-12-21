@@ -1,5 +1,8 @@
 # Findings plan for expressCart (stage 2, 18 Dec 2026)
 
+> Note, 22 Dec 2026: this is the plan from 18 Dec, kept as written; it is not what happened. The real results are in `docs/evidence/`. Where the plan was wrong: javascript:S4502 (CSRF) was listed as not attempted, but it was in the night config and the night-5 run merged 7 pull requests for it. jssecurity:S5145 (log injection) and jssecurity:S7044 were marked as not provable, and the nights merged 7 for S5145 and 1 for S7044 (S2631 ReDoS: 2, in night-3; S2083 path traversal was merged earlier in live-check-3 as pull request #1). The cap of 8 findings below is out of date: the night config allows 40. `PROGRESS.md` was a build note outside this repo and does not exist here. S6776 ended as "could not prove" in all three nights, as the plan expected; S5696 was not in the night config.
+
+
 Target: github.com/mathuryashash/expressCart (fork), SonarQube Cloud project `mathuryashash_expressCart`, branch master. Harness: ava specs against the real Express app with an in-memory MongoDB (see docs/EXPRESSCART_BASELINE.md; 86 of 86 pass on the unchanged code). An attack test is a new spec `test/specs/redgreen_<id>.js` that uses `g.request` (supertest agent) and asserts the SAFE behaviour, so it fails today.
 
 The 21 taint findings (counts checked against the SonarQube API on 18 Dec) and what I think of each. "Provable" is a judgement from reading the code; only S2083 has been tried so far (see the live-local result in the README and PROGRESS.md). Everything else is a plan, not a result.
