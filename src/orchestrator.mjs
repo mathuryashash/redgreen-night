@@ -9,7 +9,7 @@
 //     run_resumed event, which is what the morning report and the plug test read.
 // A step that was in flight when the process died is run again from its start. Steps are written for that.
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, defineWorkflow, inputStep, outputStep, tool, toolStep
@@ -46,6 +46,16 @@ function createLedger(dir) {
 export async function runOrchestrator({ config, adapter, log: injectedLog, onStepStarted, sleep: patrolSleep = sleep, now = () => Date.now() }) {
   mkdirSync(config.runDir, { recursive: true });
   const logFile = join(config.runDir, "run.jsonl");
+  // One writer per run id. A second process on the same run would double every step, so refuse to start.
+  const lockFile = join(config.runDir, "run.lock");
+  if (existsSync(lockFile)) {
+    const other = Number.parseInt(readFileSync(lockFile, "utf8"), 10);
+    let alive = false;
+    if (Number.isInteger(other) && other !== process.pid) { try { process.kill(other, 0); alive = true; } catch { alive = false; } }
+    if (alive) throw new Error(`run ${config.runId} is already running as pid ${other}. Stop it first, or use another --run-id.`);
+  }
+  writeFileSync(lockFile, String(process.pid));
+  process.once("exit", () => { try { if (readFileSync(lockFile, "utf8") === String(process.pid)) rmSync(lockFile); } catch { /* already gone */ } });
   const log = injectedLog ?? createLog(logFile, { runId: config.runId, now });
   const ledger = createLedger(join(config.runDir, "ledger"));
   const checkpointDir = join(config.runDir, "checkpoints");

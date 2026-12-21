@@ -51,6 +51,7 @@ async function waitFor(pred, ms, what) {
 
 function killTree(pid) {
   try {
+    if (process.platform !== "win32") { process.kill(pid, "SIGKILL"); return true; } // hard kill, no cleanup, like a power cut
     const r = safeSpawnSync("taskkill", ["/F", "/T", "/PID", String(pid)], { encoding: "utf8", windowsHide: true });
     return r.status === 0;
   } catch { return false; }
