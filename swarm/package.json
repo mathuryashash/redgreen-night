@@ -1,0 +1,12 @@
+{
+  "name": "redgreen-swarm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulated LLM teammates that work next to a live RedGreen Night run (test harness)",
+  "scripts": {
+    "dry": "node swarm.mjs --run-id dry-1 --dry --quiet",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

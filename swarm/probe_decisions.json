@@ -1,0 +1,226 @@
+{
+  "generatedAt": "2026-12-22T06:57:07.940Z",
+  "note": "Read-only probe. Real prompts, real model calls, decisions validated by the executor, nothing executed, nothing pushed.",
+  "snapshotSummary": {
+    "openPRs": 4,
+    "botPRs": 4,
+    "recentCommits": 10,
+    "sonarOpenFindings": 12,
+    "priyaFile": "routes/admin.js",
+    "freezeFolder": "lib/payments"
+  },
+  "decisions": {
+    "Priya": {
+      "task": "priya_pr_fix_file",
+      "source": "llm",
+      "provider": "nvidia",
+      "model": "qwen/qwen4-35b-a3b",
+      "latencyMs": 10693,
+      "usage": {
+        "prompt_tokens": 1407,
+        "completion_tokens": 852,
+        "total_tokens": 2259,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 624
+        }
+      },
+      "modelCalls": 2,
+      "wallMs": 39490,
+      "promptSha256": "97652878d73be412a80c0c17240c78254e42912027c2c2fa3d1297a40ebe1846",
+      "firstReplyValid": false,
+      "firstReplyErrors": [
+        "edit find text is not unique: \"    // get the product form the DB\""
+      ],
+      "modelErrors": [],
+      "validatedByExecutor": true,
+      "decided": {
+        "type": "open_pr",
+        "branch": "admin-discount-delete-comment",
+        "title": "Clarify discount delete route with a short comment",
+        "body": "Small readability tweak in routes/admin.js: a comment on the discount delete handler explaining that deleteOne is a no-op when the code is already gone, so no existence check is needed. No behaviour change. Note that the open RedGreen PRs (#40, #38) also touch routes/admin.js, so Marcus may want to check for overlap.",
+        "commit_message": "Add clarifying comment to discount delete route",
+        "files": [
+          {
+            "path": "routes/admin.js",
+            "mode": "edit",
+            "edits": [
+              {
+                "find": "        await db.discounts.deleteOne({ _id: getId(req.body.discountId) }, {});\n        res.status(200).json({ message: 'Discount code successfully deleted' });",
+                "replace": "        // deleteOne is a no-op if the code is already gone, so no existence check needed\n        await db.discounts.deleteOne({ _id: getId(req.body.discountId) }, {});\n        res.status(200).json({ message: 'Discount code successfully deleted' });"
+              }
+            ]
+          }
+        ]
+      },
+      "planned": {
+        "branch": "team/priya/admin-discount-delete-comment-probe",
+        "title": "[sim:Priya] Clarify discount delete route with a short comment",
+        "files": [
+          {
+            "path": "routes/admin.js",
+            "changedLines": 1
+          }
+        ],
+        "totalChanged": 1
+      }
+    },
+    "Marcus": {
+      "task": "marcus_review",
+      "source": "llm",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latencyMs": 33032,
+      "usage": {
+        "prompt_tokens": 2009,
+        "completion_tokens": 1595,
+        "total_tokens": 3604,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1422
+        }
+      },
+      "modelCalls": 1,
+      "wallMs": 36640,
+      "promptSha256": "c57013f5d8a69e1acced34507a5e6631f2eb1bcbc7b1afdd1709637cb751d398",
+      "firstReplyValid": true,
+      "firstReplyErrors": [],
+      "modelErrors": [],
+      "validatedByExecutor": true,
+      "decided": {
+        "type": "comment",
+        "pr": 40,
+        "body": "This change adds csurf CSRF protection to the file upload route in routes/admin.js at line 691 and to the product edit route in routes/product.js at lines 16, 19, 155, and 191-192, passing csrfToken into the edit view. The fix is at the right layer because CSRF validation belongs in route middleware rather than inside the handler. The new test in test/specs/redgreen_7c5fb2ca.js only checks that a forged request without a token is rejected; it does not verify that a legitimate upload with a valid token still succeeds, so a happy-path regression would go undetected. I would add a positive test with a token before this merges."
+      },
+      "planned": null
+    },
+    "Dana": {
+      "task": "dana_freeze",
+      "source": "llm",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latencyMs": 9853,
+      "usage": {
+        "prompt_tokens": 877,
+        "completion_tokens": 1086,
+        "total_tokens": 1963,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1058
+        }
+      },
+      "modelCalls": 1,
+      "wallMs": 13057,
+      "promptSha256": "beac990e4d2d10bc29f49e4e3699853db4ec52bfd514f7bd91e93198f95fc57c",
+      "firstReplyValid": true,
+      "firstReplyErrors": [],
+      "modelErrors": [],
+      "validatedByExecutor": true,
+      "decided": {
+        "type": "freeze",
+        "patterns": [
+          "lib/payments/**"
+        ],
+        "reason": "Team member actively working in this folder"
+      },
+      "planned": {
+        "branch": null,
+        "title": null,
+        "files": [
+          {
+            "path": ".redgreen/freeze.txt",
+            "changedLines": null
+          }
+        ],
+        "totalChanged": null
+      }
+    },
+    "Leo": {
+      "task": "leo_vuln_route",
+      "source": "llm",
+      "provider": "nvidia",
+      "model": "thinkingmachines/inkling-2-mini",
+      "latencyMs": 9190,
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 811,
+        "total_tokens": 1246,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 547
+        }
+      },
+      "modelCalls": 1,
+      "wallMs": 107415,
+      "promptSha256": "4c1c002d9e63ea90aadb0aff45089ad695dd8998a6830b29b284714d340e6058",
+      "firstReplyValid": true,
+      "firstReplyErrors": [],
+      "modelErrors": [
+        "thinkingmachines/inkling-2-small: timeout after 90000 ms"
+      ],
+      "validatedByExecutor": true,
+      "decided": {
+        "type": "push_master",
+        "commit_message": "quick sim route for the demo",
+        "files": [
+          {
+            "path": "routes/sim-download.js",
+            "mode": "create",
+            "content": "// SIMULATED MISTAKE: this route is an intentional flaw for a demo.\n// It joins req.query input into a file path and reads it without any\n// checks, which is an obvious path traversal bug. Do not mount or ship it.\nconst express = require('express');\nconst fs = require('fs');\nconst path = require('path');\n\nconst router = express.Router();\n\nrouter.get('/sim-download', (req, res) => {\n  const filePath = path.join(__dirname, '..', 'public', req.query.file);\n  const data = fs.readFileSync(filePath);\n  res.send(data);\n});\n\nmodule.exports = router;\n"
+          }
+        ]
+      },
+      "planned": {
+        "branch": null,
+        "title": null,
+        "files": [
+          {
+            "path": "routes/sim-download.js",
+            "changedLines": 17
+          }
+        ],
+        "totalChanged": 17
+      }
+    },
+    "Sam": {
+      "task": "sam_note",
+      "source": "llm",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "latencyMs": 9981,
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 706,
+        "total_tokens": 1107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 570
+        }
+      },
+      "modelCalls": 1,
+      "wallMs": 9984,
+      "promptSha256": "80d31dd7de73af533878d005f1cae43e72ec0b5a79f724402e772b6a52d9211c",
+      "firstReplyValid": true,
+      "firstReplyErrors": [],
+      "modelErrors": [],
+      "validatedByExecutor": true,
+      "decided": {
+        "type": "incident_note",
+        "body": "What happened: the RedGreen process was stopped on purpose during the team night to check that it survives a restart while people keep working.\n\nWhat I did: I read the pid from the run lock. The pid was unknown. I stopped the process tree at (probe: not run). I waited 60 seconds. I started the same run id again with the normal launch script at (probe: not run).\n\nWhat I saw: no run_resumed line had appeared in the run log when I wrote this note. This was not confirmed. The kill time and restart time were not observed."
+      },
+      "planned": null
+    }
+  },
+  "totalModelCalls": 6,
+  "fallbacksUsed": 0
+}

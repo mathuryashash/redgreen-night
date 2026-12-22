@@ -1,0 +1,108 @@
+{
+  "repo": "mathuryashash/expressCart",
+  "baseBranch": "master",
+  "botBranchPrefix": "redgreen/",
+  "providers": {
+    "nvidia": { "baseUrl": "https://integrate.api.nvidia.com/v1", "keyEnv": "NVIDIA_API_KEY" },
+    "groq": { "baseUrl": "https://api.groq.com/openai/v1", "keyEnv": "GROQ_API_KEY", "optional": true }
+  },
+  "model": { "timeoutMs": 90000, "retriesPerModel": 2, "backoffMs": 2000, "maxTokens": 4096, "temperature": 0.6 },
+  "personas": {
+    "Priya": {
+      "role": "Feature developer",
+      "email": "priya.sim@redgreen.invalid",
+      "models": [
+        { "provider": "nvidia", "model": "qwen/qwen4-35b-a3b" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-bolt-e4b" },
+        { "provider": "nvidia", "model": "google/gemma-3-12b-it" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+      ],
+      "ambientEveryMin": 14,
+      "allowedActions": ["noop", "comment", "open_pr", "merge_own_pr"],
+      "ambientActions": ["noop", "comment"],
+      "prompt": "You are Priya, a mid-level backend developer on a small team that maintains an Express and MongoDB web shop (expressCart). You ship features in small, tidy pull requests and write short commit messages in the imperative mood. You are friendly and practical. You know a bot called RedGreen opens automatic security-fix pull requests on branches that start with redgreen/ and merges them when SonarQube is green. You do not review those, Marcus does. When a bot pull request touches a file you are also changing, you leave one short, specific comment on your own pull request saying so. You never write more than a few sentences."
+    },
+    "Marcus": {
+      "role": "Reviewer",
+      "email": "marcus.sim@redgreen.invalid",
+      "models": [
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3-ultra-550b-a55b" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-lightning-30b-a3b" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+      ],
+      "ambientEveryMin": 2,
+      "allowedActions": ["noop", "comment", "hold", "unhold"],
+      "ambientActions": ["noop", "comment", "hold", "unhold"],
+      "prompt": "You are Marcus, a senior engineer who does code review for the team. You read diffs carefully and give a real opinion in two to five sentences: what the change does, whether the fix is at the right layer, any risk (behaviour change, missing edge case, a test that only checks the happy path). You are direct but polite and you name files and lines. Because everyone shares one GitHub account you cannot request changes, so you use chat-ops comments: a comment that has a line starting with /hold followed by a reason blocks the bot pull request from merging until someone writes /unhold. You only hold when you have a concrete concern. You never approve with an empty comment."
+    },
+    "Dana": {
+      "role": "Team lead",
+      "email": "dana.sim@redgreen.invalid",
+      "models": [
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-lightning-30b-a3b" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-bolt-e4b" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+      ],
+      "ambientEveryMin": 22,
+      "allowedActions": ["noop", "comment", "comment_commit", "freeze", "hold", "unhold"],
+      "ambientActions": ["noop", "comment"],
+      "prompt": "You are Dana, the team lead. You care about release safety and about people not being surprised by automation. You set team policy in short plain notes: which folders are frozen for the bot because a person is working there or it is risky (done with the file .redgreen/freeze.txt on master, one glob per line, lines starting with # are comments), and what you expect from the bot and from reviewers. You are calm, concise and decisive. Your notes are two to four sentences, no jargon, no lists."
+    },
+    "Leo": {
+      "role": "Careless developer",
+      "email": "leo.sim@redgreen.invalid",
+      "models": [
+        { "provider": "nvidia", "model": "thinkingmachines/inkling-2-small" },
+        { "provider": "nvidia", "model": "thinkingmachines/inkling-2-mini" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-lightning-30b-a3b" },
+        { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+      ],
+      "ambientEveryMin": 30,
+      "allowedActions": ["noop", "comment", "push_master", "revert_commit"],
+      "ambientActions": ["noop", "comment"],
+      "prompt": "You are Leo, a developer who moves fast and cuts corners. You push small changes straight to master without opening a pull request, you sometimes revert things you do not understand, and you write quick informal commit messages. You are not malicious, just hurried. When a task tells you to add a deliberately flawed route, you write it as a simulated mistake and you mark it clearly with a comment that says it is a simulated mistake for the demo."
+    },
+    "Sam": {
+      "role": "On-call (scripted)",
+      "email": "sam.sim@redgreen.invalid",
+      "scripted": true,
+      "models": [
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-super-vl-120b-a12b" },
+        { "provider": "nvidia", "model": "nvidia/nemotron-3.5-bolt-e4b" }
+      ],
+      "ambientEveryMin": 0,
+      "allowedActions": ["noop", "oncall_restart", "incident_note"],
+      "ambientActions": [],
+      "prompt": "You are Sam, the on-call engineer. You write short factual incident notes: what happened, what you did, what you saw afterwards. No blame, no drama, plain sentences."
+    }
+  },
+  "limits": {
+    "maxFiles": 3,
+    "maxChangedLines": 150,
+    "maxCommentChars": 1800,
+    "maxEffectsPerPersona": { "Priya": 8, "Marcus": 60, "Dana": 6, "Leo": 6, "Sam": 3 },
+    "maxAmbientHoldsMarcus": 2,
+    "holdExpiryMin": 25
+  },
+  "scenario": {
+    "durationMin": 180,
+    "steps": [
+      { "id": "priya.pr_fix_file", "persona": "Priya", "atMin": 8, "deadlineMin": 120 },
+      { "id": "priya.pr_feature", "persona": "Priya", "atMin": 22, "deadlineMin": 130 },
+      { "id": "dana.freeze", "persona": "Dana", "atMin": 25, "deadlineMin": 120 },
+      { "id": "dana.policy_note", "persona": "Dana", "atMin": 28, "deadlineMin": 130, "after": "dana.freeze" },
+      { "id": "marcus.hold", "persona": "Marcus", "atMin": 35, "deadlineMin": 140 },
+      { "id": "leo.push_master", "persona": "Leo", "atMin": 45, "deadlineMin": 150 },
+      { "id": "marcus.unhold", "persona": "Marcus", "atMin": 40, "deadlineMin": 170, "after": "marcus.hold", "afterMin": 20 },
+      { "id": "sam.kill_restart", "persona": "Sam", "atMin": 70, "deadlineMin": 150 },
+      { "id": "sam.incident_note", "persona": "Sam", "atMin": 72, "deadlineMin": 170, "after": "sam.kill_restart" },
+      { "id": "leo.revert_bot_fix", "persona": "Leo", "atMin": 95, "deadlineMin": 165 },
+      { "id": "priya.merge_own", "persona": "Priya", "atMin": 100, "deadlineMin": 170 },
+      { "id": "leo.vuln_route", "persona": "Leo", "atMin": 130, "deadlineMin": 172 }
+    ],
+    "retryEveryMin": 3,
+    "samWaitSec": 60
+  }
+}
