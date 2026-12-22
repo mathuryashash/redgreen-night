@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-t4", "ruleKey": "javascript:S2077", "file": "lib/files.mjs", "line": 6, "message": "Teammate demo: the base branch moved while SonarQube was judging, so the branch is updated and judged again.", "severity": "BLOCKER" },
+  "sonar": "ok", "modelRequests": { "red": 1, "fix": 1 }, "team": { "behind": "update" } }

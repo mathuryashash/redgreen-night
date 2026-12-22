@@ -12,6 +12,7 @@
     "oldSuite": { "command": "node", "args": ["D:/hackathons/nightshift/repo/scripts/run-expresscart-tests.mjs", "--modules-from", "D:/hackathons/nightshift/targets/expressCart-fork", "--old-suite"] }
   },
   "tirion": { "timeoutSec": 1200, "maxModelRequests": 60, "permissionMode": "fail-on-ask" },
+  "team": { "enabled": true, "holdLabel": "redgreen:hold", "freezeFile": ".redgreen/freeze.txt" },
   "patrolIntervalMs": 600000,
   "pollIntervalMs": 20000,
   "sonarTimeoutMs": 1200000,

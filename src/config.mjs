@@ -17,7 +17,7 @@ export const DEFAULTS = {
   projectKey: "mathuryashash_redgreen-night",
   sonarBase: "https://sonarcloud.io",
   limits: {
-    maxFindings: 10,
+    maxFindings: 12,
     maxModelRequests: 200,
     wallClockMs: 8 * 3600 * 1000,
     testTimeoutMs: 120_000
@@ -33,7 +33,9 @@ export const DEFAULTS = {
     attack: { command: "node", args: ["--test", "{file}"] },
     oldSuite: { command: "node", args: ["--test", "tests/*.test.mjs"] }
   },
-  dry: { stepDelayMs: 0 }
+  dry: { stepDelayMs: 0 },
+  // Team guards: respect open human pull requests, frozen paths, holds, and a base that moved (see team.mjs).
+  team: { enabled: true, holdLabel: "redgreen:hold", freezeFile: ".redgreen/freeze.txt" }
 };
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -49,7 +51,7 @@ export function parseArgs(argv) {
     const a = argv[i];
     if (!a.startsWith("--")) throw new Error(`unexpected argument ${a}`);
     const [k, inline] = a.slice(2).split("=");
-    const needsValue = !["dry-run", "live", "live-local", "i-understand-this-pushes"].includes(k);
+    const needsValue = !["dry-run", "live", "live-local", "i-understand-this-pushes", "no-team"].includes(k);
     flags[k] = needsValue ? (inline ?? argv[++i]) : true;
     if (needsValue && flags[k] === undefined) throw new Error(`--${k} needs a value`);
   }
@@ -69,6 +71,7 @@ export function buildConfig(flags = {}, fileConfig = {}) {
     cfg.liveLocal = true;
   }
   if (flags["dry-run"]) { cfg.dryRun = true; cfg.liveLocal = false; }
+  if (flags["no-team"]) cfg.team = { ...cfg.team, enabled: false };
   if (flags["only-rule"]) cfg.findingRules = String(flags["only-rule"]).split(",").filter(Boolean);
   if (flags["run-id"]) cfg.runId = flags["run-id"];
   if (flags["runs-dir"]) cfg.runsDir = flags["runs-dir"];

@@ -12,14 +12,14 @@ import { buildReport } from "../src/report.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url)); // decodes %20, so a clone under a folder with a space works
 
-test("dry run: seven findings, every gate path taken, nothing leaves the machine", { timeout: 240_000 }, () => {
+test("dry run: eleven findings (seven gate paths, four team guards), nothing leaves the machine", { timeout: 240_000 }, () => {
   const runsDir = mkdtempSync(join(tmpdir(), "rg-runs-"));
   const r = spawnSync(process.execPath, ["src/cli.mjs", "--dry-run", "--run-id", "it", "--runs-dir", runsDir, "--poll-interval-ms", "20", "--sonar-timeout-ms", "200"], { cwd: root, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   const { events, torn } = readLog(join(runsDir, "it", "run.jsonl"));
   assert.equal(torn, 0);
   const done = Object.fromEntries(events.filter((e) => e.type === "finding_done").map((e) => [e.findingId, e]));
-  assert.equal(Object.keys(done).length, 7);
+  assert.equal(Object.keys(done).length, 11);
   assert.equal(done["demo-f1"].outcome, "merged");
   assert.equal(done["demo-f2"].outcome, "merged");
   assert.deepEqual(done["demo-f3"].codes, ["ATTACK_PASSES_ON_BASE"]);
@@ -30,7 +30,17 @@ test("dry run: seven findings, every gate path taken, nothing leaves the machine
   assert.deepEqual(done["demo-f7"].codes, ["SONAR_STALE"]);
   // refused locally means nothing was "pushed", not even in dry-run notes
   const pushed = events.filter((e) => e.type === "step_finished" && e.step === "push_pr" && !/nothing pushed/.test(e.summary)).map((e) => e.findingId);
-  assert.deepEqual(pushed.sort(), ["demo-f1", "demo-f2", "demo-f6", "demo-f7"]);
+  assert.deepEqual(pushed.sort(), ["demo-f1", "demo-f2", "demo-f6", "demo-f7", "demo-t3", "demo-t4"]);
+  // team guards: a human PR and a frozen path are skipped before red, a hold is held with its PR open, a moved base is updated and merged
+  assert.equal(done["demo-t1"].outcome, "skipped");
+  assert.deepEqual(done["demo-t1"].codes, ["HUMAN_PR_OVERLAP"]);
+  assert.equal(done["demo-t2"].outcome, "skipped");
+  assert.deepEqual(done["demo-t2"].codes, ["FROZEN_PATH"]);
+  assert.equal(done["demo-t3"].outcome, "held");
+  assert.deepEqual(done["demo-t3"].codes, ["TEAM_HOLD"]);
+  assert.equal(done["demo-t4"].outcome, "merged");
+  assert.ok(events.some((e) => e.type === "branch_updated" && e.findingId === "demo-t4"));
+  assert.equal(events.filter((e) => e.type === "step_finished" && e.step === "red" && /attack test/.test(e.summary ?? "") && ["demo-t1", "demo-t2"].includes(e.findingId)).length, 0, "no red work for a skipped finding");
   assert.ok(events.every((e) => e.type !== "step_finished" || e.attempt === 1));
   const md = buildReport(events);
   assert.match(md, /DRY RUN/);

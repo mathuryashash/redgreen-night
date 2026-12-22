@@ -147,6 +147,52 @@ export function createDryAdapter(config, { log }) {
       };
     },
 
+    // ---------------------------------------------------------------- team guards, faked from fixtures
+    // Nothing leaves the machine. The "open pull requests" come from tests/fixtures/team/open-prs.json, the freeze
+    // file is read from the demo target's own git history, and holds and a moved base come from scenario.json
+    // ("team": { "hold": "label" | "comment", "behind": "update" | "conflict" }).
+    async listHumanPrs() {
+      const p = join(FIXTURES, "team", "open-prs.json");
+      return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : [];
+    },
+    async readFreezeFile(path) {
+      ensureTarget();
+      const r = git(target, ["show", `${config.baseBranch}:${path}`], { allowFail: true });
+      return r.status === 0 ? r.out : "";
+    },
+    async prSignals(f) {
+      await this.listFindingsIfNeeded();
+      const hold = scenarioOf(f.id).team?.hold;
+      if (hold === "label") return { labels: [config.team?.holdLabel ?? "redgreen:hold"], comments: [] };
+      if (hold === "comment") return { labels: [], comments: [{ body: "**Dana (simulated teammate):** /hold I want Marcus to look at this before it lands.", createdAt: "2026-01-01T00:00:00Z", author: "dana-sim" }] };
+      return { labels: [], comments: [] };
+    },
+    async commentOnce(key, { pullNumber, body }) {
+      const r = effectOnce(key, { action: "would comment on PR", dryRun: true, pullNumber, body });
+      await sleep(delay); // a kill here leaves the effect on disk with no checkpoint: the rerun must find it
+      return { duplicate: r.duplicate };
+    },
+    async prBehind(f, { headSha }) {
+      await this.listFindingsIfNeeded();
+      const mode = scenarioOf(f.id).team?.behind;
+      const prior = readEffects().find((e) => e.key === `update-branch:${f.id}`);
+      if (!mode) return { behind: false, behindBy: 0, headSha };
+      if (prior) return { behind: mode === "conflict", behindBy: mode === "conflict" ? 1 : 0, headSha: prior.ok ? prior.newHeadSha : headSha };
+      return { behind: true, behindBy: 2, headSha };
+    },
+    async branchUpdateStarted(f) {
+      return readEffects().some((e) => e.key === `update-branch:${f.id}`);
+    },
+    async updateBranch(f, { pullNumber, expectedHeadSha }) {
+      await this.listFindingsIfNeeded();
+      const conflict = scenarioOf(f.id).team?.behind === "conflict";
+      const newHeadSha = createHash("sha1").update(`${expectedHeadSha}:updated-from-base`).digest("hex");
+      const r = effectOnce(`update-branch:${f.id}`, { action: conflict ? "would call update-branch (merge conflict)" : "would call update-branch", dryRun: true, pullNumber, expectedHeadSha, ok: !conflict, newHeadSha: conflict ? null : newHeadSha });
+      await sleep(delay);
+      if (r.effect.ok) return { ok: true, duplicate: r.duplicate, headSha: r.effect.newHeadSha };
+      return { ok: false, conflict: true, duplicate: r.duplicate, detail: "dry run: the base branch changes the same lines, update-branch answered with a merge conflict", headSha: expectedHeadSha };
+    },
+
     async merge(f, { pullNumber }) {
       const r = effectOnce(`merge:${f.id}`, { action: "would squash-merge", dryRun: true, pullNumber });
       return { merged: false, dryRun: true, duplicate: r.duplicate };

@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-t2", "ruleKey": "javascript:S5332", "file": "lib/legacy/payments.mjs", "line": 30, "message": "Teammate demo: the file is on the team's freeze list.", "severity": "CRITICAL" },
+  "sonar": "ok", "modelRequests": { "red": 1, "fix": 1 } }

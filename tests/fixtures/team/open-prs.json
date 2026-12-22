@@ -1,0 +1,5 @@
+[
+  { "number": 41, "title": "[sim:Priya] Cart totals rewrite", "url": "https://github.com/example/shop/pull/41", "headRefName": "team/priya/cart-totals", "isDraft": false, "files": [{ "path": "lib/cart.mjs" }, { "path": "docs/cart.md" }] },
+  { "number": 44, "title": "[sim:Marcus] Docs typo pass", "url": "https://github.com/example/shop/pull/44", "headRefName": "team/marcus/docs-typos", "isDraft": false, "files": [{ "path": "README.md" }] },
+  { "number": 7, "title": "RedGreen Night: an earlier bot pull request", "url": "https://github.com/example/shop/pull/7", "headRefName": "redgreen/0badc0de", "isDraft": false, "files": [{ "path": "lib/files.mjs" }] }
+]

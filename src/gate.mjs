@@ -24,7 +24,12 @@ export const CODES = Object.freeze({
   SONAR_STALE: "SONAR_STALE",
   SONAR_PENDING: "SONAR_PENDING",
   SONAR_TIMEOUT: "SONAR_TIMEOUT",
-  BASE_MOVED_CONFLICT: "BASE_MOVED_CONFLICT"
+  BASE_MOVED_CONFLICT: "BASE_MOVED_CONFLICT",
+  // Team guards (see team.mjs). The first three are not gate verdicts on the fix, they are "a person comes first".
+  HUMAN_PR_OVERLAP: "HUMAN_PR_OVERLAP",
+  FROZEN_PATH: "FROZEN_PATH",
+  TEAM_HOLD: "TEAM_HOLD",
+  BASE_CONFLICT: "BASE_CONFLICT"
 });
 
 // Codes that mean "we never had a failing attack test", which is a different story in the report
@@ -64,7 +69,11 @@ const PLAIN_REASONS = {
   SONAR_MISSING: "SonarQube Cloud has no analysis for this change.",
   SONAR_STALE: "SonarQube Cloud analysed a different commit than the one we would merge.",
   SONAR_PENDING: "SonarQube Cloud analysis was still pending.",
-  SONAR_TIMEOUT: "SonarQube Cloud did not answer before the time limit."
+  SONAR_TIMEOUT: "SonarQube Cloud did not answer before the time limit.",
+  HUMAN_PR_OVERLAP: "A teammate has an open pull request that touches the same file, so I left this finding alone.",
+  FROZEN_PATH: "The file is listed in the team's freeze file, so I left this finding alone.",
+  TEAM_HOLD: "A teammate put a hold on this pull request, so it was not merged. It stays open.",
+  BASE_CONFLICT: "The base branch moved and the pull request could not be brought up to date without a conflict, so it was not merged."
 };
 
 export const plainReason = (code) => PLAIN_REASONS[code] ?? "Refused for an unknown reason.";

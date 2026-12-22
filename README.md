@@ -40,6 +40,7 @@ RedGreen Night is one Omega durable workflow per finding, run as a relay of name
 | Role | Who | Receives | Hands on |
 | --- | --- | --- | --- |
 | Scout | plain code | SonarQube Cloud findings | one finding |
+| Team guard | plain code | the finding, before red; the green pull request, before merge | go on, or skip, hold or refuse with a reason code |
 | Red agent | Tirion session | the finding | a committed attack test that fails on the base |
 | Fix agent | Tirion session, own git worktree | the failing test | a fix commit |
 | Gatekeeper | plain code | the fix commit | pass, or a reason code |
@@ -49,13 +50,26 @@ RedGreen Night is one Omega durable workflow per finding, run as a relay of name
 
 Only the Red agent and the Fix agent are models, and both are Tirion sessions. They are not Omega agents. Omega runs the relay and saves it after every step, but it does not run the models here: the workflow is made of plain tool steps and Omega had no model provider on this PC (see `docs/OMEGA_AND_TIRION_NOTES.md`). The role names are labels for the steps; the roles do not talk to each other freely. The workflow passes artifacts through saved step results, which is what lets a kill be survived. The same names are used by `npm run timeline`.
 
+## Working next to people
+
+A real team does not stop working while a bot patrols the repository, so RedGreen Night checks for people before it spends a model call or merges anything. All of this is plain code in the `team_guard` and `merge_guard` steps, saved and replayed like every other step. It is on by default and can be switched off with `team.enabled` in the config or `--no-team`.
+
+1. Open pull requests from people. Any open pull request whose head branch does not start with the bot's prefix (`redgreen/`) is a human one. If it changes the file a finding is about, the finding is skipped before the red step with `HUMAN_PR_OVERLAP` and the pull request number. Tirion is not called.
+2. Frozen paths. The file `.redgreen/freeze.txt` on the fresh base branch lists globs, one per line, `#` for comments. A finding in a matching file is skipped with `FROZEN_PATH`.
+3. Holds. After the SonarQube gate is green and before the merge, the bot's pull request is checked for the label `redgreen:hold` or for a `/hold` comment with no later `/unhold`. If there is one, nothing is merged, the outcome is `held` with `TEAM_HOLD`, the pull request stays open, and the bot leaves exactly one comment explaining why. The comment is keyed in the effect ledger and carries a marker, so a restart does not post it twice.
+4. A base that moved. If the pull request is behind the base branch, the bot calls GitHub's update-branch once, waits for SonarQube to judge the new head commit, and merges only that commit. If the update fails or conflicts, it refuses with `BASE_CONFLICT` and leaves the pull request open.
+
+Patrol also notices a merged finding that comes back (same rule and file, a line within three lines, a new SonarQube key). It logs `finding_reopened` with the earlier pull request number and processes the finding again. The morning report has a "Team signals" section listing what was skipped, held, updated or reopened, with links to the pull requests. The dry run shows two skips, one hold and one branch update on fixtures. That is a demo of the plumbing; the checks against GitHub are exercised in the tests with a fake `gh`.
+
+A held pull request is left for people: once the finding is recorded as held, the run does not come back to merge it after an `/unhold`.
+
 ## Run it
 
 Needs Node 22.18 or newer. Windows 11 is the tested platform.
 
 ```
 npm ci                        # or npm install
-npm test                      # unit and integration tests (node --test), 128 tests, about 3 minutes
+npm test                      # unit and integration tests (node --test), 153 tests, about 4 minutes
 npm run dry-run               # whole pipeline on the built-in demo target, nothing leaves the machine (about 1 minute)
 npm run report                # builds MORNING_REPORT.md from the latest run's log
 npm run timeline -- runs/night-3/run.jsonl   # readable table of a run: who did what, when, which log line

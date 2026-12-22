@@ -14,7 +14,7 @@ if (!file) { console.error("usage: node scripts/timeline.mjs <run.jsonl> [--out 
 
 // Who does each step. Same table as the README "What the agents do".
 const ROLE = {
-  fetch: "Scout (plain code)", red: "Red agent (Tirion)", fix: "Fix agent (Tirion)", local_gate: "Gatekeeper (plain code)",
+  fetch: "Scout (plain code)", team_guard: "Team guard (plain code)", merge_guard: "Team guard (plain code)", red: "Red agent (Tirion)", fix: "Fix agent (Tirion)", local_gate: "Gatekeeper (plain code)",
   push_pr: "Courier (plain code)", poll_sonar: "SonarQube PR gate", decide: "Referee (plain code)", record: "Scribe (plain code)"
 };
 

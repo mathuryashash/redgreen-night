@@ -1,0 +1,4 @@
+# Paths the night shift must not touch. One glob per line.
+# Money code needs a person.
+lib/legacy/**
+*.sql

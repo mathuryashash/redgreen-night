@@ -11,6 +11,8 @@ import { createHash } from "node:crypto";
 import { NOT_FOUND, safeSpawnSync } from "../safe-exec.mjs";
 import { changedFilesSince, commitAll, ensureWorktree, git, removeWorktree, revParse } from "../git.mjs";
 import { createSonarClient } from "../sonar.mjs";
+import { createEffects } from "../effects.mjs";
+import { BOT_MARKER } from "../team.mjs";
 import { runTests } from "../testrun.mjs";
 import { buildTirionArgs, fixPrompt, readTirionResult, redPrompt, resultFilePath, runTirion } from "../tirion.mjs";
 
@@ -39,8 +41,9 @@ export function defaultExec(command, args, { cwd } = {}) {
   return { status: r.status, stdout: (r.stdout ?? "").trim(), stderr: (r.stderr ?? "").trim() };
 }
 
-export function createLiveAdapter(config, { log, exec = defaultExec, tirion = runTirion, sonar, removeWt = removeWorktree, gitFn = git } = {}) {
+export function createLiveAdapter(config, { log, exec = defaultExec, tirion = runTirion, sonar, removeWt = removeWorktree, gitFn = git, wait = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const repo = config.targetRepoPath;
+  const effects = createEffects(config.runDir);
   const client = sonar ?? createSonarClient({ projectKey: config.projectKey, base: config.sonarBase, token: process.env.SONAR_TOKEN });
   const gh = (args, cwd = repo) => {
     const r = exec("gh", args, { cwd });
@@ -79,6 +82,8 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
     log.emit("tirion_run", { findingId: f.id, role, exitCode: r.code, outcome: result?.outcome ?? null, modelSteps: result?.modelRequests ?? null, attemptKey });
     return { exitCode: r.code, modelRequests: result?.modelRequests ?? 1 };
   }
+
+  const prHead = (n) => JSON.parse(gh(["pr", "view", String(n), "--json", "headRefOid,headRefName,baseRefName"]));
 
   return {
     kind: "live",
@@ -167,6 +172,68 @@ export function createLiveAdapter(config, { log, exec = defaultExec, tirion = ru
       const number = Number(/\/pull\/(\d+)/.exec(url)?.[1]);
       if (!Number.isInteger(number)) throw new Error(`could not read PR number from: ${url}`);
       return { pullNumber: number, headSha, url, duplicate: false };
+    },
+
+    // ---------------------------------------------------------------- team guards (read-only, then two keyed effects)
+    // Open pull requests with the files they touch. The orchestrator decides which of them are human.
+    async listHumanPrs() {
+      return JSON.parse(gh(["pr", "list", "--state", "open", "--limit", "100", "--json", "number,title,url,headRefName,isDraft,files"]) || "[]");
+    },
+    // The freeze file as it is on the fresh base branch, or "" when the branch has none.
+    async readFreezeFile(path) {
+      gitFn(repo, ["fetch", "origin", config.baseBranch]);
+      const r = gitFn(repo, ["show", `origin/${config.baseBranch}:${path}`], { allowFail: true });
+      return r.status === 0 ? r.out : "";
+    },
+    async prSignals(f, { pullNumber }) {
+      const v = JSON.parse(gh(["pr", "view", String(pullNumber), "--json", "labels,comments"]));
+      return { labels: (v.labels ?? []).map((l) => l.name), comments: (v.comments ?? []).map((c) => ({ body: c.body, createdAt: c.createdAt, author: c.author?.login })) };
+    },
+    // One comment per key. The body carries a marker with the key, so a restart that lost the local record
+    // still finds the comment on GitHub and does not post a second one.
+    async commentOnce(key, { pullNumber, body }) {
+      if (effects.find(key)?.done) return { duplicate: true };
+      const marker = `${BOT_MARKER}:${key} -->`;
+      const v = JSON.parse(gh(["pr", "view", String(pullNumber), "--json", "comments"]));
+      const posted = (v.comments ?? []).some((c) => String(c.body ?? "").includes(marker));
+      if (!posted) gh(["pr", "comment", String(pullNumber), "--body", body.includes(marker) ? body : `${marker}
+${body}`]);
+      effects.record(key, { action: "comment on PR", pullNumber, done: true, foundOnGithub: posted });
+      return { duplicate: posted };
+    },
+    // Is the PR behind its base? Also returns the head it has right now.
+    async prBehind(f, { pullNumber }) {
+      const v = prHead(pullNumber);
+      const behindBy = Number(gh(["api", `repos/{owner}/{repo}/compare/${v.baseRefName}...${v.headRefOid}`, "--jq", ".behind_by"]));
+      if (!Number.isFinite(behindBy)) throw new Error(`could not read behind_by for PR ${pullNumber}`);
+      return { behind: behindBy > 0, behindBy, headSha: v.headRefOid };
+    },
+    // Has an update of this PR's branch been started before? (Intent is written before the call.)
+    async branchUpdateStarted(f) {
+      return Boolean(effects.find(`update-branch:${f.id}`));
+    },
+    // PUT pulls/{n}/update-branch, once. The call is guarded by expected_head_sha. A rerun that finds the head
+    // already different from the one the intent was written for knows the call landed and does not repeat it.
+    async updateBranch(f, { pullNumber, expectedHeadSha }) {
+      const key = `update-branch:${f.id}`;
+      const prior = effects.find(key);
+      if (prior && prior.expectedHeadSha !== expectedHeadSha) return { ok: true, duplicate: true, headSha: expectedHeadSha };
+      if (!prior) effects.record(key, { action: "update PR branch from base", pullNumber, expectedHeadSha });
+      const r = exec("gh", ["api", "-X", "PUT", `repos/{owner}/{repo}/pulls/${pullNumber}/update-branch`, "-f", `expected_head_sha=${expectedHeadSha}`], { cwd: repo });
+      if (r.status !== 0) {
+        const detail = `${r.stderr}
+${r.stdout}`.trim();
+        effects.record(`${key}:result`, { ok: false, detail });
+        return { ok: false, conflict: /conflict|422/i.test(detail), detail, headSha: expectedHeadSha };
+      }
+      // GitHub answers 202 and makes the merge commit a moment later. Wait for the head to change.
+      for (let i = 0; i < 30; i += 1) {
+        const head = prHead(pullNumber).headRefOid;
+        if (head !== expectedHeadSha) { effects.record(`${key}:result`, { ok: true, headSha: head }); return { ok: true, duplicate: false, headSha: head }; }
+        await wait(2000);
+      }
+      effects.record(`${key}:result`, { ok: false, detail: "head did not change within 60 s" });
+      return { ok: false, conflict: false, detail: "update-branch was accepted but the head did not change within 60 s", headSha: expectedHeadSha };
     },
 
     async snapshot(f, { headSha, pullNumber }) {

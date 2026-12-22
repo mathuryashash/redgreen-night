@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-t3", "ruleKey": "javascript:S5247", "file": "lib/render.mjs", "line": 2, "message": "Teammate demo: the fix is good, a teammate put the pull request on hold.", "severity": "CRITICAL" },
+  "sonar": "ok", "modelRequests": { "red": 1, "fix": 1 }, "team": { "hold": "label" } }

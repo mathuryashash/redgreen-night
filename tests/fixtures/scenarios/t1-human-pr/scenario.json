@@ -1,0 +1,2 @@
+{ "finding": { "id": "demo-t1", "ruleKey": "javascript:S5042", "file": "lib/cart.mjs", "line": 12, "message": "Teammate demo: a human pull request (#41) already touches this file.", "severity": "MAJOR" },
+  "sonar": "ok", "modelRequests": { "red": 1, "fix": 1 } }

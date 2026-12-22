@@ -55,6 +55,13 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
   out.push(`| Refused by the gate | ${outcomes.refused.length} |`);
   out.push(`| Could not prove | ${outcomes.could_not_prove.length} |`);
   out.push(`| Errored | ${outcomes.error.length} |`);
+  const teamChecks = by("team_check");
+  const reopened = by("finding_reopened");
+  if (teamChecks.length || (outcomes.skipped ?? []).length || (outcomes.held ?? []).length) {
+    out.push(`| Skipped for a teammate (open pull request or frozen path) | ${(outcomes.skipped ?? []).length} |`);
+    out.push(`| Held for a teammate (pull request left open) | ${(outcomes.held ?? []).length} |`);
+  }
+  if (reopened.length) out.push(`| Reopened (merged before, back again) | ${reopened.length} |`);
   out.push(`| Started but not finished | ${notRun.length} |`);
   const limit = by("limit_reached");
   for (const l of limit) out.push(`\nLimit reached: ${l.limit} ${l.value ?? ""} ${l.notRun ? `(${l.notRun} findings not attempted)` : ""} ${L(l)}`);
@@ -94,6 +101,27 @@ export function buildReport(events, { torn = 0, logName = "run.jsonl" } = {}) {
     const s = startEv(id);
     return `**${clean(s?.ruleKey ?? "?")}** in \`${clean(s?.file ?? "?")}${s?.sourceLine ? `:${s.sourceLine}` : ""}\` (${id}) ${L(s)}`;
   };
+
+  const prLink = (n, url) => (n ? (url ? `[PR #${n}](${url})` : `PR #${n}`) : "an earlier pull request (number not in the log)");
+
+  // ---- team signals (only when the team guard or patrol wrote something, so older reports stay as they were)
+  if (teamChecks.length || reopened.length) {
+    const results = (r) => teamChecks.filter((e) => e.result === r);
+    const updates = by("branch_updated");
+    out.push("## Team signals");
+    out.push("");
+    out.push(`- Team guard checks logged: ${teamChecks.length} (clear ${results("clear").length}, skipped ${results("skipped").length}, held ${results("held").length}, refused ${results("refused").length}, branch updated ${results("updated").length}). Reopened findings: ${reopened.length}.`);
+    for (const e of results("skipped")) out.push(`- Skipped: ${head(e.findingId)}. ${e.code}: ${clean(e.detail)}${e.prNumber ? `, see ${prLink(e.prNumber, e.prUrl)}` : ""}. Tirion was not called. ${L(e)}`);
+    for (const e of results("held")) {
+      const dn = done.get(e.findingId);
+      out.push(`- Held: ${head(e.findingId)}. ${e.code}: ${clean(e.detail)}. ${prLink(e.prNumber, e.prUrl ?? dn?.prUrl)} was left open with one comment from me, and I did not merge it. ${L(e)}`);
+    }
+    for (const e of updates) out.push(`- Branch updated: ${head(e.findingId)}. The base moved, so ${prLink(e.pullNumber, done.get(e.findingId)?.prUrl)} was brought up to date once (${String(e.from).slice(0, 7)} to ${String(e.to).slice(0, 7)}) and SonarQube was asked again for the new commit. ${L(e)}`);
+    for (const e of results("refused")) out.push(`- Refused at merge time: ${head(e.findingId)}. ${e.code}: ${clean(e.detail)}. ${prLink(e.prNumber, e.prUrl)} is still open. ${L(e)}`);
+    for (const e of reopened) out.push(`- Reopened: ${clean(e.ruleKey)} in \`${clean(e.file)}${e.sourceLine ? `:${e.sourceLine}` : ""}\` (${e.findingId}) is back after it was merged earlier in ${prLink(e.earlierPullNumber, e.earlierPrUrl)} (${e.earlierFindingId}). It was processed again. ${L(e)}`);
+    if (!results("skipped").length && !results("held").length && !updates.length && !reopened.length) out.push("- No teammate got in the way this run.");
+    out.push("");
+  }
 
   // ---- fixed
   out.push(dry ? "## Fixed (would merge, dry run)" : "## Fixed and merged");

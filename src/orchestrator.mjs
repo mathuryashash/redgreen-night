@@ -17,9 +17,12 @@ import {
 import { CODES, evaluateFinal, plainReason, evaluateLocal, evaluateRed } from "./gate.mjs";
 import { classifySonar } from "./sonar.mjs";
 import { createLog, readLog, summariseState } from "./log.mjs";
-import { knownFrom, remainingSleepMs, selectNew } from "./patrol.mjs";
+import { knownFrom, remainingSleepMs, reopenedFindings, selectNew } from "./patrol.mjs";
+import { frozenBy, holdCommentBody, holdState, humanOverlap, parseFreeze } from "./team.mjs";
 
-export const STEPS = ["red", "fix", "local_gate", "push_pr", "poll_sonar", "decide", "record"];
+// team_guard runs before red (a person's work comes first). merge_guard runs after the SonarQube gate and before decide.
+// Both belong to the team-guard role. Without team support in the adapter, or with team.enabled false, they pass through.
+export const STEPS = ["team_guard", "red", "fix", "local_gate", "push_pr", "poll_sonar", "merge_guard", "decide", "record"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ------------------------------------------------------------------ ledger
@@ -125,6 +128,8 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   }
 
   const terminalOf = (id) => {
+    const tg = ledger.read(id, "team_guard");
+    if (tg?.blocked) return { stage: "team_guard", verdict: refusal(tg.code) };
     const red = ledger.read(id, "red");
     if (red && red.verdict.decision !== "proved") return { stage: "red", verdict: red.verdict };
     const gate = ledger.read(id, "local_gate");
@@ -144,8 +149,58 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   }
   const refusal = (code) => ({ decision: "refuse", codes: [code], reasons: [{ code, plain: plainReason(code) }] });
 
+  // A log line that a rerun of the same step must not write twice.
+  const emitOnce = (type, fields, same) => {
+    if (readLog(logFile).events.some((e) => e.type === type && e.findingId === fields.findingId && same(e))) return;
+    log.emit(type, fields);
+  };
+  const teamOn = () => Boolean(config.team?.enabled);
+
+  // Waits for the SonarQube Cloud PR gate on one exact commit. Used after the push and again after update-branch.
+  async function pollGate(id, f, { headSha, pullNumber, extra = {} }) {
+    const started = Date.now();
+    let snap;
+    let verdict;
+    for (let attempt = 1; ; attempt += 1) {
+      snap = await adapter.snapshot(f, { headSha, pullNumber, attempt });
+      verdict = classifySonar({ ...snap, timedOut: false });
+      log.emit("sonar_poll", { findingId: id, attempt, state: verdict.state, detail: verdict.detail, ...extra });
+      if (verdict.state === "ok" || verdict.state === "error") break;
+      if (Date.now() - started >= config.sonarTimeoutMs) {
+        verdict = classifySonar({ ...snap, timedOut: true });
+        break;
+      }
+      await sleep(config.pollIntervalMs);
+    }
+    const timedOut = verdict.state !== "ok" && verdict.state !== "error";
+    return { sonar: { ...snap, timedOut }, state: verdict.state, detail: verdict.detail };
+  }
+
   const impl = {
+    // Team guard, before red: a person's open pull request or a frozen path comes first. No Tirion call in either case.
+    async team_guard(id) {
+      if (!teamOn() || typeof adapter.listHumanPrs !== "function") return { blocked: false, checked: false, summary: "team guard off or not supported by this adapter" };
+      const f = findings.get(id);
+      const prs = await adapter.listHumanPrs();
+      const pr = humanOverlap(prs, f.file, config.branchPrefix);
+      let block = null;
+      if (pr) {
+        block = { code: CODES.HUMAN_PR_OVERLAP, prNumber: pr.number, prUrl: pr.url ?? null, detail: `open pull request #${pr.number} (${pr.headRefName}) touches ${f.file}` };
+      } else {
+        const globs = parseFreeze(await adapter.readFreezeFile(config.team.freezeFile));
+        const hit = frozenBy(globs, f.file);
+        if (hit) block = { code: CODES.FROZEN_PATH, detail: `${f.file} matches "${hit}" in ${config.team.freezeFile} on ${config.baseBranch}` };
+      }
+      const same = (e) => e.phase === "before_red";
+      if (block) {
+        emitOnce("team_check", { findingId: id, phase: "before_red", result: "skipped", code: block.code, detail: block.detail, prNumber: block.prNumber ?? null, prUrl: block.prUrl ?? null }, same);
+        return { blocked: true, outcome: "skipped", ...block, summary: `skipped before red: ${block.code} (${block.detail}); Tirion was not called` };
+      }
+      emitOnce("team_check", { findingId: id, phase: "before_red", result: "clear", code: null, detail: `no open human pull request on ${f.file}, not in ${config.team.freezeFile}` }, same);
+      return { blocked: false, checked: true, summary: "no human pull request on this file, path not frozen" };
+    },
     async red(id) {
+      if (terminalOf(id)) return { skipped: true, summary: "skipped by the team guard" };
       const f = findings.get(id);
       const prep = await adapter.prepare(f);
       const w = await adapter.writeRed(f, prep.worktree);
@@ -211,25 +266,57 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       const f = findings.get(id);
       if (config.liveLocal) return { sonar: null, state: "skipped", detail: "live-local run: SonarQube Cloud was not asked", summary: "SonarQube PR gate: SKIPPED (live-local, nothing was pushed)" };
       const pr = ledger.read(id, "push_pr");
-      const started = Date.now();
-      let snap;
-      let verdict;
-      for (let attempt = 1; ; attempt += 1) {
-        snap = await adapter.snapshot(f, { headSha: pr.headSha, pullNumber: pr.pullNumber, attempt });
-        verdict = classifySonar({ ...snap, timedOut: false });
-        log.emit("sonar_poll", { findingId: id, attempt, state: verdict.state, detail: verdict.detail });
-        if (verdict.state === "ok" || verdict.state === "error") break;
-        if (Date.now() - started >= config.sonarTimeoutMs) {
-          verdict = classifySonar({ ...snap, timedOut: true });
-          break;
-        }
-        await sleep(config.pollIntervalMs);
+      const r = await pollGate(id, f, { headSha: pr.headSha, pullNumber: pr.pullNumber });
+      return { ...r, summary: `SonarQube PR gate: ${r.state} (${r.detail})` };
+    },
+    // Team guard, before merge (after the SonarQube gate): a hold stops the merge, a moved base is merged in and judged again.
+    async merge_guard(id) {
+      if (!teamOn() || typeof adapter.prSignals !== "function") return { blocked: false, checked: false, summary: "team guard off or not supported by this adapter" };
+      if (terminalOf(id) || config.liveLocal) return { blocked: false, checked: false, summary: "no pull request to guard" };
+      const poll = ledger.read(id, "poll_sonar");
+      if (poll?.state !== "ok") return { blocked: false, checked: false, summary: `SonarQube gate is ${poll?.state ?? "unknown"}, not green; nothing to guard` };
+      const f = findings.get(id);
+      const pr = ledger.read(id, "push_pr");
+      const prUrl = pr.url ?? null;
+      const check = (fields) => emitOnce("team_check", { findingId: id, phase: "before_merge", prNumber: pr.pullNumber, prUrl, ...fields }, (e) => e.phase === "before_merge");
+
+      // (2) hold: label or an unresolved /hold comment
+      const hold = holdState(await adapter.prSignals(f, { pullNumber: pr.pullNumber }), config.team.holdLabel);
+      if (hold.held) {
+        const key = `hold-comment:${id}`;
+        const c = await adapter.commentOnce(key, { pullNumber: pr.pullNumber, body: holdCommentBody({ key, holdLabel: config.team.holdLabel, reason: hold.via === "label" ? `label ${config.team.holdLabel}` : "a /hold comment" }) });
+        check({ result: "held", code: CODES.TEAM_HOLD, detail: hold.detail });
+        return { blocked: true, outcome: "held", code: CODES.TEAM_HOLD, detail: hold.detail, via: hold.via, commented: !c.duplicate, summary: `held: ${hold.detail}; pull request left open, ${c.duplicate ? "explaining comment already there" : "one explaining comment posted"}` };
       }
-      const timedOut = verdict.state !== "ok" && verdict.state !== "error";
-      return { sonar: { ...snap, timedOut }, state: verdict.state, detail: verdict.detail, summary: `SonarQube PR gate: ${verdict.state} (${verdict.detail})` };
+
+      // (3) base moved: update the branch once, then wait for the SonarQube gate on the new head
+      const info = await adapter.prBehind(f, { pullNumber: pr.pullNumber, headSha: pr.headSha });
+      const started = typeof adapter.branchUpdateStarted === "function" ? await adapter.branchUpdateStarted(f) : false;
+      if (!info.behind && !started) {
+        check({ result: "clear", code: null, detail: "no hold, branch is up to date with the base" });
+        return { blocked: false, checked: true, summary: "no hold, branch up to date with the base" };
+      }
+      const up = await adapter.updateBranch(f, { pullNumber: pr.pullNumber, expectedHeadSha: info.headSha });
+      if (!up.ok) {
+        const detail = `update-branch failed: ${String(up.detail ?? "no detail").split("\n")[0]}`;
+        check({ result: "refused", code: CODES.BASE_CONFLICT, detail });
+        return { blocked: true, outcome: "refused", code: CODES.BASE_CONFLICT, detail, summary: `refused: ${detail}` };
+      }
+      log.emit("branch_updated", { findingId: id, pullNumber: pr.pullNumber, from: info.headSha, to: up.headSha, duplicate: Boolean(up.duplicate) });
+      const r = await pollGate(id, f, { headSha: up.headSha, pullNumber: pr.pullNumber, extra: { headSha: up.headSha, repoll: true } });
+      check({ result: "updated", code: null, detail: `base had moved; branch updated to ${up.headSha.slice(0, 7)}, SonarQube gate asked again: ${r.state}` });
+      return { blocked: false, checked: true, updated: true, headSha: up.headSha, ...r, summary: `branch was behind the base, updated to ${up.headSha.slice(0, 7)}; SonarQube PR gate on the new head: ${r.state} (${r.detail})` };
     },
     async decide(id) {
       const f = findings.get(id);
+      const early = ledger.read(id, "team_guard");
+      const late = ledger.read(id, "merge_guard");
+      for (const g of [early, late]) {
+        if (g?.blocked) {
+          const decision = g.outcome === "held" ? "held" : g.outcome === "skipped" ? "skipped" : "refuse";
+          return { decision, codes: [g.code], reasons: [{ code: g.code, plain: plainReason(g.code), detail: g.detail }], merged: null, summary: `${decision}: ${g.code} (${g.detail})` };
+        }
+      }
       const red = ledger.read(id, "red");
       const gate = ledger.read(id, "local_gate");
       const pushed = ledger.read(id, "push_pr");
@@ -243,7 +330,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
         verdict = evaluateFinal({
           baseAttack: red.baseAttack, fixedAttack: regate?.fixedAttack ?? gate.fixedAttack, oldSuite: regate?.oldSuite ?? gate.oldSuite,
           changedFiles: regate?.changedFiles ?? ledger.read(id, "fix").changedFiles, baselineFailingTests: baselineOf(id), policy: config.policy,
-          sonar: ledger.read(id, "poll_sonar").sonar
+          sonar: late?.updated ? late.sonar : ledger.read(id, "poll_sonar").sonar
         });
       }
       let merged = null;
@@ -253,7 +340,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       }
       if (verdict.merge) {
         const pr = ledger.read(id, "push_pr");
-        merged = await adapter.merge(f, { pullNumber: pr.pullNumber, headSha: pr.headSha });
+        merged = await adapter.merge(f, { pullNumber: pr.pullNumber, headSha: late?.updated ? late.headSha : pr.headSha });
       }
       return {
         decision: verdict.decision, codes: verdict.codes, reasons: verdict.reasons, merged,
@@ -264,7 +351,9 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       const d = ledger.read(id, "decide");
       const outcome = { merge: "merged", refuse: "refused", local_pass_sonar_skipped: "local_pass_sonar_skipped" }[d.decision] ?? d.decision;
       if (!readLog(logFile).events.some((e) => e.type === "finding_done" && e.findingId === id)) {
-        log.emit("finding_done", { findingId: id, outcome, dryRun: config.dryRun, codes: d.codes, reasons: d.reasons.map((r) => r.plain) });
+        const pushed = ledger.read(id, "push_pr");
+        const prRef = pushed?.pullNumber ? { pullNumber: pushed.pullNumber, ...(pushed.url ? { prUrl: pushed.url } : {}) } : {};
+        log.emit("finding_done", { findingId: id, outcome, dryRun: config.dryRun, codes: d.codes, reasons: d.reasons.map((r) => r.plain), ...prRef });
       }
       return { outcome, summary: `recorded ${outcome}` };
     }
@@ -323,7 +412,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   if (typeof adapter.listFindingsIfNeeded === "function") await adapter.listFindingsIfNeeded();
 
   // ---- the loop
-  const counts = { merged: 0, refused: 0, could_not_prove: 0, error: 0, local_pass_sonar_skipped: 0 };
+  const counts = { merged: 0, refused: 0, could_not_prove: 0, error: 0, local_pass_sonar_skipped: 0, skipped: 0, held: 0 };
   let stopped = null;
   const order = fetched.findings.slice(0, config.limits.maxFindings);
   if (fetched.findings.length > order.length) log.emit("limit_reached", { limit: "maxFindings", value: config.limits.maxFindings, notRun: fetched.findings.length - order.length });
@@ -332,7 +421,7 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
   async function processFinding(f) {
     const doneNow = readLog(logFile).events;
     const done = doneNow.find((e) => e.type === "finding_done" && e.findingId === f.id);
-    if (done) { counts[done.outcome === "merged" ? "merged" : done.outcome] += 1; return null; }
+    if (done) { counts[done.outcome] = (counts[done.outcome] ?? 0) + 1; return null; }
 
     const used = doneNow.filter((e) => e.type === "step_finished").reduce((n, e) => n + (e.modelRequests ?? 0), 0);
     if (used >= config.limits.maxModelRequests) return { limit: "maxModelRequests", value: config.limits.maxModelRequests, used };
@@ -395,9 +484,15 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
       // Ledgered: a restart in the middle of the cycle works on the same list.
       const found = await runStep("_patrol", `fetch_${cycle}`, async () => {
         const list = await adapter.listFindings();
-        const fresh = selectNew(list, knownFrom(readLog(logFile).events, fetched.findings));
-        return { findings: fresh, seen: list.length, summary: `patrol ${cycle}: ${list.length} findings fetched, ${fresh.length} new` };
+        const evs = readLog(logFile).events;
+        const known = knownFrom(evs, fetched.findings);
+        // A merged finding that comes back under a new id is processed again, and said so.
+        const back = teamOn() ? reopenedFindings(list, evs, known) : [];
+        const fresh = selectNew(list, known, new Set(back.map((r) => r.finding.id)));
+        const reopened = back.filter((r) => fresh.some((f) => f.id === r.finding.id)).map((r) => ({ findingId: r.finding.id, ruleKey: r.finding.ruleKey, file: r.finding.file, sourceLine: r.finding.line ?? null, earlierFindingId: r.earlier.findingId, earlierSourceLine: r.earlier.sourceLine, earlierPullNumber: r.earlier.pullNumber, earlierPrUrl: r.earlier.prUrl }));
+        return { findings: fresh, reopened, seen: list.length, summary: `patrol ${cycle}: ${list.length} findings fetched, ${fresh.length} new${reopened.length ? `, ${reopened.length} reopened` : ""}` };
       });
+      for (const r of found.reopened ?? []) emitOnce("finding_reopened", { findingId: r.findingId, cycle, ...r }, () => true);
       const report = { cycle, fetched: found.seen, newFindings: found.findings.length, findingIds: found.findings.map((f) => f.id) };
       if (!readLog(logFile).events.some((e) => e.type === "patrol_cycle" && e.cycle === cycle)) log.emit("patrol_cycle", report);
 

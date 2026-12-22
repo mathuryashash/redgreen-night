@@ -17,9 +17,9 @@ async function findingIds(t, findingRules) {
   return found.map((f) => f.id);
 }
 
-test("dry listFindings: no findingRules returns all seven findings", async (t) => {
+test("dry listFindings: no findingRules returns all eleven findings", async (t) => {
   for (const rules of [null, []]) {
-    assert.deepEqual(await findingIds(t, rules), ["demo-f1", "demo-f2", "demo-f3", "demo-f4", "demo-f5", "demo-f6", "demo-f7"]);
+    assert.deepEqual(await findingIds(t, rules), ["demo-f1", "demo-f2", "demo-f3", "demo-f4", "demo-f5", "demo-f6", "demo-f7", "demo-t1", "demo-t2", "demo-t3", "demo-t4"]);
   }
 });
 
