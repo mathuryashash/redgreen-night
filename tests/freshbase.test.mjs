@@ -186,3 +186,16 @@ test("orchestrator: a rebase that breaks the gate is refused and not pushed", as
   assert.ok(done.codes.includes("ATTACK_STILL_FAILS"));
   assert.ok(!o2.calls.some((c) => c.startsWith("push@")));
 });
+
+test("orchestrator: after a rebase our own attack test is not counted as a changed file (team-2 bug)", async (t) => {
+  const o = orch(t, {
+    sync: { moved: true, rebased: true, conflict: false, baseSha: "base1", headSha: "fix2bbbbbbb" },
+    adapterExtra: {
+      async writeRed() { return { testPath: "test/specs/redgreen_x.js", redSha: "red", modelRequests: 1 }; },
+      changedFiles(wt, base) { return base === "base1" ? ["test/specs/redgreen_x.js", "lib/a.mjs"] : ["lib/a.mjs"]; }
+    }
+  });
+  await o.run();
+  const done = o.events("finding_done")[0];
+  assert.equal(done.outcome, "merged", JSON.stringify(done));
+});

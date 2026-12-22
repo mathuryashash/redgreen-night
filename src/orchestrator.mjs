@@ -249,7 +249,10 @@ export async function runOrchestrator({ config, adapter, log: injectedLog, onSte
         if (sync.rebased) {
           // The code changed under the fix: run the local gate again, against the fresh base.
           headSha = sync.headSha;
-          const changed = adapter.changedFiles(red.worktree, sync.baseSha);
+          // Diff against the new base, minus our own red commit: the attack test is ours, not part of the fix
+          // (without this every rebased fix was refused as FORBIDDEN_FILES; found live in team-2).
+          const norm = (p) => String(p).replace(/\\/g, "/");
+          const changed = adapter.changedFiles(red.worktree, sync.baseSha).filter((p) => norm(p) !== norm(red.testPath));
           const fixedAttack = await adapter.runAttack(red.worktree, red.testPath);
           const oldSuite = await adapter.runOldSuite(red.worktree);
           const baselineFailingNow = await baselineFor(sync.baseSha);
