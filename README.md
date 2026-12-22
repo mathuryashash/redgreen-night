@@ -2,15 +2,16 @@
 
 Overnight agents that fix only the security issues they can prove: a failing attack test first, a Tirion fix, and a plain-code gate (attack test green, old tests green, SonarQube Cloud gate passing). Built for WeMakeDevs Night Shift (17-23 Dec 2026).
 
-Status: entry for WeMakeDevs Night Shift. The full `--live` pipeline (fetch, red, fix, local gate, push, pull request, SonarQube Cloud pull request gate, merge) has run for real against [our fork of expressCart](https://github.com/mathuryashash/expressCart) in three long runs:
+Status: entry for WeMakeDevs Night Shift. The full `--live` pipeline (fetch, red, fix, local gate, push, pull request, SonarQube Cloud pull request gate, merge) has run for real against [our fork of expressCart](https://github.com/mathuryashash/expressCart) in four long runs:
 
 | Run | Length | What it showed | Result |
 | --- | --- | --- | --- |
 | `night-3` | 7.00 h, 18 patrol cycles, one process, no restart | a long patrol run, and a real bug (see "Patrol mode") | merged 6, refused 18, could not prove 3, error 7 |
 | `night-4` | 3.13 h | a live pull-the-plug: killed with `taskkill /F /T` in the middle of a fix, then resumed | merged 1, refused 7 (all `SONAR_STALE`, a closed-pull-request reuse bug, fixed), could not prove 3 |
 | `night-5` | 2.50 h, 4 patrol cycles | the same code after both fixes | merged 10, refused 8, could not prove 3 |
+| `team-2` | 7.00 h wall clock (includes a 3.6 h outage), 4 patrol cycles | a team night: simulated teammates working in the repo, a hold, a freeze, a kill and a resume (see "Team night (team-2)") | merged 4, refused 3, could not prove 4, error 1, held 1 |
 
-18 pull requests are merged on the fork: #1 from the earlier short run `live-check-3`, plus 6 (night-3), 1 (night-4) and 10 (night-5). Each was merged only after the SonarQube Cloud pull request gate was green for that exact commit. 4 pull requests (#34, #36, #38, #40, from night-5) are still open because SonarQube refused them. The logs are in `runs/` (the same files are in `docs/evidence/`), each night has a morning report there, and `docs/TIMELINE_night-3.md` and `docs/TIMELINE_night-4.md` are readable tables made from the logs.
+22 pull requests are merged on the fork by RedGreen: #1 from the earlier short run `live-check-3`, plus 6 (night-3), 1 (night-4), 10 (night-5) and 4 (team-2: #47, #50, #51, #52). Each was merged only after the SonarQube Cloud pull request gate was green for that exact commit. 4 pull requests (#34, #36, #38, #40, from night-5) are still open because SonarQube refused them, and #49 (team-2) is open because a teammate put a hold on it. The logs are in `runs/` (the same files are in `docs/evidence/`), each night has a morning report there, and `docs/TIMELINE_night-3.md`, `docs/TIMELINE_night-4.md` and `docs/TIMELINE_team-2.md` are readable tables made from the logs.
 
 This repo's own SonarQube Cloud project (`mathuryashash_redgreen-night`): quality gate OK, 0 open issues. 21 issues were closed. 19 of them were closed by code changes. 2 (S4790 in `tests/fixtures/demo-target/lib/hash.mjs` and S2245 in `tests/fixtures/demo-target/lib/token.mjs`) were closed by excluding the intentionally vulnerable demo target from analysis in `.sonarcloud.properties`, not by fixing them. The target project, `mathuryashash_expressCart`, still has open issues on master. The claim is about the pull request gates, not about master. See "What is NOT VERIFIED" below.
 
@@ -62,6 +63,28 @@ A real team does not stop working while a bot patrols the repository, so RedGree
 Patrol also notices a merged finding that comes back (same rule and file, a line within three lines, a new SonarQube key). It logs `finding_reopened` with the earlier pull request number and processes the finding again. The morning report has a "Team signals" section listing what was skipped, held, updated or reopened, with links to the pull requests. The dry run shows two skips, one hold and one branch update on fixtures. That is a demo of the plumbing; the checks against GitHub are exercised in the tests with a fake `gh`.
 
 A held pull request is left for people: once the finding is recorded as held, the run does not come back to merge it after an `/unhold`.
+
+## Team night (team-2)
+
+To see the team guard against something more than test fixtures, I ran one live night (`team-2`, 22 Dec, 13:18 IST start, 7.00 h wall clock) while a small harness, `swarm/`, played teammates in the expressCart fork. They are simulated: language-model prompts plus one script, all acting through my single GitHub account, labelled `[sim:<Name>]` or "(simulated teammate)". No real person took part.
+
+Result: merged 4 (#47, #50, #51, #52), refused 3, could not prove 4, error 1, held 1. What happened:
+
+- Marcus (simulated reviewer) put a `/hold` on bot PR #49. SonarQube had passed it. RedGreen's check said `TEAM_HOLD` and did not merge. The PR is still open.
+- Dana (simulated lead) froze `lib/payments` in `.redgreen/freeze.txt` and pushed to master. RedGreen saw its base move and rebased a fix onto it.
+- Sam (simulated on-call) killed the RedGreen process tree during a fix step and restarted the same run id. The log's `run_resumed` names the step (`fix`); the finished steps were not redone.
+- Leo (simulated careless developer) pushed to master, reverted a merged bot fix, and pushed a path traversal in `routes/sim-download.js`. After the resume, patrol found it, wrote a failing attack test, fixed it, and merged #52 once SonarQube said OK.
+
+The night also found a real bug in RedGreen. After the base moved, it rebased a fix and then refused it as `FORBIDDEN_FILES` because it counted its own attack test as a changed file. Fixed in `7e897bb` with a regression test. The refused finding was not re-run.
+
+Honest gaps:
+
+- The teammates are simulated and on one account. This shows how the guard reacts to human-like activity, not real teamwork.
+- An earlier attempt, `team-1`, was aborted after about 10 minutes (leftover `night-5` worktrees held branches, and a simulated PR on `routes/admin.js` would have parked most of the backlog). It did log one live `HUMAN_PR_OVERLAP` skip on PR #45. In `team-2` no finding was skipped: the overlap and frozen-path skips were not seen live in that run.
+- The 1 error in `team-2` came from leftover `night-5` remote branches (push rejected).
+- The host's background-process cleanup stopped RedGreen and the swarm at about 15:43 IST (not RedGreen itself). I resumed the run at 19:21 IST with the same run id, after about 3.6 h of downtime. Wall clock counts from the first start. The swarm was not restarted, so its plan ended early.
+
+Evidence: [report](docs/evidence/team-2-morning-report.md), [timeline](docs/TIMELINE_team-2.md) (made by `tools/team_timeline.mjs`), the swarm harness and how to run it dry or live in [swarm/](swarm/README.md), and its logs in `runs/team-2/swarm/`.
 
 ## Run it
 
@@ -174,7 +197,7 @@ What a team lead should still worry about:
 
 - "Unattended". The `night-3` log shows one process for 7.00 hours with no restart. It does not show who was at the keyboard.
 - Token and dollar numbers. The log records Tirion model steps and requests only.
-- Fix quality across many findings. The gate proves an attack test passes and 86 old tests pass, and only a sample of the merged diffs (7 of the 18, among them #1, #2, #8, #31, #33, #35 and #44) was read by a reviewer, who found them sensible. The other diffs, and the admin pages that call the CSRF-protected routes in a browser, were not checked.
+- Fix quality across many findings. The gate proves an attack test passes and 86 old tests pass, and only a sample of the merged diffs (7 of the 22, among them #1, #2, #8, #31, #33, #35 and #44) was read by a reviewer, who found them sensible. The other diffs (including the 4 from team-2), and the admin pages that call the CSRF-protected routes in a browser, were not checked.
 - The target `mathuryashash_expressCart` still has open SonarQube issues on master (102 open on 22 Dec). The merged pull requests passed their gates; master as a whole is not clean.
 - Why 4 of night-5's pull requests failed the SonarQube gate (#34, #36, #38, #40, still open). The log does not record which gate condition failed.
 - The effect of the stale-base fix beyond `night-4` and `night-5`.
