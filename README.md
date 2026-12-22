@@ -69,7 +69,7 @@ Needs Node 22.18 or newer. Windows 11 is the tested platform.
 
 ```
 npm ci                        # or npm install
-npm test                      # unit and integration tests (node --test), 153 tests, about 4 minutes
+npm test                      # unit and integration tests (node --test), 154 tests, about 4 minutes
 npm run dry-run               # whole pipeline on the built-in demo target, nothing leaves the machine (about 1 minute)
 npm run report                # builds MORNING_REPORT.md from the latest run's log
 npm run timeline -- runs/night-3/run.jsonl   # readable table of a run: who did what, when, which log line
