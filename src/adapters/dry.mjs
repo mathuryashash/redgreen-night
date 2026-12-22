@@ -186,7 +186,7 @@ export function createDryAdapter(config, { log }) {
     async updateBranch(f, { pullNumber, expectedHeadSha }) {
       await this.listFindingsIfNeeded();
       const conflict = scenarioOf(f.id).team?.behind === "conflict";
-      const newHeadSha = createHash("sha1").update(`${expectedHeadSha}:updated-from-base`).digest("hex");
+      const newHeadSha = createHash("sha256").update(`${expectedHeadSha}:updated-from-base`).digest("hex").slice(0, 40);
       const r = effectOnce(`update-branch:${f.id}`, { action: conflict ? "would call update-branch (merge conflict)" : "would call update-branch", dryRun: true, pullNumber, expectedHeadSha, ok: !conflict, newHeadSha: conflict ? null : newHeadSha });
       await sleep(delay);
       if (r.effect.ok) return { ok: true, duplicate: r.duplicate, headSha: r.effect.newHeadSha };
