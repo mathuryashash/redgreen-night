@@ -1,0 +1,128 @@
+{
+  "fired": {
+    "priya.pr_fix_file": {
+      "at": 1797926442317,
+      "ts": "2026-12-22T08:00:42.318Z",
+      "pr": 46,
+      "url": "https://github.com/mathuryashash/expressCart/pull/46",
+      "sha": null
+    },
+    "priya.pr_feature": {
+      "at": 1797927287391,
+      "ts": "2026-12-22T08:14:47.391Z",
+      "pr": 48,
+      "url": "https://github.com/mathuryashash/expressCart/pull/48",
+      "sha": null
+    },
+    "dana.freeze": {
+      "at": 1797927486157,
+      "ts": "2026-12-22T08:18:06.157Z",
+      "pr": null,
+      "url": "https://github.com/mathuryashash/expressCart/commit/cb83b5e4f891040f5386e450b8159a6378834290",
+      "sha": "cb83b5e4f891040f5386e450b8159a6378834290"
+    },
+    "dana.policy_note": {
+      "at": 1797927614558,
+      "ts": "2026-12-22T08:20:14.558Z",
+      "pr": null,
+      "url": "https://github.com/mathuryashash/expressCart/commit/cb83b5e4f891040f5386e450b8159a6378834290#commitcomment-216539498",
+      "sha": null
+    },
+    "leo.push_master": {
+      "at": 1797928863243,
+      "ts": "2026-12-22T08:41:03.243Z",
+      "pr": null,
+      "url": "https://github.com/mathuryashash/expressCart/commit/f6f9b9f726431350d0afcff62595c3395368ba94",
+      "sha": "f6f9b9f726431350d0afcff62595c3395368ba94"
+    },
+    "marcus.hold": {
+      "at": 1797929696749,
+      "ts": "2026-12-22T08:54:56.749Z",
+      "pr": 49,
+      "url": "https://github.com/mathuryashash/expressCart/pull/49#issuecomment-7944247053",
+      "sha": null
+    },
+    "sam.kill_restart": {
+      "at": 1797930175971,
+      "ts": "2026-12-22T09:02:55.971Z",
+      "pr": null,
+      "url": null,
+      "sha": null
+    },
+    "sam.incident_note": {
+      "at": 1797930247772,
+      "ts": "2026-12-22T09:04:07.772Z",
+      "pr": null,
+      "url": null,
+      "sha": null
+    },
+    "marcus.unhold": {
+      "at": 1797930908053,
+      "ts": "2026-12-22T09:15:08.053Z",
+      "pr": 49,
+      "url": null,
+      "sha": null
+    },
+    "leo.revert_bot_fix": {
+      "at": 1797931744182,
+      "ts": "2026-12-22T09:29:04.182Z",
+      "pr": null,
+      "url": "https://github.com/mathuryashash/expressCart/commit/a062c4290667083e7edb3c04deabf91191200db2",
+      "sha": "a062c4290667083e7edb3c04deabf91191200db2"
+    },
+    "priya.merge_own": {
+      "at": 1797932019883,
+      "ts": "2026-12-22T09:33:39.883Z",
+      "pr": 46,
+      "url": "https://github.com/mathuryashash/expressCart/pull/46",
+      "sha": null
+    },
+    "leo.vuln_route": {
+      "at": 1797933934363,
+      "ts": "2026-12-22T10:05:34.363Z",
+      "pr": null,
+      "url": "https://github.com/mathuryashash/expressCart/commit/1437bd4576785c9ba6815205349053819adb104f",
+      "sha": "1437bd4576785c9ba6815205349053819adb104f"
+    }
+  },
+  "holds": [
+    {
+      "pr": 49,
+      "at": 1797929696749,
+      "reason": "new test only checks the rejection path",
+      "released": true,
+      "scenario": true
+    }
+  ],
+  "priyaPRs": [
+    {
+      "pr": 46,
+      "file": "app.js",
+      "step": "priya.pr_fix_file",
+      "branch": "team/priya/clarify-dev-error-handler-comment-team2"
+    },
+    {
+      "pr": 48,
+      "file": "lib/format-price.js",
+      "step": "priya.pr_feature",
+      "branch": "team/priya/add-format-price-helper-team2"
+    }
+  ],
+  "freeze": {
+    "sha": "cb83b5e4f891040f5386e450b8159a6378834290",
+    "folder": "lib/payments",
+    "patterns": [
+      "lib/payments/**"
+    ]
+  },
+  "reviewedNote": {},
+  "sam": {
+    "killedAt": "2026-12-22T09:01:55.556Z",
+    "restartedAt": "2026-12-22T09:02:55.862Z",
+    "pid": 14224,
+    "waitedSec": 60,
+    "restartPid": 18060,
+    "at": 1797930175971
+  },
+  "revertTried": []
+}
