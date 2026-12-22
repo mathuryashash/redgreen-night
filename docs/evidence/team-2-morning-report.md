@@ -2,7 +2,7 @@
 
 What ran: one live RedGreen run (id team-2) on the fork `mathuryashash/expressCart`, with a persona swarm of simulated teammates working in the same repo. The teammates are language-model prompts (plus one script) that all act through the one `mathuryashash` GitHub account. Their PRs and comments are labelled `[sim:<Name>]` or "(simulated teammate)". There were no real people. Code and logs: [swarm/](../../swarm/README.md), [persona log](../../runs/team-2/swarm/personas.jsonl), [RedGreen log](../../runs/team-2/run.jsonl), [timeline](../TIMELINE_team-2.md).
 
-Run started 2026-12-22 13:18 IST (07:48 UTC) and stopped by its own wall clock after 4 patrol cycles at 20:18 IST (14:48 UTC): 7.0 h counted from the first start. The run log records a 3 h limit at start and 7 h at the stop; I did not find a log line saying when it was raised.
+Run started 2026-12-22 13:18 IST (07:48 UTC) and stopped by its own wall clock after 4 patrol cycles at 20:18 IST (14:48 UTC): 7.0 h counted from the first start. The run started with a 3 h limit. After the host stop it was resumed with `--wall-clock-minutes 420` (7 h, counted from the first start) to give patrol about one more hour, which is why the stop records 7 h.
 
 ## Counts (from the final `run_finished` event)
 
